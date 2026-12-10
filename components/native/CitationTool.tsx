@@ -136,7 +136,7 @@ export function CitationTool({ t, id = "tool" }: Props) {
   return (
     <section id={id} className="tool-card capability-actions" data-capability="citation-entry" data-operation="tool-spec" data-tool="citation-entry" data-state={state}>
       <header className="tool-head">
-        <p className="tool-style-name">{STYLES.find((s) => s.value === style)?.label}</p>
+        <p className="tool-style-name" style={{ color: "#14241e" }}>{STYLES.find((s) => s.value === style)?.label}</p>
       </header>
       <label className="field" htmlFor="cg-style">
         <span>{t.styleLabel}</span>

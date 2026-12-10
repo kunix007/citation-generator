@@ -76,7 +76,7 @@ h1 {
   padding: 18px 18px 20px;
 }
 .tool-head { border-bottom: 1px solid var(--line); margin: -4px 0 12px; padding-bottom: 8px; }
-.tool-style-name { margin: 0; font-family: var(--display); font-size: 1.15rem; }
+.tool-style-name { margin: 0; font-family: var(--display); font-size: 1.15rem; color: var(--ink); }
 .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; font-size: 0.95rem; }
 .field input, .field select, textarea {
   min-height: 48px;
@@ -137,6 +137,12 @@ button.quiet {
   max-width: var(--container);
   margin: 0 auto;
   padding: 28px 20px;
+  color: var(--surface);
+}
+  .page-section h2, .page-section p, .page-section li, .page-section summary,
+  .legal h1, .legal h2, .legal p, .legal li,
+  .price-wrap h1, .price-wrap h2, .price-wrap p, .price-wrap li,
+  .closing, .closing a {
   color: var(--surface);
 }
 .page-section h2, .legal h1, .price-wrap h1 { font-family: var(--display); font-weight: 560; text-wrap: balance; }

@@ -1,0 +1,109 @@
+{
+  "title": "Citation Generator: Account",
+  "description": "Your account lists saved projects, including an MLA 9 works cited list, and the plan attached to this sign-in.",
+  "h1": "Account",
+  "heroText": "Your account lists the projects you saved and the plan attached to this sign-in. Generate the next reference on the [home page](/) when a project needs another source. Citation Generator is an independent site run by its owner.",
+  "ctas": [
+    {
+      "label": "Generate a reference",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Compare plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "works-cited",
+      "title": "A saved works cited list",
+      "body": "A project can hold an MLA 9 works cited list: one reference per source, alphabetized by author surname (or by title when there is no author). Copy the list into your document when the paper is ready.",
+      "items": [
+        {
+          "title": "Hanging indent",
+          "body": "A hanging indent sets the first line of each reference at the left margin and tucks the next lines in. Set that indent in your document after you paste."
+        },
+        {
+          "title": "Paper name",
+          "body": "Treat one project as the list for one paper, so the works cited list is easy to find on the next visit."
+        },
+        {
+          "title": "Another Google account",
+          "body": "Projects stay with the Google account that saved them. Sign in with that account from the [sign-in page](/login/) if this is not the list you expected."
+        }
+      ]
+    },
+    {
+      "id": "plan-and-deletion",
+      "title": "Plan and deletion",
+      "body": "Changing the plan, cancelling it, and deleting a project each start on another page. This page is where the current plan name is listed.",
+      "items": [
+        {
+          "title": "Switch plan",
+          "body": "Choose Pro or Studio, monthly or yearly, on the [pricing page](/pricing/). Checkout then attaches that plan to this account."
+        },
+        {
+          "title": "Cancel",
+          "body": "Cancellation and refund rules are on the [refunds page](/refund/). This page shows the plan; it does not take the cancellation."
+        },
+        {
+          "title": "Delete",
+          "body": "To remove a project or the whole account, use the [contact form](/contact/). Name the project, or say the whole account should go."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can other people open my projects?",
+      "answer": "No. A project opens for the Google account that saved it. It is not published as a public page."
+    },
+    {
+      "question": "Can I move a project to another Google account?",
+      "answer": "Not from this page. Copy the references out, sign in with the other account, and save them there."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/account/",
+        "url": "https://site.example/account/",
+        "name": "Citation Generator: Account",
+        "description": "Your account lists saved projects, including an MLA 9 works cited list, and the plan attached to this sign-in.",
+        "isPartOf": {
+          "@id": "https://site.example/#website"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Citation Generator",
+          "url": "https://site.example/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can other people open my projects?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. A project opens for the Google account that saved it. It is not published as a public page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I move a project to another Google account?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not from this page. Copy the references out, sign in with the other account, and save them there."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

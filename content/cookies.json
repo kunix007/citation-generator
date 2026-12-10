@@ -1,0 +1,109 @@
+{
+  "title": "Citation Generator: Cookies",
+  "description": "Cookies Citation Generator uses to keep you signed in and to complete checkout, and how to block or delete them in your browser.",
+  "h1": "Cookies",
+  "heroText": "Cookies here keep a sign-in active and let checkout take a charge. What the site stores besides cookies is in the [privacy policy](/privacy/). Citation Generator is an independent site run by its owner.",
+  "ctas": [
+    {
+      "label": "Generate a reference",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Read the terms",
+      "href": "/terms/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "which-cookies",
+      "title": "Which cookies",
+      "body": "A session cookie keeps you signed in. Checkout may set its own cookies so a charge can finish.",
+      "items": [
+        {
+          "title": "Session cookie",
+          "body": "A session cookie keeps the Google sign-in so a saved project opens on a return visit. Delete that cookie and the sign-in ends."
+        },
+        {
+          "title": "Checkout cookies",
+          "body": "Checkout may set cookies so the charge can finish and the plan can attach to your account. They are for payment only."
+        },
+        {
+          "title": "Clearing them",
+          "body": "Clearing cookies does not delete a project already saved to the account. Sign in again to open that project."
+        }
+      ]
+    },
+    {
+      "id": "your-choices",
+      "title": "Your choices",
+      "body": "You can block or delete cookies in your browser. The generator can still return a reference when cookies are blocked.",
+      "items": [
+        {
+          "title": "Browser settings",
+          "body": "Use your browser's settings for this site to delete or block cookies. The clicks differ by browser, so follow that browser's own help."
+        },
+        {
+          "title": "Sign in again",
+          "body": "If the session cookie is blocked, sign in from the [sign-in page](/login/) each time you want a saved project."
+        },
+        {
+          "title": "A question",
+          "body": "A question about a cookie goes through the [contact form](/contact/). Name the browser and what you expected to stay signed in."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does a cookie record a reference I do not save?",
+      "answer": "No. An unsaved reference stays in the tab. The session cookie only keeps the sign-in."
+    },
+    {
+      "question": "Do checkout cookies appear if I never open checkout?",
+      "answer": "No. Checkout cookies are set when the payment form loads. Skipping checkout means those cookies are not set."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/cookies/",
+        "url": "https://site.example/cookies/",
+        "name": "Citation Generator: Cookies",
+        "description": "Cookies Citation Generator uses to keep you signed in and to complete checkout, and how to block or delete them in your browser.",
+        "isPartOf": {
+          "@id": "https://site.example/#website"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Citation Generator",
+          "url": "https://site.example/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does a cookie record a reference I do not save?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. An unsaved reference stays in the tab. The session cookie only keeps the sign-in."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do checkout cookies appear if I never open checkout?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Checkout cookies are set when the payment form loads. Skipping checkout means those cookies are not set."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

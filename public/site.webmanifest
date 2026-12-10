@@ -1,0 +1,16 @@
+{
+  "name": "Citation Generator",
+  "short_name": "Citation Generator",
+  "description": "Paste a DOI, ISBN, URL, or title and get an APA, MLA, Chicago, or Harvard citation you can copy. No sign-up and no ads.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#14352c",
+  "theme_color": "#14352c",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

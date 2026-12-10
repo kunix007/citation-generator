@@ -1,0 +1,217 @@
+{
+  "title": "Citation Generator: APA 7, MLA 9, Chicago, Harvard",
+  "description": "Free citation generator for APA 7, MLA 9, Chicago, and Harvard referencing. Paste a DOI, ISBN, or title. No sign-up, no ads, and missing fields are marked.",
+  "h1": "Citation generator",
+  "heroText": "Paste a DOI, an ISBN, a title, or the fields you already know. Citation Generator returns one ready-to-paste entry in APA 7, MLA 9, Chicago, or Harvard referencing, and marks every field the source did not supply. No account, no ads, and no cap on single entries.",
+  "ctas": [
+    {
+      "label": "Make a citation",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See pricing",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Four styles, one entry",
+      "body": "Give it a DOI, an ISBN, a title, or the author, year, and source details you already have. You get one reference back, with gaps marked so you can fill them before you paste."
+    },
+    {
+      "id": "how-it-works",
+      "title": "How a citation is built",
+      "body": "Formatting runs on your device, so a finished entry does not wait on an account. A DOI still needs the publisher record behind it.",
+      "steps": [
+        {
+          "title": "You give the identifier",
+          "body": "A DOI, an ISBN, a title, or the fields you type are enough to start. A bare web address with none of those is a different job, covered under limits."
+        },
+        {
+          "title": "The record is read",
+          "body": "For a DOI, the entry starts from the metadata record [Crossref](https://www.crossref.org/documentation/retrieve-metadata/content-negotiation/) serves through content negotiation, which returns one record without you knowing which agency registered it."
+        },
+        {
+          "title": "The style is applied here",
+          "body": "The chosen style is applied on your device from the open [Citation Style Language](https://citationstyles.org/authors/) library, whose styles are freely available. The entry itself is not sent anywhere to be formatted."
+        },
+        {
+          "title": "Gaps stay visible",
+          "body": "A field the record did not include stays marked in the entry. You fill that blank yourself instead of pasting a guess."
+        }
+      ]
+    },
+    {
+      "id": "example-outputs",
+      "title": "What each style asks for",
+      "body": "The same source does not look the same in every style. These are the fields each one expects, not a sample paper.",
+      "items": [
+        {
+          "title": "APA 7 reference list",
+          "body": "Author, year, title, and source, with the DOI as a link when the record has one. The page is a reference list, ordered by author."
+        },
+        {
+          "title": "MLA 9 works cited",
+          "body": "The [MLA Style Center](https://style.mla.org/works-cited/works-cited-a-quick-guide/) builds each works-cited entry from core elements: author, title, container, and location."
+        },
+        {
+          "title": "Chicago source citations",
+          "body": "Notes-and-bibliography form, following the examples in chapter 14 of the [Chicago Manual of Style, 18th edition](https://www.chicagomanualofstyle.org/book/ed18/part3/ch14/toc.html)."
+        },
+        {
+          "title": "Harvard referencing",
+          "body": "Author-date in the text and a reference list at the end. Departments differ on punctuation, so the entry follows one common author-date pattern, not every campus variant."
+        }
+      ]
+    },
+    {
+      "id": "whats-free",
+      "title": "What stays free",
+      "body": "A single entry in those four styles, a sorted reference list of the sources you add, and a one-click copy of the page stay free. There is no sign-up and no ad on that result.",
+      "items": [
+        {
+          "title": "No cap on entries",
+          "body": "Make as many single citations as the paper needs. The free job is the entry itself, not a daily allowance."
+        },
+        {
+          "title": "Sort and copy on this page",
+          "body": "The sources you add are sorted into a reference list on this page, and you can copy that page in one click. Closing the tab does not keep it."
+        },
+        {
+          "title": "Files and other styles",
+          "body": "A Word file, a library that opens on another device, and styles beyond these four are what [pricing](/pricing/) sells."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What this page will not do",
+      "body": "The free tool formats what you give it. It does not fetch a page, keep an account, or claim to be the style guide.",
+      "items": [
+        {
+          "title": "A bare web address",
+          "body": "Paste a URL with no DOI or ISBN and the entry cannot be filled from the page. That fetch is a paid job, not a free one."
+        },
+        {
+          "title": "Copy, not a file",
+          "body": "Copy is free. A downloadable Word, BibTeX, or RIS file, and a list that opens on your phone tomorrow, need an account."
+        },
+        {
+          "title": "Independent, not official",
+          "body": "Citation Generator is an independent site run by its owner. It is not affiliated with APA, MLA, Chicago, Harvard, or the tools named on this page."
+        },
+        {
+          "title": "A wrong entry",
+          "body": "If a field looks wrong, write through the form on the [contact](/contact/) page with the identifier you used and the entry you expected."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does this citation generator write the in-text citation too?",
+      "answer": "It returns the reference-list or works-cited entry, not the parenthetical in the sentence. APA 7 and Harvard referencing put the author and year in the text; MLA 9 puts the author and page. You still write that short form yourself."
+    },
+    {
+      "question": "Which Harvard referencing version does it follow?",
+      "answer": "Harvard is not one published manual. The entry uses a common author-date pattern: author, year, title, and source. If your department sheet differs on punctuation or the place of the URL, match that sheet."
+    },
+    {
+      "question": "Which Chicago edition is the entry based on?",
+      "answer": "The notes-and-bibliography examples follow chapter 14 of the 18th edition. Author-date is a separate Chicago system, and this page's Chicago output is the notes form, not author-date."
+    },
+    {
+      "question": "Can I make a DOI citation without the other fields?",
+      "answer": "Yes. Paste the DOI and the entry is built from the publisher record, including the DOI as a link when that record has one. An ISBN or a title works the same way. A plain web address is not read here."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/#webpage",
+        "url": "https://site.example/",
+        "name": "Citation Generator: APA 7, MLA 9, Chicago, Harvard",
+        "description": "Free citation generator for APA 7, MLA 9, Chicago, and Harvard referencing. Paste a DOI, ISBN, or title. No sign-up, no ads, and missing fields are marked.",
+        "isPartOf": {
+          "@id": "https://site.example/#website"
+        },
+        "about": {
+          "@id": "https://site.example/#app"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://site.example/#website",
+        "name": "Citation Generator",
+        "url": "https://site.example/",
+        "publisher": {
+          "@id": "https://site.example/#org"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://site.example/#org",
+        "name": "Citation Generator",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://site.example/#app",
+        "name": "Citation Generator",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Formats one APA 7, MLA 9, Chicago, or Harvard reference from a DOI, ISBN, title, or manual fields, and marks missing fields.",
+        "publisher": {
+          "@id": "https://site.example/#org"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does this citation generator write the in-text citation too?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It returns the reference-list or works-cited entry, not the parenthetical in the sentence. APA 7 and Harvard referencing put the author and year in the text; MLA 9 puts the author and page. You still write that short form yourself."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which Harvard referencing version does it follow?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Harvard is not one published manual. The entry uses a common author-date pattern: author, year, title, and source. If your department sheet differs on punctuation or the place of the URL, match that sheet."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which Chicago edition is the entry based on?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The notes-and-bibliography examples follow chapter 14 of the 18th edition. Author-date is a separate Chicago system, and this page's Chicago output is the notes form, not author-date."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I make a DOI citation without the other fields?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Paste the DOI and the entry is built from the publisher record, including the DOI as a link when that record has one. An ISBN or a title works the same way. A plain web address is not read here."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

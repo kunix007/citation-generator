@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-10T03:43:39.571Z",
+  "assets": {
+    "/images/home-hero.png": {
+      "path": "/images/home-hero.png",
+      "width": 1880,
+      "height": 1058,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#597756",
+        "#7b9977",
+        "#728e6b",
+        "#698866",
+        "#93ae8b"
+      ],
+      "contentDescription": "Monochrome green 3D scene of an abstract stacked sculpture of spheres, cylinders, and a tilted plane on a pedestal, set against geometric wall panels.",
+      "subjectTags": [
+        "abstract sculpture",
+        "3d render",
+        "geometric",
+        "green",
+        "pedestal",
+        "minimalist"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 90,
+      "suitableRoles": [
+        "hero-subject",
+        "atmospheric-background",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-10T03:43:39.571Z",
+      "sourceEtag": "2130988b70c239dff98b19c55abbc9f7"
+    },
+    "/images/reading-room.png": {
+      "path": "/images/reading-room.png",
+      "width": 975,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#c7c8c8",
+        "#858889",
+        "#585958",
+        "#67696a",
+        "#d3d5d4"
+      ],
+      "contentDescription": "Dark wooden desk by a bright window with sheer curtains, holding an open lined notebook, a closed dark book, and loose handwritten pages.",
+      "subjectTags": [
+        "desk",
+        "notebook",
+        "books",
+        "window",
+        "curtains",
+        "reading"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 86,
+      "suitableRoles": [
+        "atmospheric-background",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-10T03:42:41.618Z",
+      "sourceEtag": "9c1cf0ac92cf317f57eb284d5a990ee2"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-10T03:43:39.571Z"
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "title": "Citation Generator: Sign in",
+  "description": "Sign in to keep an ISBN lookup on your account and reopen that reference later. The generator still runs in your browser before any account.",
+  "h1": "Sign in",
+  "heroText": "Sign in attaches references you choose to keep to your account. The generator on the [home page](/) still runs in your browser before any account. Citation Generator is an independent site run by its owner.",
+  "ctas": [
+    {
+      "label": "Generate a reference",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Compare plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "saved-reference",
+      "title": "What sign-in keeps",
+      "body": "An ISBN lookup reads the book number you give it and returns one reference, with any missing field marked. Sign-in stores whichever reference you choose to keep in a project you can reopen.",
+      "items": [
+        {
+          "title": "The saved line",
+          "body": "The line that gets saved is the line the generator returned. You do not type it out a second time to keep it."
+        },
+        {
+          "title": "Where it sits",
+          "body": "That project is listed on your account. It opens after you sign in on this device or another."
+        },
+        {
+          "title": "If you skip save",
+          "body": "A reference you do not save is not added to the account. It stays on the page where you generated it."
+        }
+      ]
+    },
+    {
+      "id": "google-sign-in",
+      "title": "How sign-in works",
+      "body": "Sign-in uses your Google account. This site does not create or store a password of its own.",
+      "items": [
+        {
+          "title": "What is kept",
+          "body": "Google confirms it is you. We keep the account identifier that attaches your projects."
+        },
+        {
+          "title": "Paid plans",
+          "body": "A paid plan is tied to this same sign-in. Names, prices, and allowances are on the [pricing page](/pricing/)."
+        },
+        {
+          "title": "Deletion",
+          "body": "What is stored, and how to ask for it to be deleted, is set out in the [privacy policy](/privacy/)."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I sign in on a shared computer?",
+      "answer": "Yes. Sign out from the header when you finish, so the next person does not open your projects."
+    },
+    {
+      "question": "Does sign-in rewrite the reference?",
+      "answer": "No. It stores the line the generator already returned. It does not change authors, dates, or titles."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/login/",
+        "url": "https://site.example/login/",
+        "name": "Citation Generator: Sign in",
+        "description": "Sign in to keep an ISBN lookup on your account and reopen that reference later. The generator still runs in your browser before any account.",
+        "isPartOf": {
+          "@id": "https://site.example/#website"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Citation Generator",
+          "url": "https://site.example/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I sign in on a shared computer?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Sign out from the header when you finish, so the next person does not open your projects."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does sign-in rewrite the reference?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It stores the line the generator already returned. It does not change authors, dates, or titles."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

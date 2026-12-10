@@ -1,0 +1,78 @@
+{
+  "title": "Citation Generator: contact the owner",
+  "description": "Reach the owner with the form on this page. A wrong reference needs the input and the result you expected; a billing note needs the plan name.",
+  "h1": "Contact Citation Generator",
+  "heroText": "Use the form on this page to reach the owner. Citation Generator is an independent site run by its owner.",
+  "ctas": [
+    {
+      "label": "Send a message",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-include",
+      "title": "What to include",
+      "body": "This form keeps each message for the owner. There is no promised reply time.",
+      "items": [
+        {
+          "title": "A wrong reference",
+          "body": "Paste the DOI, ISBN, title, or the fields you typed, plus the reference you expected. That pair is what a correction needs."
+        },
+        {
+          "title": "A missing result",
+          "body": "Name the source and the style you asked for, and paste the reference the page returned, if any. A blank line is enough to show the gap."
+        },
+        {
+          "title": "A plan or a charge",
+          "body": "Name Pro or Studio, monthly or yearly, and the date of the charge. See [plan limits](/pricing/) and [refund rules](/refund/) for those questions."
+        },
+        {
+          "title": "Privacy or deletion",
+          "body": "Say whether you want a copy of what was kept or deletion of a saved project, and name the account. Handling is in [the privacy policy](/privacy/)."
+        }
+      ]
+    },
+    {
+      "id": "outside-this-form",
+      "title": "Outside this form",
+      "body": "Leave these jobs off the form. This form does not produce a BibTeX export.",
+      "items": [
+        {
+          "title": "A new reference",
+          "body": "Build it on [Citation Generator](/). This form does not return a formatted reference."
+        },
+        {
+          "title": "The writing around it",
+          "body": "A Chicago style note, an in-text citation, and an annotated bibliography line stay yours to write. Flag a bad reference here only if the line itself is wrong."
+        },
+        {
+          "title": "Publisher records",
+          "body": "A publisher's own record cannot be changed from here. Send an identifier only when our line disagrees with the record you checked."
+        },
+        {
+          "title": "Course rules",
+          "body": "An instructor's extra rule or a grade sits outside this site. The form cannot say whether a house style matches a returned line."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "name": "Contact Citation Generator",
+    "url": "https://site.example/contact/",
+    "description": "Reach the owner with the form on this page. A wrong reference needs the input and the result you expected; a billing note needs the plan name.",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Citation Generator",
+      "url": "https://site.example/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Citation Generator",
+      "url": "https://site.example/"
+    }
+  }
+}

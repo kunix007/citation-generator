@@ -1,0 +1,13 @@
+{
+  "available": [
+    "/images/home-hero.png",
+    "/images/reading-room.png",
+    "/images/vision-manifest.json",
+    "/images/entities/styles.svg",
+    "/images/entities/projects.svg",
+    "/images/entities/sources.svg",
+    "/images/entities/fetches.svg",
+    "/images/entities/files.svg"
+  ],
+  "missing": []
+}

@@ -1,0 +1,109 @@
+{
+  "title": "Citation Generator: Terms",
+  "description": "Terms for using Citation Generator: what the reference tool returns, how accounts and paid plans work, and what the site does not promise.",
+  "h1": "Terms",
+  "heroText": "These terms cover the generator, accounts, and paid plans. Citation Generator is an independent site run by its owner. It is not affiliated with, endorsed by, or sponsored by the publishers of the APA, MLA, Chicago, or Harvard style guides.",
+  "ctas": [
+    {
+      "label": "Generate a reference",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Read refund terms",
+      "href": "/refund/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "the-reference",
+      "title": "The reference you get",
+      "body": "The generator reads a DOI, an ISBN, a title, or fields you type, and returns one reference in APA 7, MLA 9, Chicago, or Harvard, with missing fields marked. You check that line before you submit it.",
+      "items": [
+        {
+          "title": "A gap in the line",
+          "body": "If a field shows as missing, copy it from the title page or the article page before you submit the line."
+        },
+        {
+          "title": "Not the paper",
+          "body": "The site returns a reference. It does not write the paper, grade it, or promise that every line will be accepted."
+        },
+        {
+          "title": "Your source",
+          "body": "Keep the source at hand. A generated line is only as complete as the fields that were available to read."
+        }
+      ]
+    },
+    {
+      "id": "accounts-and-payment",
+      "title": "Accounts and payment",
+      "body": "An account holds the projects you save. A paid plan is billed at the price on the pricing page until you cancel.",
+      "items": [
+        {
+          "title": "Where the figures live",
+          "body": "Plan names, prices, and allowances are on the [pricing page](/pricing/). Checkout charges those figures, not a different set."
+        },
+        {
+          "title": "Cancellation",
+          "body": "Cancellation and refunds are set out on the [refunds page](/refund/). This page does not restate those rules."
+        },
+        {
+          "title": "A billing dispute",
+          "body": "Write through the [contact form](/contact/). Include the plan name and the date of the charge, not the card number."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I use a generated reference in paid work?",
+      "answer": "Yes. You may paste a generated reference into work you produce, including work you are paid to produce."
+    },
+    {
+      "question": "Which place's law governs these terms?",
+      "answer": "No home jurisdiction is named on this site. A contract question that needs one can go through the [contact form](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/terms/",
+        "url": "https://site.example/terms/",
+        "name": "Citation Generator: Terms",
+        "description": "Terms for using Citation Generator: what the reference tool returns, how accounts and paid plans work, and what the site does not promise.",
+        "isPartOf": {
+          "@id": "https://site.example/#website"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Citation Generator",
+          "url": "https://site.example/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I use a generated reference in paid work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. You may paste a generated reference into work you produce, including work you are paid to produce."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which place's law governs these terms?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No home jurisdiction is named on this site. A contract question that needs one can go through the contact form."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

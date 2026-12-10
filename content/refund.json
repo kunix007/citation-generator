@@ -1,0 +1,109 @@
+{
+  "title": "Citation Generator: Refunds",
+  "description": "Cancel a Citation Generator plan anytime. The paid period stays open until it ends, the next renewal is not charged, and an undelivered plan is refunded.",
+  "h1": "Refunds",
+  "heroText": "You can cancel anytime. The period you already paid for stays open until it ends, and the next renewal is not charged. Prices are on the [pricing page](/pricing/). Citation Generator is an independent site run by its owner.",
+  "ctas": [
+    {
+      "label": "Request a refund",
+      "href": "/contact/",
+      "primary": true
+    },
+    {
+      "label": "Open your account",
+      "href": "/account/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-to-cancel",
+      "title": "How to cancel",
+      "body": "Request cancellation through the [contact form](/contact/). Include the plan name and the Google account you used to sign in.",
+      "items": [
+        {
+          "title": "What to include",
+          "body": "Also name monthly or yearly, and the date of the last charge. Do not include the card number or the security code."
+        },
+        {
+          "title": "Where it shows",
+          "body": "After the request is applied, the [account page](/account/) shows the plan through the end of the period already paid."
+        },
+        {
+          "title": "The agreement",
+          "body": "The billing agreement sits with the rest of the [terms](/terms/). This page covers cancel and refund only."
+        }
+      ]
+    },
+    {
+      "id": "when-we-refund",
+      "title": "When a charge is refunded",
+      "body": "A charge is refunded when the paid plan was not provided, or when the charge itself was a mistake. A period that was provided is the product you received.",
+      "items": [
+        {
+          "title": "Plan never appeared",
+          "body": "If checkout succeeded and the plan never appeared on the account, ask for that charge to be returned."
+        },
+        {
+          "title": "A duplicate charge",
+          "body": "A second charge for the same plan and period is a mistake. Name both charge dates so the extra one can be returned."
+        },
+        {
+          "title": "Introductory month",
+          "body": "An introductory first month, when the pricing page shows one, is a paid period. It is not a free trial."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What should I leave out of a refund message?",
+      "answer": "Leave out the card number, the security code, and any password. The refund goes back on the original charge. This site does not take a refund from card details typed into the form."
+    },
+    {
+      "question": "Does cancelling delete my projects?",
+      "answer": "No. Cancelling does not delete saved projects. A deletion request is separate, and the [privacy policy](/privacy/) says what to name in that message."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/refund/",
+        "url": "https://site.example/refund/",
+        "name": "Citation Generator: Refunds",
+        "description": "Cancel a Citation Generator plan anytime. The paid period stays open until it ends, the next renewal is not charged, and an undelivered plan is refunded.",
+        "isPartOf": {
+          "@id": "https://site.example/#website"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Citation Generator",
+          "url": "https://site.example/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What should I leave out of a refund message?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Leave out the card number, the security code, and any password. The refund goes back on the original charge. This site does not take a refund from card details typed into the form."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does cancelling delete my projects?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Cancelling does not delete saved projects. A deletion request is separate, and the privacy policy says what to name in that message."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

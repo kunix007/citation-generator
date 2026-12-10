@@ -49,7 +49,31 @@ function clip(value, max) {
   return text.length > max ? text.slice(0, max) : text;
 }
 
+const EVENTS_DDL = [
+  `CREATE TABLE IF NOT EXISTS shipsite_events (
+    id TEXT PRIMARY KEY,
+    name TEXT NOT NULL,
+    path TEXT,
+    props TEXT,
+    occurred_at TEXT NOT NULL,
+    sid TEXT
+  )`,
+  "CREATE INDEX IF NOT EXISTS shipsite_events_name_time ON shipsite_events (name, occurred_at)",
+  "CREATE INDEX IF NOT EXISTS shipsite_events_sid ON shipsite_events (sid)",
+];
+
+let eventsReady = false;
+
+async function ensureEventsTable(env) {
+  if (eventsReady || !env.DB) return;
+  for (const statement of EVENTS_DDL) {
+    await env.DB.prepare(statement).run();
+  }
+  eventsReady = true;
+}
+
 async function insertEvent(env, prefix, name, path, props, occurredAt, sid) {
+  await ensureEventsTable(env);
   const rowId = eventId(prefix);
   await env.DB.prepare(
     "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)",
@@ -98,6 +122,7 @@ async function handleEvents(request, env) {
     }
   }
   if (!env.DB) return json({ ok: false, error: "store_unavailable" }, 503);
+  await ensureEventsTable(env);
   if (rateLimited(clientKey(request))) return json({ ok: false, error: "rate_limited" }, 429);
   const accepted = [];
   for (const item of raw) {
@@ -111,6 +136,7 @@ async function handleEvents(request, env) {
     accepted.push(await insertEvent(env, "evt_", name, path, JSON.stringify(propsObj), occurredAt, sid));
   }
   if (accepted.length === 0) return json({ ok: false, error: "unknown_event" }, 400);
+  await ensureEventsTable(env);
   await pruneOldEvents(env).catch(() => {});
   return json({ ok: true, ids: accepted });
 }

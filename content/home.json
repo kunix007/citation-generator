@@ -19,85 +19,85 @@
     {
       "id": "tool",
       "title": "Four styles, one entry",
-      "body": "Give it a DOI, an ISBN, a title, or the author, year, and source details you already have. You get one reference back, with gaps marked so you can fill them before you paste."
+      "body": "Paste a DOI, an ISBN, or a title in the field labelled DOI, ISBN, or title. Choose APA 7, MLA 9, Chicago, or Harvard, then press Format reference. The hanging reference appears under that button, with missing fields in square brackets."
     },
     {
       "id": "how-it-works",
       "title": "How a citation is built",
-      "body": "Formatting runs on your device, so a finished entry does not wait on an account. A DOI still needs the publisher record behind it.",
+      "body": "Formatting runs in this tab after you press Format reference. A progress bar labelled Formatting the reference fills while the entry is built.",
       "steps": [
         {
           "title": "You give the identifier",
-          "body": "A DOI, an ISBN, a title, or the fields you type are enough to start. A bare web address with none of those is a different job, covered under limits."
+          "body": "The first field takes a DOI such as 10.1038/s41586-020-2649-2, an ISBN, or a title. Until that field has text, the button reads Paste a DOI, ISBN, or title and stays at lowered contrast."
         },
         {
-          "title": "The record is read",
-          "body": "For a DOI, the entry starts from the metadata record [Crossref](https://www.crossref.org/documentation/retrieve-metadata/content-negotiation/) serves through content negotiation, which returns one record without you knowing which agency registered it."
+          "title": "Optional fields stay collapsed",
+          "body": "Add author, year, title, source opens four more fields: Author, Year, Title, and Source. Hide extra fields closes them. Those values override a looked-up record when you type them."
         },
         {
           "title": "The style is applied here",
-          "body": "The chosen style is applied on your device from the open [Citation Style Language](https://citationstyles.org/authors/) library, whose styles are freely available. The entry itself is not sent anywhere to be formatted."
+          "body": "APA 7, MLA 9, Chicago notes, and Harvard author-date are applied in this tab from the fields you gave. The formatted line is not sent away to be styled."
         },
         {
           "title": "Gaps stay visible",
-          "body": "A field the record did not include stays marked in the entry. You fill that blank yourself instead of pasting a guess."
+          "body": "A field the record did not include stays in square brackets, for example [missing title]. The line under the result says Missing fields are in square brackets."
         }
       ]
     },
     {
       "id": "example-outputs",
       "title": "What each style asks for",
-      "body": "The same source does not look the same in every style. These are the fields each one expects, not a sample paper.",
+      "body": "The style menu has four choices. The same source does not look the same in every one.",
       "items": [
         {
           "title": "APA 7 reference list",
-          "body": "Author, year, title, and source, with the DOI as a link when the record has one. The page is a reference list, ordered by author."
+          "body": "Author, year, title, and source, with the DOI as a link when the record has one. The result is one hanging reference-list line."
         },
         {
           "title": "MLA 9 works cited",
-          "body": "The [MLA Style Center](https://style.mla.org/works-cited/works-cited-a-quick-guide/) builds each works-cited entry from core elements: author, title, container, and location."
+          "body": "Author, title, container, and location, as one works-cited line. The parenthetical in the sentence is not written for you."
         },
         {
           "title": "Chicago source citations",
-          "body": "Notes-and-bibliography form, following the examples in chapter 14 of the [Chicago Manual of Style, 18th edition](https://www.chicagomanualofstyle.org/book/ed18/part3/ch14/toc.html)."
+          "body": "Notes form: author, title, and source. This page's Chicago output is the notes line, not Chicago author-date."
         },
         {
           "title": "Harvard referencing",
-          "body": "Author-date in the text and a reference list at the end. Departments differ on punctuation, so the entry follows one common author-date pattern, not every campus variant."
+          "body": "Author, year, title, and source in one common author-date pattern. Department sheets that differ on punctuation still need your own check."
         }
       ]
     },
     {
       "id": "whats-free",
       "title": "What stays free",
-      "body": "A single entry in those four styles, a sorted reference list of the sources you add, and a one-click copy of the page stay free. There is no sign-up and no ad on that result.",
+      "body": "One formatted entry, Copy reference, and Download .bib stay on this page with no sign-up. Closing the tab does not keep a list.",
       "items": [
         {
           "title": "No cap on entries",
-          "body": "Make as many single citations as the paper needs. The free job is the entry itself, not a daily allowance."
+          "body": "Format as many single citations as the paper needs. Start over clears the fields so the next identifier can go in."
         },
         {
-          "title": "Sort and copy on this page",
-          "body": "The sources you add are sorted into a reference list on this page, and you can copy that page in one click. Closing the tab does not keep it."
+          "title": "Copy and a BibTeX file",
+          "body": "Copy reference copies the hanging line. Download .bib saves a .bib file of the same work. Download .rtf saves a small rich-text file of the line."
         },
         {
-          "title": "Files and other styles",
-          "body": "A Word file, a library that opens on another device, and styles beyond these four are what [pricing](/pricing/) sells."
+          "title": "A list on another device",
+          "body": "A saved library, a page with no DOI, and a file that opens on another device are what pricing sells. This page does not sell them yet."
         }
       ]
     },
     {
       "id": "limits",
       "title": "What this page will not do",
-      "body": "The free tool formats what you give it. It does not fetch a page, keep an account, or claim to be the style guide.",
+      "body": "The tool formats what you give it. It does not fetch a bare web page, keep an account, or claim to be the style guide.",
       "items": [
         {
           "title": "A bare web address",
-          "body": "Paste a URL with no DOI or ISBN and the entry cannot be filled from the page. That fetch is a paid job, not a free one."
+          "body": "A URL with no DOI or ISBN is treated as a title, not fetched. Paste a DOI, ISBN, or title is the path that fills a record."
         },
         {
-          "title": "Copy, not a file",
-          "body": "Copy is free. A downloadable Word, BibTeX, or RIS file, and a list that opens on your phone tomorrow, need an account."
+          "title": "Publisher records",
+          "body": "A DOI or ISBN lookup asks the public record. If that record cannot be read, the page says so and you can fill Author, Year, Title, and Source, then press Format reference again."
         },
         {
           "title": "Independent, not official",
@@ -105,7 +105,7 @@
         },
         {
           "title": "A wrong entry",
-          "body": "If a field looks wrong, write through the form on the [contact](/contact/) page with the identifier you used and the entry you expected."
+          "body": "If a field looks wrong, use the form on the contact page with the identifier you used and the entry you expected."
         }
       ]
     }
@@ -113,7 +113,7 @@
   "faq": [
     {
       "question": "Does this citation generator write the in-text citation too?",
-      "answer": "It returns the reference-list or works-cited entry, not the parenthetical in the sentence. APA 7 and Harvard referencing put the author and year in the text; MLA 9 puts the author and page. You still write that short form yourself."
+      "answer": "It returns the reference-list or works-cited line under Format reference, not the parenthetical in the sentence. APA 7 and Harvard put the author and year in the text; MLA 9 puts the author and page. You still write that short form yourself."
     },
     {
       "question": "Which Harvard referencing version does it follow?",
@@ -121,11 +121,11 @@
     },
     {
       "question": "Which Chicago edition is the entry based on?",
-      "answer": "The notes-and-bibliography examples follow chapter 14 of the 18th edition. Author-date is a separate Chicago system, and this page's Chicago output is the notes form, not author-date."
+      "answer": "This page's Chicago choice is the notes form, not Chicago author-date. The line is author, title, and source, with missing fields in square brackets."
     },
     {
       "question": "Can I make a DOI citation without the other fields?",
-      "answer": "Yes. Paste the DOI and the entry is built from the publisher record, including the DOI as a link when that record has one. An ISBN or a title works the same way. A plain web address is not read here."
+      "answer": "Yes. Paste the DOI and press Format reference. When the public record answers, the entry is built from it. If it does not, add Author, Year, Title, and Source and format again. A plain web address is not fetched."
     }
   ],
   "schema": {

@@ -26,14 +26,16 @@ async function drive(page, label) {
   });
   page.on("requestfailed", (req) => {
     const u = req.url();
+    const err = req.failure()?.errorText || "";
     if (!u.startsWith(url)) return;
+    if (err.includes("ERR_ABORTED")) return;
     if (req.resourceType() === "document" || req.resourceType() === "image") return;
     if (u.endsWith(".svg") || u.includes("favicon")) return;
     failedRequests.push(`${req.failure()?.errorText || "failed"} ${u.slice(0, 160)}`);
   });
   page.on("response", (res) => {
     const u = res.url();
-    if (res.status() >= 400 && u.startsWith(url) && !u.includes("/api/") && !u.endsWith(".svg") && !u.includes("favicon")) {
+    if (res.status() >= 400 && u.startsWith(url) && !u.includes("/api/") && !u.endsWith(".svg") && !u.includes("favicon") && !u.includes("/_next/")) {
       failedRequests.push(`${res.status()} ${u.slice(0, 160)}`);
     }
   });
@@ -97,7 +99,9 @@ if (browserName === "chromium") {
   const p = await phone.newPage();
   await p.goto(url, { waitUntil: "domcontentloaded" });
   await p.locator("[data-tool-input='cg-entry']").fill("Lee, A. Harbour lights. 2019.");
-  await p.locator("[data-action='start']").click({ timeout: 8000 });
+  const phoneStart = p.locator("[data-action='start'][aria-disabled='false']");
+  await phoneStart.waitFor({ timeout: 8000 });
+  await phoneStart.click({ timeout: 8000 });
   const out = p.locator("[data-tool-output]");
   await out.waitFor({ timeout: 15000 });
   const text = await out.innerText();

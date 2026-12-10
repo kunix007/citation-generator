@@ -23,7 +23,7 @@ export function CheckoutPage() {
           </section>
         ))}
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig as SiteConfig} />
     </>
   );
 }

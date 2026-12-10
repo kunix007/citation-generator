@@ -163,8 +163,7 @@ export function CitationTool({ t, id = "tool" }: Props) {
       <button type="button" className="more-toggle" aria-expanded={more} onClick={() => setMore((v) => !v)}>
         {more ? "Hide extra fields" : "Add author, year, title, source"}
       </button>
-      {more ? (
-        <div className="extra-fields">
+      <div className={more ? "extra-fields" : "extra-fields collapsed"}>
           <label className="field" htmlFor="cg-author">
             <span>{t.authorLabel}</span>
             <input id="cg-author" data-tool-input="cg-author" data-input="cg-author" value={author} placeholder={t.authorPlaceholder} onChange={(e) => setAuthor(e.target.value)} />
@@ -182,7 +181,6 @@ export function CitationTool({ t, id = "tool" }: Props) {
             <input id="cg-source" data-tool-input="cg-source" data-input="cg-source" value={source} placeholder={t.sourcePlaceholder} onChange={(e) => setSource(e.target.value)} />
           </label>
         </div>
-      ) : null}
       {error ? (
         <p className="tool-error" role="alert">
           {error}

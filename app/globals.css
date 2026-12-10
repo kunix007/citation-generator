@@ -149,13 +149,14 @@ button.quiet {
 }
 .steps { grid-template-columns: 1fr; }
 .closing a { color: var(--gold); }
-.site-footer { border-top: 0; padding: 28px 20px 40px; max-width: var(--container); margin: 0 auto; }
+.site-footer { border-top: 0; padding: 28px 0 40px; }
+.foot-inner { max-width: var(--container); margin: 0 auto; padding: 0 20px; }
 .foot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 20px; }
 .foot-title { font-weight: 650; margin: 0 0 8px; }
 .site-footer ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
 .site-footer a { text-decoration: none; }
 .foot-note { font-size: 0.9rem; opacity: 0.85; }
-.sr-fields[hidden] { display: none; }
+.extra-fields.collapsed { display: none; }
 .price-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
 .price-card .amount { font-family: var(--display); font-size: 2.4rem; margin: 8px 0; }
 .contact-form { display: flex; flex-direction: column; gap: 12px; max-width: 640px; }

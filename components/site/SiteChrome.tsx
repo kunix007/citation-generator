@@ -4,24 +4,27 @@ import Link from "next/link";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
-import config from "@/lib/site-config.json";
 
-const site = config as SiteConfig;
-
-export function SiteHeader({ config: given }: { config: SiteConfig }) {
-  const pathname = usePathname() || "/";
-  const nav = given.nav;
+export function SiteHeader({
+  config,
+  currentPath,
+}: {
+  config: SiteConfig;
+  currentPath?: string;
+}) {
+  const pathname = usePathname() || currentPath || "/";
+  const nav = config.nav ?? [];
   const [open, setOpen] = useState(false);
   return (
     <header className="bar">
       <Link href="/" className="brand">
-        {given.brandLogo ? (
+        {config.brandLogo ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={given.brandLogo} alt="" width={28} height={28} />
+          <img className="brand-logo" src={config.brandLogo} alt="" width={28} height={28} />
         ) : (
           <span className="mark" aria-hidden="true" />
         )}
-        <span>{given.brandName}</span>
+        <span>{config.brandName}</span>
       </Link>
       <nav className="desk-nav" aria-label="Primary">
         {nav.map((item) => {
@@ -49,25 +52,27 @@ export function SiteHeader({ config: given }: { config: SiteConfig }) {
   );
 }
 
-export function SiteFooter({ config: given = site }: { config?: SiteConfig }) {
-  const groups = given.footerGroups ?? [];
+export function SiteFooter({ config }: { config: SiteConfig }) {
+  const groups = config.footerGroups ?? [];
   return (
-    <footer className="foot">
-      <div className="foot-grid">
-        {groups.map((group) => (
-          <div key={group.title}>
-            <p className="foot-title">{group.title}</p>
-            <ul>
-              {group.links.map((link) => (
-                <li key={link.href}>
-                  <Link href={link.href}>{link.label}</Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
+    <footer className="site-footer">
+      <div className="foot-inner">
+        <div className="foot-grid">
+          {groups.map((group) => (
+            <div key={group.title}>
+              <p className="foot-title">{group.title}</p>
+              <ul>
+                {group.links.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href}>{link.label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        {config.footerNote ? <p className="foot-note">{config.footerNote}</p> : null}
       </div>
-      {given.footerNote ? <p className="fine">{given.footerNote}</p> : null}
     </footer>
   );
 }

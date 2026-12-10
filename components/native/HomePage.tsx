@@ -74,7 +74,7 @@ export function HomePage() {
           <a href="#tool">{t.startFormat}</a>
         </p>
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig as SiteConfig} />
     </>
   );
 }

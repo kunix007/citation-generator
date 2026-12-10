@@ -35,11 +35,7 @@ export function PricingPage() {
                     <li key={item}>{item}</li>
                   ))}
                 </ul>
-                {(siteConfig as SiteConfig).publicSalesAllowed && tier.href && tier.id && tier.id !== "free" ? (
-                  <a className="primary" href={`/api/pay/checkout?plan=${tier.id}`} data-shipsite-checkout data-product={tier.id}>
-                    {tier.cta || tier.name}
-                  </a>
-                ) : tier.id && tier.id !== "free" ? (
+                {tier.id && tier.id !== "free" ? (
                   <p className="coming">Coming soon</p>
                 ) : (
                   <Link className="primary" href="/#tool">
@@ -63,7 +59,7 @@ export function PricingPage() {
           </details>
         ))}
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig as SiteConfig} />
     </>
   );
 }

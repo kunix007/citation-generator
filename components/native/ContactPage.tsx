@@ -72,7 +72,7 @@ export function ContactPage() {
           </section>
         ))}
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig as SiteConfig} />
     </>
   );
 }

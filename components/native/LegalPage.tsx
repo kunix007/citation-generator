@@ -28,7 +28,7 @@ export function LegalPage({ path, copy }: { path: string; copy: Copy }) {
           <a href="/#tool">Format a reference</a>
         </p>
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig as SiteConfig} />
     </>
   );
 }

@@ -1,0 +1,228 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import type { UiStrings } from "@/lib/ui-strings";
+import {
+  type StyleId,
+  type Work,
+  emptyWork,
+  formatReference,
+  looksLikeDoi,
+  looksLikeIsbn,
+  lookupDoi,
+  lookupIsbn,
+  mergeManual,
+  toBibTeX,
+} from "@/lib/citation";
+
+const STYLES: { value: StyleId; label: string }[] = [
+  { value: "apa7", label: "APA 7" },
+  { value: "mla9", label: "MLA 9" },
+  { value: "chicago", label: "Chicago" },
+  { value: "harvard", label: "Harvard" },
+];
+
+type Props = { t: UiStrings; id?: string };
+
+export function CitationTool({ t, id = "tool" }: Props) {
+  const [style, setStyle] = useState<StyleId>("apa7");
+  const [entry, setEntry] = useState("");
+  const [author, setAuthor] = useState("");
+  const [year, setYear] = useState("");
+  const [title, setTitle] = useState("");
+  const [source, setSource] = useState("");
+  const [state, setState] = useState<"empty" | "processing" | "success" | "error">("empty");
+  const [progress, setProgress] = useState(0);
+  const [reference, setReference] = useState("");
+  const [work, setWork] = useState<Work | null>(null);
+  const [copied, setCopied] = useState(false);
+  const [error, setError] = useState("");
+  const [more, setMore] = useState(false);
+
+  const ready = entry.trim().length > 0;
+  const label = ready ? t.startFormat : t.startNeedEntry;
+
+  const manual = useMemo(
+    () => ({
+      authors: author.trim() ? author.split(/\s*;\s*/) : [],
+      year: year.trim(),
+      title: title.trim(),
+      source: source.trim(),
+    }),
+    [author, year, title, source],
+  );
+
+  async function run() {
+    if (!ready) {
+      document.getElementById("cg-entry")?.focus();
+      setError(t.emptyEntry);
+      setState("error");
+      return;
+    }
+    setError("");
+    setCopied(false);
+    setState("processing");
+    setProgress(12);
+    const timer = window.setInterval(() => setProgress((p) => Math.min(90, p + 8)), 120);
+    try {
+      let base = emptyWork();
+      const doi = looksLikeDoi(entry);
+      const isbn = looksLikeIsbn(entry);
+      if (doi) {
+        base = await lookupDoi(doi);
+        base.doi = doi;
+      } else if (isbn && !/[a-zA-Z]{3,}/.test(entry)) {
+        base = await lookupIsbn(isbn);
+      } else {
+        base.title = title.trim() || entry.trim();
+        base.type = "unknown";
+      }
+      const merged = mergeManual(base, manual);
+      if (!merged.title) merged.title = entry.trim();
+      const text = formatReference(style, merged);
+      setWork(merged);
+      setReference(text);
+      setProgress(100);
+      setState("success");
+    } catch {
+      const merged = mergeManual(emptyWork(), {
+        ...manual,
+        title: title.trim() || entry.trim(),
+      });
+      if (looksLikeDoi(entry)) merged.doi = looksLikeDoi(entry) || "";
+      setWork(merged);
+      setReference(formatReference(style, merged));
+      setError(t.lookupFailed);
+      setState("success");
+    } finally {
+      window.clearInterval(timer);
+    }
+  }
+
+  function download(kind: "bib" | "rtf") {
+    if (!work || !reference) return;
+    const body = kind === "bib" ? toBibTeX(work) : `{\\rtf1\\ansi ${reference.replace(/[\\{}]/g, "")}}`;
+    const blob = new Blob([body], { type: kind === "bib" ? "application/x-bibtex" : "application/rtf" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = kind === "bib" ? "reference.bib" : "reference.rtf";
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(reference);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
+  }
+
+  function reset() {
+    setEntry("");
+    setAuthor("");
+    setYear("");
+    setTitle("");
+    setSource("");
+    setReference("");
+    setWork(null);
+    setState("empty");
+    setError("");
+    setProgress(0);
+    setCopied(false);
+  }
+
+  return (
+    <section id={id} className="tool-card" data-capability="citation-entry" data-operation="tool-spec" data-tool="citation-entry" data-state={state}>
+      <header className="tool-head">
+        <p className="tool-style-name">{STYLES.find((s) => s.value === style)?.label}</p>
+      </header>
+      <label className="field" htmlFor="cg-style">
+        <span>{t.styleLabel}</span>
+        <select id="cg-style" data-tool-input="cg-style" data-input="cg-style" value={style} onChange={(e) => setStyle(e.target.value as StyleId)}>
+          {STYLES.map((s) => (
+            <option key={s.value} value={s.value}>
+              {s.label}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label className="field" htmlFor="cg-entry">
+        <span>{t.entryLabel}</span>
+        <input
+          id="cg-entry"
+          data-tool-input="cg-entry"
+          data-input="cg-entry"
+          value={entry}
+          placeholder={t.entryPlaceholder}
+          onChange={(e) => setEntry(e.target.value)}
+          autoComplete="off"
+        />
+      </label>
+      <button type="button" className="more-toggle" aria-expanded={more} onClick={() => setMore((v) => !v)}>
+        {more ? "Hide extra fields" : "Add author, year, title, source"}
+      </button>
+      {more ? (
+        <div className="extra-fields">
+          <label className="field" htmlFor="cg-author">
+            <span>{t.authorLabel}</span>
+            <input id="cg-author" data-tool-input="cg-author" data-input="cg-author" value={author} placeholder={t.authorPlaceholder} onChange={(e) => setAuthor(e.target.value)} />
+          </label>
+          <label className="field" htmlFor="cg-year">
+            <span>{t.yearLabel}</span>
+            <input id="cg-year" data-tool-input="cg-year" data-input="cg-year" value={year} placeholder={t.yearPlaceholder} onChange={(e) => setYear(e.target.value)} />
+          </label>
+          <label className="field" htmlFor="cg-title">
+            <span>{t.titleLabel}</span>
+            <input id="cg-title" data-tool-input="cg-title" data-input="cg-title" value={title} placeholder={t.titlePlaceholder} onChange={(e) => setTitle(e.target.value)} />
+          </label>
+          <label className="field" htmlFor="cg-source">
+            <span>{t.sourceLabel}</span>
+            <input id="cg-source" data-tool-input="cg-source" data-input="cg-source" value={source} placeholder={t.sourcePlaceholder} onChange={(e) => setSource(e.target.value)} />
+          </label>
+        </div>
+      ) : null}
+      {error ? (
+        <p className="tool-error" role="alert">
+          {error}
+        </p>
+      ) : null}
+      <button
+        type="button"
+        className="primary"
+        data-action="start"
+        aria-disabled={ready ? undefined : "true"}
+        aria-busy={state === "processing" ? "true" : undefined}
+        onClick={() => void run()}
+      >
+        {state === "processing" ? t.formatting : label}
+      </button>
+      {state === "processing" ? (
+        <div className="progress" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress} aria-label={t.progressLabel}>
+          <span style={{ width: `${progress}%` }} />
+        </div>
+      ) : null}
+      {state === "success" && reference ? (
+        <div className="result" data-tool-output data-state="success">
+          <p className="hanging">{reference}</p>
+          <p className="hint">{t.missingMarked}</p>
+          <div className="result-actions">
+            <button type="button" className="primary" onClick={() => void copy()} data-action="copy">
+              {copied ? t.copied : t.copyReference}
+            </button>
+            <button type="button" className="quiet" onClick={() => download("bib")} data-action="download-bib">
+              {t.downloadBib}
+            </button>
+            <button type="button" className="quiet" onClick={() => download("rtf")} data-action="download-rtf">
+              {t.downloadRtf}
+            </button>
+            <button type="button" className="text-link" onClick={reset} data-action="reset">
+              {t.startOver}
+            </button>
+          </div>
+        </div>
+      ) : null}
+    </section>
+  );
+}

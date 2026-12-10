@@ -1021,6 +1021,12 @@
 },
   "fontLinks": ["https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Fraunces:wght@400;700&display=swap"],
   "ogImage": "/images/home-hero.png",
+  "nav": [
+    { "label": "Generator", "href": "/" },
+    { "label": "Pricing", "href": "/pricing/" },
+    { "label": "Contact", "href": "/contact/" }
+  ],
+  "publicSalesAllowed": false,
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
   {

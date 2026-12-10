@@ -1,49 +1,175 @@
-@import "tailwindcss";
+:root {
+  --bg: #14352c;
+  --surface: #f4efe4;
+  --ink: #14241e;
+  --accent: #b42318;
+  --accent-dim: #8a3a34;
+  --gold: #c8a15a;
+  --line: #d9d0c0;
+  --container: 1120px;
+  --space: 1.25rem;
+  --font: "Source Sans 3", "Segoe UI", sans-serif;
+  --display: "Fraunces", Georgia, serif;
+  --radius: 10px;
+}
 
-/* This site's stylesheet. It is the site's own file: its engineer writes the
-   design system here (the :root values, the base styles, anything else).
-   The platform ships no values and no base styles. The block below only
-   names Tailwind utilities after CSS variables (bg-accent → var(--accent),
-   rounded-control → var(--radius-control), …) so the site's own markup has
-   class names to use; a variable the site does not define paints nothing. Rename, extend or delete it as the design needs. */
-@theme inline {
-  --color-background: var(--background);
-  --color-surface: var(--surface);
-  --color-surface-alt: var(--surface-alt);
-  --color-foreground: var(--text);
-  --color-muted: var(--text-muted);
-  --color-line: var(--line);
-  --color-accent: var(--accent);
-  --color-accent-ink: var(--accent-ink);
-  --color-on-accent: var(--on-accent);
-  --color-accent-soft: var(--accent-soft);
-  --color-accent-line: var(--accent-line);
-  --color-secondary: var(--secondary);
-  --color-secondary-ink: var(--secondary-ink);
-  --color-secondary-soft: var(--secondary-soft);
-  --color-secondary-line: var(--secondary-line);
-  --color-ok: var(--ok);
-  --color-warn: var(--warn);
-  --color-bad: var(--bad);
-  --color-ok-ink: var(--ok-ink);
-  --color-warn-ink: var(--warn-ink);
-  --color-bad-ink: var(--bad-ink);
-  --color-ok-soft: var(--ok-soft);
-  --color-warn-soft: var(--warn-soft);
-  --color-bad-soft: var(--bad-soft);
-  --color-ok-line: var(--ok-line);
-  --color-warn-line: var(--warn-line);
-  --color-bad-line: var(--bad-line);
-
-  --spacing-related: var(--space-related);
-  --spacing-group: var(--space-group);
-  --spacing-section: var(--space-section);
-
-  --text-display: var(--type-display);
-  --text-title: var(--type-title);
-  --text-heading: var(--type-heading);
-  --text-lead: var(--type-lead);
-
-  --radius-panel: var(--radius);
-  --radius-control: var(--radius-control);
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--surface);
+  font-family: var(--font);
+  font-size: 18px;
+  line-height: 1.5;
+}
+a { color: inherit; }
+.skip {
+  position: absolute;
+  left: 8px;
+  top: -40px;
+  background: var(--surface);
+  color: var(--ink);
+  padding: 8px 12px;
+  z-index: 9;
+}
+.skip:focus { top: 8px; }
+.site-header { background: var(--bg); color: var(--surface); }
+.bar {
+  max-width: var(--container);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: 64px;
+  padding: 8px 20px;
+}
+.brand { display: flex; align-items: center; gap: 8px; font-family: var(--display); text-decoration: none; font-weight: 560; }
+.desk-nav { display: flex; gap: 20px; }
+.desk-nav a { text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+.desk-nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; }
+.bar-end { margin-left: auto; }
+.phone-nav { display: none; }
+.first {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 28px 20px 36px;
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 28px;
+  align-items: start;
+}
+h1 {
+  font-family: var(--display);
+  font-weight: 560;
+  font-size: clamp(2.4rem, 4vw, 3.4rem);
+  line-height: 1.1;
+  margin: 0 0 12px;
+  text-wrap: balance;
+  color: var(--surface);
+}
+.lede { margin: 0; max-width: 36ch; font-size: 1.15rem; }
+.tool-card {
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: var(--radius);
+  padding: 18px 18px 20px;
+}
+.tool-head { border-bottom: 1px solid var(--line); margin: -4px 0 12px; padding-bottom: 8px; }
+.tool-style-name { margin: 0; font-family: var(--display); font-size: 1.15rem; }
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; font-size: 0.95rem; }
+.field input, .field select, textarea {
+  min-height: 48px;
+  border: 2px solid #5c5348;
+  border-radius: 8px;
+  background: #fffdf8;
+  color: var(--ink);
+  font: inherit;
+  padding: 8px 12px;
+}
+.field select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, #14241e 50%), linear-gradient(135deg, #14241e 50%, transparent 50%); background-position: calc(100% - 18px) 22px, calc(100% - 12px) 22px; background-size: 6px 6px, 6px 6px; background-repeat: no-repeat; }
+button.primary, a.primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+  text-decoration: none;
+}
+button.primary[aria-disabled="true"] { background: var(--accent-dim); color: #f3d7d4; }
+button.primary:hover { background: #9a1e14; }
+button.primary:active { background: #7d1810; }
+button.primary:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.more-toggle, .text-link {
+  background: none;
+  border: 0;
+  color: var(--accent);
+  text-decoration: underline;
+  min-height: 44px;
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+.progress { height: 8px; background: #e4dccb; border-radius: 99px; margin-top: 10px; }
+.progress span { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+.result { margin-top: 16px; animation: arrive 0.35s ease-out; }
+.hanging { padding-left: 1.5rem; text-indent: -1.5rem; font-size: 1.05rem; }
+.hint { font-size: 0.9rem; color: #3d4a44; }
+.result-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+button.quiet {
+  min-height: 44px;
+  border: 2px solid var(--ink);
+  background: transparent;
+  border-radius: 8px;
+  font: inherit;
+  padding: 0 14px;
+  cursor: pointer;
+}
+.tool-error { color: var(--accent); margin: 0 0 8px; }
+.page-section, .closing, .legal, .price-wrap {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 28px 20px;
+  color: var(--surface);
+}
+.page-section h2, .legal h1, .price-wrap h1 { font-family: var(--display); font-weight: 560; text-wrap: balance; }
+.cards, .steps { display: grid; gap: 16px; padding: 0; list-style: none; }
+.cards { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.cards li, .price-card {
+  background: #1c463b;
+  border-radius: var(--radius);
+  padding: 16px;
+}
+.steps { grid-template-columns: 1fr; }
+.closing a { color: var(--gold); }
+.site-footer { border-top: 0; padding: 28px 20px 40px; max-width: var(--container); margin: 0 auto; }
+.foot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 20px; }
+.foot-title { font-weight: 650; margin: 0 0 8px; }
+.site-footer ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.site-footer a { text-decoration: none; }
+.foot-note { font-size: 0.9rem; opacity: 0.85; }
+.sr-fields[hidden] { display: none; }
+.price-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.price-card .amount { font-family: var(--display); font-size: 2.4rem; margin: 8px 0; }
+.contact-form { display: flex; flex-direction: column; gap: 12px; max-width: 640px; }
+.contact-form textarea { min-height: 140px; font: inherit; }
+@media (max-width: 800px) {
+  .desk-nav, .bar-end { display: none; }
+  .phone-nav { display: block; margin-left: auto; }
+  .phone-nav summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
+  .phone-panel { display: flex; flex-direction: column; gap: 8px; background: #1c463b; padding: 12px; border-radius: 8px; }
+  .first { grid-template-columns: 1fr; padding-top: 16px; }
+  h1 { font-size: 2rem; }
+}
+@keyframes arrive { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .result { animation: none; }
+  html { scroll-behavior: auto; }
 }

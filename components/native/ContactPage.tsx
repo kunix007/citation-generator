@@ -1,0 +1,78 @@
+"use client";
+
+import { useState } from "react";
+import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+import siteConfig from "@/lib/site-config.json";
+import type { SiteConfig } from "@/lib/site-config";
+import { renderCopy } from "@/lib/render-copy";
+import { CitationTool } from "@/components/native/CitationTool";
+import { uiStringsFor } from "@/lib/ui-strings";
+import contact from "@/content/contact.json";
+
+export function ContactPage() {
+  const t = uiStringsFor(siteConfig.language);
+  const copy = contact as { h1: string; heroText?: string; sections?: { id: string; title?: string; body?: string }[] };
+  const [status, setStatus] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    setBusy(true);
+    setStatus(t.contactSending);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          email: String(data.get("email") || ""),
+          name: String(data.get("name") || ""),
+          message: String(data.get("message") || ""),
+        }),
+      });
+      setStatus(res.ok ? t.contactStored : t.contactFailed);
+    } catch {
+      setStatus(t.contactFailed);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <>
+      <SiteHeader config={siteConfig as SiteConfig} />
+      <main id="content" className="price-wrap">
+        <h1>{copy.h1}</h1>
+        {copy.heroText ? <p>{renderCopy(copy.heroText)}</p> : null}
+        <form className="contact-form" data-shipsite-contact onSubmit={onSubmit}>
+          <label className="field" htmlFor="contact-name">
+            <span>{t.contactName}</span>
+            <input id="contact-name" name="name" autoComplete="name" />
+          </label>
+          <label className="field" htmlFor="contact-email">
+            <span>{t.contactEmail}</span>
+            <input id="contact-email" type="email" name="email" required autoComplete="email" />
+          </label>
+          <label className="field" htmlFor="contact-message">
+            <span>{t.contactMessage}</span>
+            <textarea id="contact-message" name="message" required />
+          </label>
+          <button className="primary" type="submit" aria-busy={busy ? "true" : undefined}>
+            {busy ? t.contactSending : t.contactSend}
+          </button>
+          <p data-shipsite-status role="status" aria-live="polite">
+            {status}
+          </p>
+        </form>
+        <CitationTool t={t} id="tool" />
+        {(copy.sections ?? []).map((section) => (
+          <section key={section.id} id={section.id}>
+            {section.title ? <h2>{section.title}</h2> : null}
+            {section.body ? <p>{renderCopy(section.body)}</p> : null}
+          </section>
+        ))}
+      </main>
+      <SiteFooter />
+    </>
+  );
+}

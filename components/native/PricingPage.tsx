@@ -52,12 +52,14 @@ export function PricingPage() {
             {section.body ? <p>{renderCopy(section.body)}</p> : null}
           </section>
         ))}
-        {copy.faq?.map((item) => (
-          <details key={item.question}>
-            <summary>{item.question}</summary>
-            <p>{renderCopy(item.answer)}</p>
-          </details>
-        ))}
+        <section className="faq" aria-label="Questions">
+          {copy.faq?.map((item) => (
+            <details key={item.question}>
+              <summary>{item.question}</summary>
+              <p>{renderCopy(item.answer)}</p>
+            </details>
+          ))}
+        </section>
       </main>
       <SiteFooter config={siteConfig as SiteConfig} />
     </>

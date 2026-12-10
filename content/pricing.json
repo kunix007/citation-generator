@@ -6,30 +6,30 @@
   "ctas": [
     {
       "label": "Start Pro",
-      "href": "/checkout/",
+      "href": "/pricing/",
       "primary": true,
-      "action": "checkout",
+      "action": "later",
       "product": "pro"
     },
     {
       "label": "Start Pro yearly",
-      "href": "/checkout/",
+      "href": "/pricing/",
       "primary": false,
-      "action": "checkout",
+      "action": "later",
       "product": "pro-annual"
     },
     {
       "label": "Start Studio",
-      "href": "/checkout/",
+      "href": "/pricing/",
       "primary": false,
-      "action": "checkout",
+      "action": "later",
       "product": "studio"
     },
     {
       "label": "Start Studio yearly",
-      "href": "/checkout/",
+      "href": "/pricing/",
       "primary": false,
-      "action": "checkout",
+      "action": "later",
       "product": "studio-annual"
     },
     {

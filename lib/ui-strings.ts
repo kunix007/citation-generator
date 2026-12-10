@@ -26,6 +26,8 @@ const primary = {
   downloadBib: "Download .bib",
   downloadRtf: "Download .rtf",
   startOver: "Start over",
+  showExtra: "Add author, year, title, source",
+  hideExtra: "Hide extra fields",
   missingMarked: "Missing fields are in square brackets.",
   lookupFailed: "The public record could not be read. Add the fields you know and format again.",
   emptyEntry: "Paste a DOI, ISBN, or title first.",

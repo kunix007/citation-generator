@@ -31,7 +31,7 @@ export function CitationTool({ t, id = "tool" }: Props) {
   const [year, setYear] = useState("");
   const [title, setTitle] = useState("");
   const [source, setSource] = useState("");
-  const [state, setState] = useState<"empty" | "processing" | "success" | "error">("empty");
+  const [state, setState] = useState<"idle" | "working" | "success" | "error">("idle");
   const [progress, setProgress] = useState(0);
   const [reference, setReference] = useState("");
   const [work, setWork] = useState<Work | null>(null);
@@ -61,7 +61,7 @@ export function CitationTool({ t, id = "tool" }: Props) {
     }
     setError("");
     setCopied(false);
-    setState("processing");
+    setState("working");
     setProgress(12);
     const timer = window.setInterval(() => setProgress((p) => Math.min(90, p + 8)), 120);
     try {
@@ -127,14 +127,14 @@ export function CitationTool({ t, id = "tool" }: Props) {
     setSource("");
     setReference("");
     setWork(null);
-    setState("empty");
+    setState("idle");
     setError("");
     setProgress(0);
     setCopied(false);
   }
 
   return (
-    <section id={id} className="tool-card" data-capability="citation-entry" data-operation="tool-spec" data-tool="citation-entry" data-state={state}>
+    <section id={id} className="tool-card capability-actions" data-capability="citation-entry" data-operation="tool-spec" data-tool="citation-entry" data-state={state}>
       <header className="tool-head">
         <p className="tool-style-name">{STYLES.find((s) => s.value === style)?.label}</p>
       </header>
@@ -161,9 +161,9 @@ export function CitationTool({ t, id = "tool" }: Props) {
         />
       </label>
       <button type="button" className="more-toggle" aria-expanded={more} onClick={() => setMore((v) => !v)}>
-        {more ? "Hide extra fields" : "Add author, year, title, source"}
+        {more ? t.hideExtra : t.showExtra}
       </button>
-      <div className={more ? "extra-fields" : "extra-fields collapsed"}>
+      <div className={more ? "extra-fields" : "extra-fields extra-fields-collapsed"}>
           <label className="field" htmlFor="cg-author">
             <span>{t.authorLabel}</span>
             <input id="cg-author" data-tool-input="cg-author" data-input="cg-author" value={author} placeholder={t.authorPlaceholder} onChange={(e) => setAuthor(e.target.value)} />
@@ -189,14 +189,15 @@ export function CitationTool({ t, id = "tool" }: Props) {
       <button
         type="button"
         className="primary"
+        data-jtbd-action=""
         data-action="start"
-        aria-disabled={ready ? undefined : "true"}
-        aria-busy={state === "processing" ? "true" : undefined}
+        aria-disabled={ready ? "false" : "true"}
+        aria-busy={state === "working" ? "true" : undefined}
         onClick={() => void run()}
       >
-        {state === "processing" ? t.formatting : label}
+        {state === "working" ? t.formatting : label}
       </button>
-      {state === "processing" ? (
+      {state === "working" ? (
         <div className="progress" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress} aria-label={t.progressLabel}>
           <span style={{ width: `${progress}%` }} />
         </div>

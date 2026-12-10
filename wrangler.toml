@@ -27,11 +27,13 @@ SHIPSITE_PROJECT_ID = "prj_7ff775b9-f99-citation-genera"
 binding = "DB"
 database_name = "citation-generator-preview"
 database_id = "17224bee-e4a6-4de7-b056-6450351c3f3a"
+migrations_dir = "migrations"
 
 [[env.production.d1_databases]]
 binding = "DB"
 database_name = "citation-generator-production"
 database_id = "a13e91ca-7229-4d51-9abf-b45499f8f10f"
+migrations_dir = "migrations"
 
 [env.preview]
 name = "citation-generator-preview"

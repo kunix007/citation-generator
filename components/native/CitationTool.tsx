@@ -1,7 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import type { UiStrings } from "@/lib/ui-strings";
+import { recordEvent } from "@/lib/events";
 import {
   type StyleId,
   type Work,
@@ -37,7 +38,7 @@ export function CitationTool({ t, id = "tool" }: Props) {
   const [work, setWork] = useState<Work | null>(null);
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState("");
-  const [more, setMore] = useState(true);
+  const attempt = useRef<{ id: string; started: boolean; completed: boolean }>({ id: "", started: false, completed: false });
 
   const ready = entry.trim().length > 0;
   const label = ready ? t.startFormat : t.startNeedEntry;
@@ -63,6 +64,12 @@ export function CitationTool({ t, id = "tool" }: Props) {
     setCopied(false);
     setState("working");
     setProgress(12);
+    if (!attempt.current.started) {
+      attempt.current = { id: crypto.randomUUID(), started: true, completed: false };
+      recordEvent("task_start", { attempt_id: attempt.current.id, style });
+    } else {
+      recordEvent("task_start", { attempt_id: attempt.current.id, style, retry: true });
+    }
     const timer = window.setInterval(() => setProgress((p) => Math.min(90, p + 8)), 120);
     try {
       let base = emptyWork();
@@ -84,6 +91,10 @@ export function CitationTool({ t, id = "tool" }: Props) {
       setReference(text);
       setProgress(100);
       setState("success");
+      if (!attempt.current.completed) {
+        attempt.current.completed = true;
+        recordEvent("task_complete", { attempt_id: attempt.current.id, style });
+      }
     } catch {
       const merged = mergeManual(emptyWork(), {
         ...manual,
@@ -93,7 +104,11 @@ export function CitationTool({ t, id = "tool" }: Props) {
       setWork(merged);
       setReference(formatReference(style, merged));
       setError(t.lookupFailed);
-      setState("success");
+      setState("error");
+      if (!attempt.current.completed) {
+        attempt.current.completed = true;
+        recordEvent("task_error", { attempt_id: attempt.current.id, style, reason: "lookup_failed" });
+      }
     } finally {
       window.clearInterval(timer);
     }
@@ -101,6 +116,7 @@ export function CitationTool({ t, id = "tool" }: Props) {
 
   function download(kind: "bib" | "rtf") {
     if (!work || !reference) return;
+    recordEvent("export", { format: kind, attempt_id: attempt.current.id });
     const body = kind === "bib" ? toBibTeX(work) : `{\\rtf1\\ansi ${reference.replace(/[\\{}]/g, "")}}`;
     const blob = new Blob([body], { type: kind === "bib" ? "application/x-bibtex" : "application/rtf" });
     const a = document.createElement("a");
@@ -111,6 +127,7 @@ export function CitationTool({ t, id = "tool" }: Props) {
   }
 
   async function copy() {
+    recordEvent("export", { format: "copy", attempt_id: attempt.current.id });
     try {
       await navigator.clipboard.writeText(reference);
       setCopied(true);
@@ -131,6 +148,7 @@ export function CitationTool({ t, id = "tool" }: Props) {
     setError("");
     setProgress(0);
     setCopied(false);
+    attempt.current = { id: "", started: false, completed: false };
   }
 
   return (

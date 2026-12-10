@@ -876,6 +876,7 @@
   "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["text-transform"],"toolPromises":["Parse a DOI, ISBN, title, or manual fields in the browser and return one APA 7, MLA 9, Chicago, or Harvard reference with missing fields marked."],"requiresAuth":true,"requiresBilling":false},
   "publicSalesAllowed": false,
   "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in","live_payment_keys"]},
+  "analyticsTags": null,
   "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
   "demandSelectionHash": "1a5bdbdd345ee50dc2aafb7e1698aec02d51cb79c73464fdd6c6f6ee712c3ecf",
   "assetPlan": [

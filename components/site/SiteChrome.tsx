@@ -1,9 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
+import { PageViewReporter, installShipsiteFunnel, recordEvent } from "@/lib/events";
+
+function FunnelInstaller() {
+  useEffect(() => {
+    installShipsiteFunnel();
+  }, []);
+  return null;
+}
 
 export function SiteHeader({
   config,
@@ -17,6 +25,8 @@ export function SiteHeader({
   const [open, setOpen] = useState(false);
   return (
     <header className="bar">
+      <PageViewReporter />
+      <FunnelInstaller />
       <Link href="/" className="brand">
         {config.brandLogo ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -29,8 +39,14 @@ export function SiteHeader({
       <nav className="desk-nav" aria-label="Primary">
         {nav.map((item) => {
           const current = pathname === item.href || pathname === item.href.replace(/\/$/, "");
+          const pricing = item.href === "/pricing" || item.href === "/pricing/";
           return (
-            <Link key={item.href} href={item.href} aria-current={current ? "page" : undefined}>
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={current ? "page" : undefined}
+              onClick={pricing ? () => recordEvent("upgrade_click", { moment: "nav" }) : undefined}
+            >
               {item.label}
             </Link>
           );
@@ -41,11 +57,21 @@ export function SiteHeader({
       </button>
       {open ? (
         <nav id="phone-nav" className="phone-nav" aria-label="Primary">
-          {nav.map((item) => (
-            <Link key={item.href} href={item.href} onClick={() => setOpen(false)}>
-              {item.label}
-            </Link>
-          ))}
+          {nav.map((item) => {
+            const pricing = item.href === "/pricing" || item.href === "/pricing/";
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => {
+                  setOpen(false);
+                  if (pricing) recordEvent("upgrade_click", { moment: "nav" });
+                }}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
       ) : null}
     </header>

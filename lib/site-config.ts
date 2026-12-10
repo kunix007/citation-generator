@@ -176,6 +176,15 @@ export type SiteConfig = {
   toolSpecs?: ToolSpec[];
   /** Pricing release authority, separate from required product capabilities. */
   publicSalesAllowed?: boolean;
+  /** Owner measurement tags. Null until the owner adds them. Pages read this
+   * object and never hard-code a tag id. */
+  analyticsTags?: {
+    ga4?: string;
+    clarity?: string;
+    cloudflare?: string;
+    gtm?: string;
+    plausible?: string | { src: string; domain: string };
+  } | null;
   runtimeRequirements?: {
     requiresCapability: boolean;
     requiredCapabilityOperations: string[];

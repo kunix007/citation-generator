@@ -37,7 +37,7 @@ export function CitationTool({ t, id = "tool" }: Props) {
   const [work, setWork] = useState<Work | null>(null);
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState("");
-  const [more, setMore] = useState(false);
+  const [more, setMore] = useState(true);
 
   const ready = entry.trim().length > 0;
   const label = ready ? t.startFormat : t.startNeedEntry;
@@ -160,10 +160,27 @@ export function CitationTool({ t, id = "tool" }: Props) {
           autoComplete="off"
         />
       </label>
-      <button type="button" className="more-toggle" aria-expanded={more} onClick={() => setMore((v) => !v)}>
-        {more ? t.hideExtra : t.showExtra}
+      <button
+        type="button"
+        className="text-link example-link"
+        data-shipsite-example=""
+        onClick={() => {
+          setEntry("10.1038/s41586-020-2649-2");
+          setAuthor("");
+          setYear("");
+          setTitle("");
+          setSource("");
+          setError("");
+          setState("idle");
+        }}
+      >
+        {t.tryExample}
       </button>
-      <div className={more ? "extra-fields" : "extra-fields extra-fields-collapsed"}>
+      <p className="hint" data-shipsite-example-credit="">
+        {t.exampleCredit}
+      </p>
+      
+      <div className="extra-fields">
           <label className="field" htmlFor="cg-author">
             <span>{t.authorLabel}</span>
             <input id="cg-author" data-tool-input="cg-author" data-input="cg-author" value={author} placeholder={t.authorPlaceholder} onChange={(e) => setAuthor(e.target.value)} />

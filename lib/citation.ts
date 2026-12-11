@@ -30,6 +30,12 @@ export function looksLikeDoi(raw: string): string | null {
   return m ? m[0].replace(/[.,;]+$/, "") : null;
 }
 
+export function looksLikeUrl(raw: string): string | null {
+  const s = raw.trim();
+  if (/^https?:\/\/\S+\.\S+/i.test(s) || /^www\.\S+\.\S+/i.test(s)) return s;
+  return null;
+}
+
 export function looksLikeIsbn(raw: string): string | null {
   const digits = raw.replace(/[^0-9Xx]/g, "");
   if (digits.length === 10 || digits.length === 13) return digits;

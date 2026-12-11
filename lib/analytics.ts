@@ -29,6 +29,7 @@ export type SiteEventName =
   | "checkout"
   | "purchase"
   | "upgrade_click"
+  | "url_fetch_limit"
   | "page_view";
 
 type RecordedEvent = { name: string; path: string; at: string };

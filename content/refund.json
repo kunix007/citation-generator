@@ -8,11 +8,6 @@
       "label": "Request a refund",
       "href": "/contact/",
       "primary": true
-    },
-    {
-      "label": "Open your account",
-      "href": "/account/",
-      "primary": false
     }
   ],
   "sections": [
@@ -27,7 +22,7 @@
         },
         {
           "title": "Where it shows",
-          "body": "After the request is applied, the [account page](/account/) shows the plan through the end of the period already paid."
+          "body": "After the request is applied, the account page shows the plan through the end of the period already paid."
         },
         {
           "title": "The agreement",

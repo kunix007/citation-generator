@@ -20,7 +20,7 @@ export function BibliographyGeneratorPage() {
   return (
     <>
       <SiteHeader config={siteConfig as SiteConfig} />
-      <main id="content">
+      <main id="main">
         <div className="first">
           <div className="lede-col">
             <h1>{copy.h1}</h1>

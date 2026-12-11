@@ -8,7 +8,10 @@ type Copy = {
   h1?: string;
   title?: string;
   description?: string;
-  sections?: { id: string; title?: string; body?: string }[];
+  heroText?: string;
+  ctas?: { label: string; href: string; primary?: boolean }[];
+  sections?: { id: string; title?: string; body?: string; items?: { title: string; body: string }[] }[];
+  faq?: { question: string; answer: string }[];
 };
 
 type Props = {
@@ -18,20 +21,54 @@ type Props = {
   related?: ReactNode;
 };
 
+/** Routes the free-first launch has: a legal page never links a route the site does not have. */
+const ALLOWED_HREF = /^\/$|^#|^\/(contact|privacy|terms|cookies|refund|pricing|apa-citation-generator|bibliography-generator)\/?$/;
+
+function paragraphs(text: string): ReactNode[] {
+  return text.split("\n\n").map((para, i) => <p key={i}>{renderCopy(para)}</p>);
+}
+
 export function LegalPage({ path, copy, related }: Props) {
+  const ctas = (copy.ctas ?? []).filter((cta) => ALLOWED_HREF.test(cta.href));
   return (
     <>
       <SiteHeader config={siteConfig as SiteConfig} />
-      <main id="content" className="legal">
+      <main id="main" className="legal">
         <h1>{copy.h1 || copy.title}</h1>
+        {copy.heroText ? <p className="lede">{renderCopy(copy.heroText)}</p> : null}
+        {ctas.length ? (
+          <p className="legal-ctas">
+            {ctas.map((cta, i) => (
+              <span key={cta.href}>
+                {i > 0 ? " " : null}
+                <a href={cta.href}>{cta.label}</a>
+              </span>
+            ))}
+          </p>
+        ) : null}
         {(copy.sections ?? []).map((section) => (
           <section key={section.id} id={section.id}>
             {section.title ? <h2>{section.title}</h2> : null}
-            {section.body
-              ? section.body.split("\n\n").map((para) => <p key={para.slice(0, 48)}>{renderCopy(para)}</p>)
-              : null}
+            {section.body ? paragraphs(section.body) : null}
+            {(section.items ?? []).map((item) => (
+              <div key={item.title} className="legal-item">
+                <h3>{item.title}</h3>
+                {paragraphs(item.body)}
+              </div>
+            ))}
           </section>
         ))}
+        {copy.faq && copy.faq.length ? (
+          <section id="faq">
+            <h2>Questions</h2>
+            {copy.faq.map((item) => (
+              <div key={item.question} className="legal-item">
+                <h3>{item.question}</h3>
+                {paragraphs(item.answer)}
+              </div>
+            ))}
+          </section>
+        ) : null}
         {related ? <div className="related-pages">{related}</div> : null}
         <p>
           <a href="/#tool">Format a reference</a>

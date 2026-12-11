@@ -12,6 +12,7 @@ export function HomePage() {
   const copy = home as {
     h1: string;
     heroText?: string;
+    lastUpdated?: string;
     sections: PageSection[];
     faq?: { question: string; answer: string }[];
   };
@@ -20,11 +21,23 @@ export function HomePage() {
   return (
     <>
       <SiteHeader config={siteConfig as SiteConfig} />
-      <main id="content">
+      <main id="main">
         <div className="first">
           <div className="lede-col">
             <h1>{copy.h1}</h1>
             {copy.heroText ? <p className="lede">{copy.heroText}</p> : null}
+            {copy.lastUpdated ? (
+              <p className="updated">
+                Last updated:{" "}
+                <time dateTime={copy.lastUpdated}>
+                  {new Date(`${copy.lastUpdated}T00:00:00`).toLocaleDateString("en-GB", {
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric",
+                  })}
+                </time>
+              </p>
+            ) : null}
           </div>
           <section id="tool" className="tool-section">
             {toolSection?.title ? <h2>{toolSection.title}</h2> : null}

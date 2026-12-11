@@ -41,7 +41,7 @@ export function ContactPage() {
   return (
     <>
       <SiteHeader config={siteConfig as SiteConfig} />
-      <main id="content" className="price-wrap">
+      <main id="main" className="price-wrap">
         <h1>{copy.h1}</h1>
         {copy.heroText ? <p>{renderCopy(copy.heroText)}</p> : null}
         <form className="contact-form" data-shipsite-contact onSubmit={onSubmit}>

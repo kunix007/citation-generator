@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
+import { uiStringsFor } from "@/lib/ui-strings";
 
 export function SiteHeader({
   config,
@@ -17,6 +18,7 @@ export function SiteHeader({
   const [open, setOpen] = useState(false);
   return (
     <header className="bar">
+      <a className="skip" href="#main">{uiStringsFor(config.language).skip}</a>
       <Link href="/" className="brand">
         {config.brandLogo ? (
           // eslint-disable-next-line @next/next/no-img-element

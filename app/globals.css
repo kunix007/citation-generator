@@ -251,3 +251,7 @@ button.quiet {
 .section-media figcaption { font-size: 0.9rem; opacity: 0.85; margin-top: 6px; max-width: 60ch; }
 .page-section p, .page-section li, .legal p, .legal li, .price-wrap p, .closing p { max-width: 75ch; text-wrap: pretty; }
 .page-section h2, .page-section h3, .closing h2, .price-wrap h2 { text-wrap: balance; }
+
+/* A legal page's frozen intro calls to action, and the home page's last-updated marker. */
+.legal-ctas a { margin-right: 16px; }
+.updated { margin: 0; font-size: 0.9rem; color: var(--surface); }

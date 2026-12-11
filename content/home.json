@@ -2,6 +2,7 @@
   "title": "Citation Generator: APA 7, MLA 9, Chicago, Harvard",
   "description": "Free citation generator for APA 7, MLA 9, Chicago, and Harvard referencing. Paste a DOI, ISBN, or title. No sign-up, no ads, and missing fields are marked.",
   "h1": "Citation generator",
+  "lastUpdated": "2026-12-10",
   "heroText": "Paste a DOI, ISBN, or title and get one ready-to-paste entry in APA 7, MLA 9, Chicago, or Harvard referencing — free, no account, no ads.",
   "ctas": [
     {
@@ -110,8 +111,8 @@
       "body": "The tool formats what you give it. It does not fetch a bare web page, keep an account, or claim to be the style guide.",
       "items": [
         {
-          "title": "A bare web address",
-          "body": "A URL with no DOI or ISBN is treated as a title, not fetched. Paste a DOI, ISBN, or title is the path that fills a record."
+          "title": "A hanging indent",
+          "body": "The tool returns plain text. The hanging indent APA 7 and MLA 9 ask for is applied in your word processor, not carried in the copied text."
         },
         {
           "title": "Publisher records",

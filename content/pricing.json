@@ -69,8 +69,8 @@
     {
       "id": "refunds",
       "render": "text",
-      "title": "Next to each price: one line on refunds and cancellation",
-      "body": "The line beside each price says three things. What is charged today: nothing — paid plans stay Coming soon until billing opens. How a plan stops: canceling before the next renewal ends it, on the billing page that opens together with billing itself. Where a charge you did not expect goes: the [contact page](/contact/), then the payment provider’s own dispute process — no refund beyond that process is promised. No review, user count, or refund statistic is claimed anywhere on this page, because none of those numbers is measured yet; the only figure shown beside the prices is this week’s real count from the site’s own event log."
+      "title": "One line on refunds and cancellation",
+    "body": "The plans above carry the charge and cancellation line once. Two facts sit around it. Where a charge you did not expect goes: the [contact page](/contact/), then the payment provider’s own dispute process — no refund beyond that process is promised. And no review, user count, or refund statistic is claimed anywhere on this page, because none of those numbers is measured yet; the only figure shown beside the prices is this week’s real count from the site’s own event log."
     },
     {
       "id": "faq",

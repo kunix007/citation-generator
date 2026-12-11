@@ -62,7 +62,6 @@ export function PricingPage() {
               <p>{pricePeriod(id)}</p>
               {introLine(id) ? <p>{introLine(id)}</p> : null}
               {annualLine(id) ? <p>{annualLine(id)}</p> : null}
-              {plansSection?.refundNote ? <p className="refund-note">{plansSection.refundNote}</p> : null}
               <div>
                 {(info?.body ?? "")
                   .split("\n\n")
@@ -81,7 +80,9 @@ export function PricingPage() {
             </article>
           );
         })}
-      </div>
+        </div>
+        {/* Charge/cancellation line: once for the whole grid, not per card. */}
+        {plansSection?.refundNote ? <p className="refund-note">{plansSection.refundNote}</p> : null}
     </section>
   ) : null;
 
@@ -106,8 +107,12 @@ export function PricingPage() {
     <>
       <SiteHeader config={siteConfig as SiteConfig} />
       <main id="content" className="price-wrap">
-        <h1>{copy.h1}</h1>
-        {copy.heroText ? <p>{renderCopy(copy.heroText)}</p> : null}
+        {/* Same inline inset as the .page-section blocks below (20px inside
+            price-wrap), so the h1 shares their left edge. */}
+        <header className="price-head">
+          <h1>{copy.h1}</h1>
+          {copy.heroText ? <p>{renderCopy(copy.heroText)}</p> : null}
+        </header>
         {copy.sections.map((section) => {
           if (section.render === "plans") return plans;
           if (section.render === "limits") return limits;

@@ -245,7 +245,7 @@ export function CitationTool({ t, id = "tool" }: Props) {
           <p className="hanging">{reference}</p>
           <p className="hint">{t.missingMarked}</p>
           <div className="result-actions">
-            <button type="button" className="primary" onClick={() => void copy()} data-action="copy">
+            <button type="button" className="quiet" onClick={() => void copy()} data-action="copy">
               {copied ? t.copied : t.copyReference}
             </button>
             <button type="button" className="quiet" onClick={() => download("bib")} data-action="download-bib">

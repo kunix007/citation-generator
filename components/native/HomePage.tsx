@@ -28,7 +28,7 @@ export function HomePage() {
           </div>
           <section id="tool" className="tool-section">
             {toolSection?.title ? <h2>{toolSection.title}</h2> : null}
-            {toolSection?.body ? <p className="tool-note">{toolSection.body}</p> : null}
+            {toolSection?.body ? <p className="tool-note">{renderCopy(toolSection.body)}</p> : null}
             <CitationTool t={t} />
           </section>
         </div>

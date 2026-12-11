@@ -43,15 +43,21 @@ const primary = {
   planBadge: "Plan",
   remaining: "left this month",
   notNow: "Not now",
-  waitCompare: "Free formatting stays in this tab. Plus formats a page with no DOI without the wait.",
+  // The paywall words are contract-slot templates: {plan}, {intro} and {price} are filled by contractOffer()
+  // in components/Paywall.tsx from lib/plan-contract.json, so every paid button leads with the entry offer
+  // ("Get Pro — $1.99 first month, then $4.99/month") and the terms line states the real renewal. Never
+  // write a price or a tier name as copy here.
+  waitCompare: "Free formatting stays in this tab. {plan} formats a page with no DOI without the wait.",
   offerTitle: "Keep the reference and the list",
   offerBullet1: "A saved list on another device",
   offerBullet2: "A page with no DOI, formatted from the URL",
   offerBullet3: "A file of the references you already made",
-  offerButton: "Start Plus",
-  offerTerms: "Then the regular price. Cancel anytime.",
+  offerButton: "Get {plan} — {intro} first month, then {price}/month",
+  offerButtonFlat: "Get {plan} — {price}/month",
+  offerTerms: "Renews at {price} a month until you cancel; the {intro} first month is for new customers.",
+  offerTermsFlat: "Renews at {price} a month until you cancel.",
   limitTitle: "This input is past the free size",
-  limitWorkaround: "Shorten the paste, or start Plus for a longer page.",
+  limitWorkaround: "Shorten the paste, or start {plan} for a longer page.",
   annual: "Yearly",
   monthly: "Monthly",
   recommended: "Recommended",

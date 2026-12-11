@@ -54,6 +54,32 @@ export type PaywallOffer = {
 
 export type PaywallExperiment = { id: string; variant: string };
 
+import { PLANS, usd } from "@/lib/plans";
+import type { PlanId } from "@/lib/plans";
+import { formatMessage, uiStringsFor } from "@/lib/ui-strings";
+
+/** The pricing contract's own offer for a paid tier, ready for the cards above: the button leads with the
+ * entry offer ("Get Pro — $1.99 first month, then $4.99/month"; no intro on the tier, its flat price) and
+ * the terms line under it states the real renewal. Every word is a contract-slot template in
+ * lib/ui-strings.ts, filled with the numbers from lib/plan-contract.json via lib/plans.ts — never copy. */
+export function contractOffer(tierId: PlanId, language = "en"): PaywallOffer {
+  const plan = PLANS[tierId];
+  const words = uiStringsFor(language);
+  const price = usd(plan.priceUsd);
+  const intro = plan.introUsd ? usd(plan.introUsd) : null;
+  return {
+    id: intro ? `${tierId}-intro` : `${tierId}-monthly`,
+    tierId,
+    button: intro
+      ? formatMessage(words.offerButton, { plan: plan.name, intro, price })
+      : formatMessage(words.offerButtonFlat, { plan: plan.name, price }),
+    terms: intro
+      ? formatMessage(words.offerTerms, { intro, price })
+      : formatMessage(words.offerTermsFlat, { price }),
+    href: `/api/pay/checkout?plan=${tierId}`,
+  };
+}
+
 type Marks = {
   /** The funnel's variant tag (data-shipsite-variant); left out unless given. */
   variant?: string;

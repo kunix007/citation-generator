@@ -38,7 +38,6 @@ export function CitationTool({ t, id = "tool" }: Props) {
   const [work, setWork] = useState<Work | null>(null);
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState("");
-  const [more, setMore] = useState(true);
 
   const ready = entry.trim().length > 0;
   const label = ready ? t.startFormat : t.startNeedEntry;

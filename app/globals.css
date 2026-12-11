@@ -53,12 +53,14 @@ a { color: inherit; }
 .first {
   max-width: var(--container);
   margin: 0 auto;
-  padding: 28px 20px 36px;
+  padding: 40px 20px 36px;
   display: grid;
-  grid-template-columns: 5fr 7fr;
-  gap: 28px;
+  grid-template-columns: 1fr;
+  gap: 24px;
   align-items: start;
 }
+.first .lede-col { text-align: center; }
+.lede { margin: 0 auto; max-width: 62ch; font-size: 1.15rem; text-wrap: pretty; }
 h1 {
   font-family: var(--display);
   font-weight: 560;
@@ -68,7 +70,7 @@ h1 {
   text-wrap: balance;
   color: var(--surface);
 }
-.lede { margin: 0; max-width: 36ch; font-size: 1.15rem; }
+
 .tool-card {
   background: var(--surface);
   color: var(--ink);
@@ -87,7 +89,6 @@ h1 {
   font: inherit;
   padding: 8px 12px;
 }
-.field select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, #14241e 50%), linear-gradient(135deg, #14241e 50%, transparent 50%); background-position: calc(100% - 18px) 22px, calc(100% - 12px) 22px; background-size: 6px 6px, 6px 6px; background-repeat: no-repeat; }
 button.primary, a.primary {
   display: flex;
   align-items: center;
@@ -184,7 +185,51 @@ button.quiet {
   h1 { font-size: 2rem; }
 }
 @keyframes arrive { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+/* Repair: scanned lists, prose measure, section rhythm, copy tables, media */
+.field select {
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2314241e' stroke-width='2'/%3E%3C/svg%3E");
+  background-position: right 14px center;
+  background-repeat: no-repeat;
+  background-size: 12px 8px;
+}
+.page-section, .closing, .legal, .price-wrap { padding: 44px 20px 40px; }
+.cards li strong, .steps li strong, .points li strong { display: block; margin-bottom: 4px; }
+.points { list-style: none; margin: 0; padding: 0; }
+.points li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.points li:last-child { border-bottom: 0; }
+.copy-table { width: 100%; border-collapse: collapse; background: #1c463b; border-radius: var(--radius); font-size: 0.95rem; }
+.copy-table th, .copy-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.copy-table thead th { font-family: var(--display); font-weight: 600; }
+.ss-scroll { overflow-x: auto; }
+.section-media { margin: 18px 0 10px; }
+.section-media img { display: block; width: min(100%, 340px); height: auto; border-radius: var(--radius); }
+.section-media figcaption { font-size: 0.9rem; opacity: 0.85; margin-top: 6px; max-width: 60ch; }
+.page-section p, .page-section li, .legal p, .legal li, .price-wrap p, .price-wrap li, .closing p { max-width: 75ch; text-wrap: pretty; }
 @media (prefers-reduced-motion: reduce) {
   .result { animation: none; }
   html { scroll-behavior: auto; }
 }
+
+/* Repair round: scannable lists, reading measure, one section rhythm */
+.field select {
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2314241e' stroke-width='2'/%3E%3C/svg%3E");
+  background-position: right 14px center;
+  background-repeat: no-repeat;
+  background-size: 12px 8px;
+}
+.page-section, .closing, .legal, .price-wrap { padding: 44px 20px; }
+.cards li strong, .steps li strong, .points li strong { display: block; margin-bottom: 4px; }
+.points { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.points li { padding: 10px 0; border-bottom: 1px solid var(--line, rgba(255, 255, 255, 0.25)); }
+.points li:last-child { border-bottom: 0; }
+.copy-table { width: 100%; border-collapse: collapse; background: #1c463b; border-radius: var(--radius); font-size: 0.95rem; }
+.copy-table th, .copy-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line, rgba(255, 255, 255, 0.25)); vertical-align: top; }
+.copy-table thead th { font-family: var(--display); font-weight: 600; }
+.ss-scroll { overflow-x: auto; }
+.section-media { margin: 18px 0 8px; max-width: 75ch; }
+.section-media img { display: block; width: min(100%, 340px); height: auto; border-radius: var(--radius); }
+.section-media figcaption { font-size: 0.9rem; opacity: 0.85; margin-top: 6px; max-width: 60ch; }
+.page-section p, .page-section li, .legal p, .legal li, .price-wrap p, .closing p { max-width: 75ch; text-wrap: pretty; }
+.page-section h2, .page-section h3, .closing h2, .price-wrap h2 { text-wrap: balance; }

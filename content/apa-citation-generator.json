@@ -1,0 +1,141 @@
+{
+  "title": "APA Citation Generator — Free APA 7th Edition Tool",
+  "description": "Generate APA 7th edition citations for books, journal articles and websites. Auto-fill by DOI, ISBN or URL, copy formatted references — free, no sign-in.",
+  "h1": "APA Citation Generator (7th Edition)",
+  "heroText": "Paste a DOI, ISBN or URL and get a finished APA 7 entry — no sign-in, no ads. The generator below is already set to APA 7th edition.",
+  "ctas": [
+    {
+      "label": "Generate your APA citation",
+      "href": "/apa-citation-generator/#tool",
+      "primary": true
+    },
+    {
+      "label": "Switch styles on the homepage",
+      "href": "/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "The generator, set to APA 7",
+      "body": "Paste a DOI, ISBN or URL into the box and this APA citation generator looks up the bibliographic data where it can, filling the entry for you — authors, year, title, and whatever else the identifier carries. If a field can't be found, it's left visibly empty for you to fill rather than guessed quietly. The style is preset to APA 7th edition, so the result is ready to paste straight into your reference list."
+    },
+    {
+      "id": "free",
+      "title": "Free, and what isn't",
+      "body": "The entries themselves are free, with the limits stated plainly: this APA citation generator formats as many single references as your assignment needs, with no sign-in, no ads, and nothing expires. Work happens in this browser tab, so what you have formatted lives on this device until you copy it out. A saved library that follows you between devices, projects, and file downloads are the paid plans. If you're weighing one of those plans, the [refunds](/refund/) page explains when a payment can be reversed.",
+      "table": {
+        "head": [
+          "Free on this page",
+          "What paid plans add"
+        ],
+        "rows": [
+          [
+            "APA 7 entries, formatted in this browser tab",
+            "A saved library that follows you between devices"
+          ],
+          [
+            "Copy reference and Download .bib for a single entry",
+            "Projects, plus Word, Docs, BibTeX and RIS file downloads"
+          ],
+          [
+            "No sign-in, no ads, nothing expires",
+            "A list that survives closing the tab"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "examples",
+      "title": "APA 7 examples: reference list and in-text",
+      "body": "These are real entries in APA 7th edition form, with the hanging indent your list needs — first line flush left, the rest indented — and the matching in-text citation beside each. Copy the shape, not the content.",
+      "items": [
+        {
+          "title": "Book",
+          "body": "Kahneman, D. (2011). *Thinking, fast and slow.* Farrar, Straus and Giroux.\n\nIn-text: (Kahneman, 2011)"
+        },
+        {
+          "title": "Journal article",
+          "body": "Open Science Collaboration. (2015). Estimating the reproducibility of psychological science. *Science, 349*(6251), aac4716. https://doi.org/10.1126/science.aac4716\n\nIn-text: (Open Science Collaboration, 2015)"
+        },
+        {
+          "title": "Website",
+          "body": "Baker, R. (2025, March 4). Reading a seed catalogue before spring. *The Back Plot.* https://example.com/seed-catalogue\n\nThe website entry uses a demonstration address — swap in the page you actually read.\n\nIn-text: (Baker, 2025)"
+        }
+      ]
+    },
+    {
+      "id": "fields",
+      "title": "What each source needs, and where each field comes from",
+      "body": "The tool labels every field it fills, so you know what came from real bibliographic data and what it inferred. Anything still empty is yours to supply.",
+      "table": {
+        "head": [
+          "Source",
+          "Fields it needs",
+          "What the identifier brings"
+        ],
+        "rows": [
+          [
+            "Journal article",
+            "Authors, year, article title, journal name, volume, issue, page range, DOI",
+            "A pasted DOI usually brings nearly all of it; the issue number is the field most often missing, marked as inferred"
+          ],
+          [
+            "Book",
+            "Authors, year, title, publisher, edition beyond the first",
+            "An ISBN brings most fields; the edition is sometimes inferred and worth checking against your copy"
+          ],
+          [
+            "Website",
+            "Author (often an organisation), date, page title, site name, URL",
+            "A pasted URL reliably brings the title and site name; the author and date frequently need you"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "mistakes",
+      "title": "APA 7 mistakes that cost marks",
+      "body": "The errors markers flag most, as fixes. The [APA Style](https://apastyle.apa.org/) site publishes the guidance behind each one.",
+      "items": [
+        {
+          "title": "Citing in APA 6 form",
+          "body": "Drop \"Retrieved from\" before URLs and the publisher's city — APA 7 removed both; keeping them signals an old template."
+        },
+        {
+          "title": "Leaving out the DOI",
+          "body": "A DOI goes in as a full https://doi.org/ link; a database or journal homepage link is not a substitute."
+        },
+        {
+          "title": "Author-date slips",
+          "body": "Use \"&\" inside parentheses and \"and\" in the sentence; any work with three or more authors takes \"et al.\" from the first citation."
+        },
+        {
+          "title": "A list without order or indent",
+          "body": "Sort alphabetically by first author surname and give every entry a hanging indent."
+        }
+      ],
+      "layout": "points"
+    },
+    {
+      "id": "export",
+      "title": "Copy or export the finished list",
+      "body": "Copy the hanging line this APA citation generator returns for each entry and paste it into the reference list in your document. Word, Docs, BibTeX and RIS file downloads sit on the paid plans, described on the [pricing](/pricing/) page."
+    },
+    {
+      "id": "other-styles",
+      "title": "If your brief names another style",
+      "body": "APA 7 is one of four styles the tool speaks — MLA 9, Chicago and Harvard are handled by the same generator on the [homepage](/), and an entry you've already pasted re-formats to the new style without retyping. For this page's job, generate your APA citation in the tool above and paste it into your list."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Where do I find a DOI?",
+      "answer": "It's printed near the top corner of most article PDFs and shown on the article's landing page alongside the citation details. In the tool you don't need to separate it from surrounding text — paste whatever identifier you have and the lookup finds it."
+    },
+    {
+      "question": "Do in-text citations need a page number?",
+      "answer": "For direct quotations, yes: add the page, like (Kahneman, 2011, p. 29). Paraphrases need only the author and year."
+    }
+  ]
+}

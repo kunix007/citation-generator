@@ -2,7 +2,7 @@
   "title": "Citation Generator: Checkout",
   "description": "Checkout attaches the plan you selected to your account. Confirm the plan name, the amount on the form, and monthly or yearly renewal before you pay.",
   "h1": "Checkout",
-  "heroText": "Checkout attaches the plan you selected to the signed-in account. Change that plan on the [pricing page](/pricing/) before you pay. Citation Generator is an independent site run by its owner.",
+  "heroText": "Checkout attaches the plan you selected to the signed-in account. Change that plan on the [pricing page](/pricing/) before you pay.",
   "ctas": [
     {
       "label": "Choose your plan",

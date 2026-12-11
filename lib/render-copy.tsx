@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 /** Turn approved copy's [label](href) and **bold** into elements. */
 export function renderCopy(text: string): ReactNode[] {
   const parts: ReactNode[] = [];
-  const re = /\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*/g;
+  const re = /\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*|\*([^*]+)\*/g;
   let last = 0;
   let match: RegExpExecArray | null;
   let i = 0;
@@ -19,6 +19,8 @@ export function renderCopy(text: string): ReactNode[] {
       );
     } else if (match[3]) {
       parts.push(<strong key={i}>{match[3]}</strong>);
+    } else if (match[4]) {
+      parts.push(<em key={i}>{match[4]}</em>);
     }
     last = match.index + match[0].length;
     i += 1;

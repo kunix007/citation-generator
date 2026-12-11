@@ -219,7 +219,11 @@ button.quiet {
   .tool-card button.primary { width: auto; padding: 0 32px; }
 }
 .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 0; }
-.cta-row .primary { width: auto; padding: 0 28px; }
+/* The primary button hangs into the gutter so its label starts on the shared
+   left edge the page's other blocks use (the box would put the label 28px in);
+   -16px is always inside .price-wrap's 20px inline inset, so it never leaves
+   the viewport. */
+.cta-row .primary { width: auto; padding: 0 16px; margin-left: -16px; }
 @media (prefers-reduced-motion: reduce) {
   .result { animation: none; }
   html { scroll-behavior: auto; }

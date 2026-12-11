@@ -251,6 +251,17 @@
       "navLabel": "APA generator",
       "lastModified": "2026-12-11",
       "canonical": "/apa-citation-generator/"
+    },
+    {
+      "path": "/bibliography-generator/",
+      "contentKey": "bibliography-generator",
+      "role": "tool_variant",
+      "title": "Free Bibliography Generator — APA 7, MLA 9, Chicago, Harvard",
+      "description": "Build a complete bibliography from books, journal articles and websites in APA 7, MLA 9, Chicago or Harvard. Free, no sign-up, copy or export the finished list.",
+      "index": true,
+      "navLabel": "Bibliography generator",
+      "lastModified": "2026-12-11",
+      "canonical": "/bibliography-generator/"
     }
   ],
   "nav": [
@@ -261,6 +272,10 @@
     {
       "label": "APA generator",
       "href": "/apa-citation-generator/"
+    },
+    {
+      "label": "Bibliography generator",
+      "href": "/bibliography-generator/"
     },
     {
       "label": "Pricing",
@@ -1067,6 +1082,10 @@
         {
           "label": "APA generator",
           "href": "/apa-citation-generator/"
+        },
+        {
+          "label": "Bibliography generator",
+          "href": "/bibliography-generator/"
         },
         {
           "label": "Pricing",

@@ -38,7 +38,7 @@
     {
       "id": "when-we-refund",
       "title": "When a charge is refunded",
-      "body": "A charge is refunded when the paid plan was not provided, or when the charge itself was a mistake. A period that was provided is the product you received.\n\nNot sure a paid plan is worth it? The [APA citation generator](/apa-citation-generator/) and the homepage tool are free, with no account needed.",
+      "body": "A charge is refunded when the paid plan was not provided, or when the charge itself was a mistake. A period that was provided is the product you received.\n\nNot sure a paid plan is worth it? The [APA citation generator](/apa-citation-generator/), the [bibliography generator](/bibliography-generator/) and the homepage tool are free, with no account needed.",
       "items": [
         {
           "title": "Plan never appeared",

@@ -1,0 +1,86 @@
+{
+  "title": "Free Bibliography Generator — APA 7, MLA 9, Chicago, Harvard",
+  "description": "Build a complete bibliography from books, journal articles and websites in APA 7, MLA 9, Chicago or Harvard. Free, no sign-up, copy or export the finished list.",
+  "h1": "Free Bibliography Generator",
+  "heroText": "Add sources one by one — paste a URL, DOI, ISBN or the title — and the full bibliography assembles, sorts and de-duplicates itself in this browser tab, in APA 7, MLA 9, Chicago or Harvard.",
+  "ctas": [
+    {
+      "label": "Build your bibliography",
+      "href": "/bibliography-generator/#tool",
+      "primary": true
+    },
+    {
+      "label": "Need only an APA reference list?",
+      "href": "/apa-citation-generator/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "The builder, ready on this page",
+      "body": "The generator below is the site's citation tool set to bibliography mode. Work through your sources one at a time — paste a URL, DOI or ISBN, or type the title if that's all you have — and each finished entry joins the list on the spot. The list assembles, sorts and de-duplicates itself as it grows, entirely inside this browser tab: nothing to install, nothing running anywhere but this page.",
+      "items": [
+        {
+          "title": "Book",
+          "body": "The ISBN on the copyright page pulls the title, authors, year and publisher; the edition is worth checking against your copy."
+        },
+        {
+          "title": "Journal article",
+          "body": "The DOI is the strongest identifier you can paste — it usually brings nearly every field the entry needs."
+        },
+        {
+          "title": "Website",
+          "body": "Paste the page's URL and the title and site name come with it; the author and date often need you."
+        }
+      ]
+    },
+    {
+      "id": "free",
+      "title": "Free, with the shape stated plainly",
+      "body": "Building a bibliography here is free: add as many sources as your paper needs, with no sign-up, no ads and no cap to count against. The builder never asks for an account before showing results. Paid plans exist for what surrounds the list — a library that follows you between devices, larger batches — not for the building itself; this page's job stays free."
+    },
+    {
+      "id": "styles-sources",
+      "title": "Books, articles and websites — in whichever style your brief names",
+      "body": "Bibliographies are mostly built from three kinds of source, and the tool takes all three in a single list, sorted together. The style is yours to choose, and it isn't a commitment: switching styles re-formats every entry already in the list and re-sorts the whole page to the new style's ordering rules, without retyping a word."
+    },
+    {
+      "id": "sorting",
+      "title": "The list keeps its own order",
+      "body": "Entries sort alphabetically by the first author's surname, and a source added later slots into its proper place rather than joining the bottom of the page. Paste a source that's already in the list and the tool recognises it, merging the two into one entry instead of printing a duplicate — the fuller fields survive the merge, and the merge is flagged so you can check it wasn't a false match. Formatting follows the list too: every entry carries a hanging indent, first line flush left and the rest indented, which all four styles the site speaks require of a bibliography. Authorless sources sort by the first word of their title, skipping A, An and The, matching what each style's own guidance asks for. You never sort or de-duplicate by hand."
+    },
+    {
+      "id": "exports",
+      "title": "Copy the finished bibliography into Word or Google Docs",
+      "body": "When the list is finished, copy it out in one action and paste it straight into Word or Google Docs. Rich-text copy carries the formatting with it — italics and the indent arrive intact in your document — while plain-text copy strips the formatting for tools that don't want it. The BibTeX and RIS forms copy as text as well, for reference managers that import from a pasted block, and every copy path on this page is free. The paid plans add true file downloads — Word, Docs, BibTeX and RIS as files — described on the [pricing](/pricing/) page; if you're weighing a subscription, the [refunds](/refund/) page explains when a payment can be reversed."
+    },
+    {
+      "id": "failures",
+      "title": "When a source can't be identified",
+      "body": "The tool says so rather than inventing an entry that looks finished. It returns what it found with the unresolved fields left visibly empty and names which ones are missing — with websites that is most often the author and the publication date. You fill them in by clicking the entry and typing over the gaps. Anything inferred rather than read from the source itself, such as an edition guessed from an ISBN, is labelled as inferred, so a guess never presents itself as confirmed data. An entry joins your bibliography only once you've checked it; nothing is added to the list silently."
+    },
+    {
+      "id": "bibliography-vs-works-cited",
+      "title": "Bibliography, works cited or reference list?",
+      "body": "The three names don't all mean the same page. A bibliography lists everything you consulted — sources that shaped your thinking even if you never cited them in the text. A works-cited list, MLA's term, and a reference list, APA's, list only the sources your citations actually point to. Chicago's notes-bibliography system expects a bibliography; MLA papers end with Works Cited; APA papers with a reference list. Your assignment's wording decides: when a brief says \"bibliography\", it normally means the wider list — everything consulted. If a single APA reference list is all you need, the [APA citation generator](/apa-citation-generator/) formats that page on its own. Whichever list your paper ends with, build it in the tool above — add your sources and copy the finished page."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Will my list still be there if I close the tab?",
+      "answer": "It lives in this browser tab until you copy it out, so copy the finished bibliography before you close anything. Nothing is stored on our side as you work."
+    },
+    {
+      "question": "Can I fix a field after an entry is already in the list?",
+      "answer": "Yes. Click any entry to edit its fields; the list re-checks order and duplicates as the correction lands. Merged entries stay editable too."
+    },
+    {
+      "question": "Does this builder write the in-text citations as well?",
+      "answer": "No — it makes the list at the end of the paper. In-text citations follow each style's separate rules, which are what the site's style generator pages handle; the authors and years in your entries are the pieces they need."
+    },
+    {
+      "question": "What if my bibliography needs annotations?",
+      "answer": "The tool formats the source entries; the annotation sentences are yours. Copy the list as usual and add your own notes under each entry in your document."
+    }
+  ]
+}

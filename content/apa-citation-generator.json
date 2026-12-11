@@ -120,7 +120,7 @@
     {
       "id": "export",
       "title": "Copy or export the finished list",
-      "body": "Copy the hanging line this APA citation generator returns for each entry and paste it into the reference list in your document. Word, Docs, BibTeX and RIS file downloads sit on the paid plans, described on the [pricing](/pricing/) page."
+      "body": "Copy the hanging line this APA citation generator returns for each entry and paste it into the reference list in your document. Word, Docs, BibTeX and RIS file downloads sit on the paid plans, described on the [pricing](/pricing/) page. Building the whole list rather than a single entry? The [bibliography generator](/bibliography-generator/) assembles and sorts the full page."
     },
     {
       "id": "other-styles",

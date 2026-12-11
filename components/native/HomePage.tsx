@@ -1,27 +1,22 @@
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
-import { renderCopy } from "@/lib/render-copy";
 import { CitationTool } from "@/components/native/CitationTool";
+import { renderSection, type PageSection } from "@/components/native/SectionBlocks";
+import { renderCopy } from "@/lib/render-copy";
 import { uiStringsFor } from "@/lib/ui-strings";
 import siteConfig from "@/lib/site-config.json";
 import type { SiteConfig } from "@/lib/site-config";
 import home from "@/content/home.json";
-
-type Section = {
-  id: string;
-  title?: string;
-  body?: string;
-  items?: { title?: string; body?: string }[];
-  steps?: { title?: string; body?: string }[];
-};
 
 export function HomePage() {
   const t = uiStringsFor(siteConfig.language);
   const copy = home as {
     h1: string;
     heroText?: string;
-    sections: Section[];
+    sections: PageSection[];
     faq?: { question: string; answer: string }[];
   };
+  const toolSection = copy.sections.find((section) => section.id === "tool");
+  const sections = copy.sections.filter((section) => section.id !== "tool");
   return (
     <>
       <SiteHeader config={siteConfig as SiteConfig} />
@@ -31,34 +26,13 @@ export function HomePage() {
             <h1>{copy.h1}</h1>
             {copy.heroText ? <p className="lede">{copy.heroText}</p> : null}
           </div>
-          <CitationTool t={t} />
-        </div>
-        {copy.sections.map((section) => (
-          <section key={section.id} id={section.id} className="page-section">
-            {section.title ? <h2>{section.title}</h2> : null}
-            {section.body ? <p>{renderCopy(section.body)}</p> : null}
-            {section.steps ? (
-              <ol className="steps">
-                {section.steps.map((step) => (
-                  <li key={step.title}>
-                    <strong>{step.title}</strong>
-                    <span>{renderCopy(step.body || "")}</span>
-                  </li>
-                ))}
-              </ol>
-            ) : null}
-            {section.items ? (
-              <ul className="cards">
-                {section.items.map((item) => (
-                  <li key={item.title}>
-                    <strong>{item.title}</strong>
-                    <span>{renderCopy(item.body || "")}</span>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
+          <section id="tool" className="tool-section">
+            {toolSection?.title ? <h2>{toolSection.title}</h2> : null}
+            {toolSection?.body ? <p className="tool-note">{toolSection.body}</p> : null}
+            <CitationTool t={t} />
           </section>
-        ))}
+        </div>
+        {sections.map(renderSection)}
         {copy.faq && copy.faq.length ? (
           <section className="page-section" id="faq">
             <h2>Questions</h2>

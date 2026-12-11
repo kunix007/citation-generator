@@ -254,4 +254,4 @@ button.quiet {
 
 /* A legal page's frozen intro calls to action, and the home page's last-updated marker. */
 .legal-ctas a { margin-right: 16px; }
-.updated { margin: 0; font-size: 0.9rem; color: var(--ink); opacity: 0.72; }
+.updated { margin: 0; font-size: 0.9rem; color: var(--surface); }

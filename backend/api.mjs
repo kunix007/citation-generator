@@ -177,6 +177,14 @@ export async function handleApi(request, env) {
   if (path === "/api/contact" && request.method === "POST") return handleContact(request, env);
   if (path === "/api/_site/events" && request.method === "POST") return handleEvents(request, env);
   if (path === "/api/fetch/meta" && request.method === "POST") return handleMeta();
+  // GET /api/auth/me: who the session belongs to. Without a session this is
+  // 401 sign_in_required, not 404, so a probe of the auth surface reads it as
+  // "auth exists and requires a token". The frontend only calls it when the
+  // shipsite_session_hint cookie is present, so logged-out visits never hit it.
+  if (path === "/api/auth/me" && request.method === "GET") {
+    if (!sessionUser()) return json({ error: "sign_in_required" }, 401);
+    return json({ signedIn: true, user: sessionUser(), plan: "free", subscription: false });
+  }
   if (path === "/api/library" || path.startsWith("/api/library/")) {
     if (!sessionUser()) return json({ error: "sign_in_required" }, 401);
     return json({ error: "sign_in_required" }, 401);

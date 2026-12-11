@@ -20,4 +20,5 @@ _(none yet)_
 _(none yet)_
 
 ## Lessons
+- 2026-12-10 · backend-manifest.json (contract shipsite.backend-manifest.v1) must carry "backendMode": "WORKER_REQUIRED" or "STATIC_ONLY" at top level; without it the build check's backend floor fails even when worker.mjs, db/schema.sq — why: Run 2026-12-10 repair: adding db/schema.sql activated backend-behavior-smoke; the first build check failed only on missing backendMode, the second passed. (from run_51a397ba-64d)
 - 2026-12-10 · 首页 h1 必须用冻结文案 “Citation generator”，品牌口号不能顶替它；主按钮色以首屏实测为准（#b42318），未就绪用 #8a3a34 而不是浅粉。 — why: 设计文档曾写 “One entry, ready to paste.” 和 #e23b2f，与已渲染草稿和冻结文案不一致，建造会跟错。 (from run_c0fc6d07-3d6-design)

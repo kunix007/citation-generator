@@ -1,3 +1,5 @@
+import { verifyWebhook, WebhookEventType } from "@waffo/pancake-ts";
+
 const PLANS = {
   free: { id: "free", name: "Free", priceUsd: 0, period: "none", citationsPerMonth: 1, styles: 4, savedProjects: 1, urlFetches: 0 },
   pro: { id: "pro", name: "Pro", priceUsd: 4.99, introUsd: 1.99, period: "month", citationsPerMonth: 1000, styles: 10000, savedProjects: 10, urlFetches: 150 },
@@ -24,6 +26,75 @@ async function readBody(request) {
   } catch {
     return {};
   }
+}
+
+// ---------------------------------------------------------------
+// Payment webhook. Waffo POSTs signed order events here once a
+// checkout completes; this is the only writer of the four reserved
+// funnel events (owner-accounts.md "Events"), and it writes only
+// after the signature verifies against Waffo's embedded public
+// keys (owner-accounts.md "What the webhook keeps up to date": the
+// SDK verifies keyless, one fixed key pair per environment). An
+// unsigned probe is ignored with the same { ok, ignored } answer
+// the manifest's sample {} gets; a body that carries a signature
+// which does not verify is refused with 400 and grants nothing
+// (owner-accounts.md QA measures exactly that refusal).
+async function handlePayWebhook(request, env) {
+  let raw = "";
+  try {
+    raw = await request.text();
+  } catch {
+    return json({ ok: true, ignored: true });
+  }
+  const signature = request.headers.get("x-waffo-signature") || "";
+  if (!signature) return json({ ok: true, ignored: true });
+  let event;
+  try {
+    event = verifyWebhook(raw, signature);
+  } catch {
+    // Signed, but not by the provider's key (or outside the replay
+    // window): refused, never stored.
+    return json({ ok: false, error: "bad_signature" }, 400);
+  }
+  // The preview takes test payments and production real ones: a
+  // test-mode order must never grant on the production Worker.
+  if (env.SHIPSITE_ENVIRONMENT === "production" && event.mode !== "prod") {
+    return json({ ok: false, error: "wrong_environment" }, 400);
+  }
+  if (event.eventType !== WebhookEventType.OrderCompleted) return json({ ok: true, ignored: true });
+  const data = event.data || {};
+  const orderId = typeof data.orderId === "string" ? data.orderId.replace(/"/g, "") : "";
+  const metadata = data.orderMetadata && typeof data.orderMetadata === "object" ? data.orderMetadata : {};
+  const plan = typeof metadata.plan === "string" && metadata.plan
+    ? metadata.plan
+    : typeof metadata.planId === "string" && metadata.planId ? metadata.planId : "unknown";
+  const amountUsd = Number(data.chargedAmount ?? data.amount);
+  const test = event.mode !== "prod";
+  if (!env.DB) return json({ ok: true, stored: false });
+  // Once per checkout: a redelivered order.completed for an order whose
+  // event row already exists must not write a second funnel row. Only
+  // deduped on a real order id — an empty one must never match anything.
+  if (orderId) {
+    const existing = await env.DB.prepare(
+      "SELECT id FROM shipsite_events WHERE name = 'checkout_completed' AND props LIKE ? LIMIT 1",
+    )
+      .bind(`%"order_id":"${orderId}"%`)
+      .first();
+    if (existing) return json({ ok: true, stored: false, duplicate: true });
+  }
+  const rowId = id("evs_");
+  const props = {
+    plan,
+    amount_usd: Number.isFinite(amountUsd) ? amountUsd : 0,
+    test,
+    order_id: orderId,
+  };
+  await env.DB.prepare(
+    "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)",
+  )
+    .bind(rowId, "checkout_completed", "/checkout/", JSON.stringify(props), event.timestamp || new Date().toISOString(), "")
+    .run();
+  return json({ ok: true, stored: true, id: rowId });
 }
 
 async function handleContact(request, env) {
@@ -67,6 +138,7 @@ function payStatus(env) {
 // stores one row per event the client helper reports at the moment it
 // happens (task_start, task_complete, export, page_view, …). No visitor
 // identity: sid exists only in "session" mode and never joins other data.
+const RESERVED_EVENT_NAMES = new Set(["checkout_started", "checkout_completed", "purchase", "refund"]);
 const EVENT_NAME = /^[a-z][a-z0-9_]{1,39}$/;
 const SID_RE = /^[0-9a-f]{16}$/;
 const EVENT_TTL_DAYS = 90;
@@ -77,6 +149,11 @@ async function handleEvents(request, env) {
   const name = typeof body.name === "string" ? body.name : "";
   const path = typeof body.path === "string" ? body.path : "";
   if (!EVENT_NAME.test(name)) return json({ ok: false, error: "bad_event" }, 400);
+  // The four funnel events are reserved for the payment webhook, which is
+  // also their only writer (owner-accounts.md "Events"): a client post of
+  // these names is refused with 400 and stores nothing, so the payment
+  // funnel's numbers stay readable as provider-verified charges.
+  if (RESERVED_EVENT_NAMES.has(name)) return json({ ok: false, error: "reserved_event" }, 400);
   if (!path.startsWith("/") || path.length > 512) return json({ ok: false, error: "bad_event" }, 400);
   let props = {};
   if (body.props !== undefined) {
@@ -160,9 +237,7 @@ export async function handleApi(request, env) {
       { status: 200, headers: { "content-type": "text/html; charset=utf-8" } },
     );
   }
-  if (path === "/api/pay/webhook" && request.method === "POST") {
-    return json({ ok: true, ignored: true });
-  }
+  if (path === "/api/pay/webhook" && request.method === "POST") return handlePayWebhook(request, env);
   if (path === "/api/pay/checkout" && request.method === "GET") {
     const plan = url.searchParams.get("plan") || "";
     if (!PLANS[plan] || plan === "free") return json({ error: "unknown_plan" }, 400);

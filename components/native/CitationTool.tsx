@@ -9,6 +9,7 @@ import {
   formatReference,
   looksLikeDoi,
   looksLikeIsbn,
+  looksLikeUrl,
   lookupDoi,
   lookupIsbn,
   mergeManual,
@@ -76,6 +77,20 @@ export function CitationTool({ t, id = "tool" }: Props) {
       } else if (isbn && !/[a-zA-Z]{3,}/.test(entry)) {
         base = await lookupIsbn(isbn);
       } else {
+        // Measurement (owner-accounts.md "Events"): the free plan's URL
+        // autofetch allowance is 0 (free-first launch), so a bare web
+        // address cannot be fetched and falls through to the manual
+        // fallback. Record the limit hit with its reason — this is the
+        // moment a paid plan would offer the upgrade.
+        const url = looksLikeUrl(entry);
+        if (url) {
+          trackEvent("url_fetch_limit", {
+            tool: "citation-entry",
+            plan: "free",
+            reason: "free_plan_url_fetches_exhausted",
+            lookup: "url",
+          });
+        }
         base.title = title.trim() || entry.trim();
         base.type = "unknown";
       }

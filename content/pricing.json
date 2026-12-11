@@ -5,28 +5,28 @@
   "heroText": "Plans are for writers who need more than one formatted entry: a web page with no DOI, a reference list that opens on another device, or a file the department will accept. The single citation stays free.",
   "ctas": [
     {
-      "label": "Start Pro",
+      "label": "Get Pro — $1.99 first month, then $4.99/month",
       "href": "/pricing/",
       "primary": true,
       "action": "later",
       "product": "pro"
     },
     {
-      "label": "Start Pro yearly",
+      "label": "Get Pro yearly — $49 a year ($4.08 a month)",
       "href": "/pricing/",
       "primary": false,
       "action": "later",
       "product": "pro-annual"
     },
     {
-      "label": "Start Studio",
+      "label": "Get Studio — $9.99/month",
       "href": "/pricing/",
       "primary": false,
       "action": "later",
       "product": "studio"
     },
     {
-      "label": "Start Studio yearly",
+      "label": "Get Studio yearly — $99 a year ($8.25 a month)",
       "href": "/pricing/",
       "primary": false,
       "action": "later",

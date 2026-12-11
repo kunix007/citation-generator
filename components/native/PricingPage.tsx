@@ -1,65 +1,134 @@
 import Link from "next/link";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+import { renderSection, type PageSection } from "@/components/native/SectionBlocks";
 import { renderCopy } from "@/lib/render-copy";
+import { ResultsCount } from "@/components/site/ResultsCount";
 import pricing from "@/content/pricing.json";
+import {
+  PLANS,
+  monthlyPrice,
+  pricePeriod,
+  introLine,
+  annualLine,
+  limitsRows,
+  type PlanId,
+} from "@/lib/plans";
 import siteConfig from "@/lib/site-config.json";
 import type { SiteConfig } from "@/lib/site-config";
 
-type Tier = { id?: string; name: string; price?: string; period?: string; items?: string[]; cta?: string; href?: string; recommended?: boolean };
+type PlanInfo = { title?: string; body?: string };
+type PricingSection = {
+  id: string;
+  title?: string;
+  body?: string;
+  render?: "plans" | "limits" | "faq" | "text";
+  refundNote?: string;
+  items?: PlanInfo[];
+};
+
+const PLAN_ORDER: PlanId[] = ["free", "pro", "studio"];
 
 export function PricingPage() {
   const copy = pricing as {
     h1: string;
     heroText?: string;
-    sections?: { id: string; title?: string; body?: string; items?: { title?: string; body?: string }[] }[];
-    tiers?: Tier[];
+    sections: PricingSection[];
     faq?: { question: string; answer: string }[];
   };
-  const tiers = copy.tiers ?? [];
+
+  const plansSection = copy.sections.find((section) => section.render === "plans");
+  const planInfo = new Map<string, PlanInfo>();
+  (plansSection?.items ?? []).forEach((item) => {
+    if (item.title) planInfo.set(item.title.toLowerCase(), item);
+  });
+
+  // Free vs Pro, side by side, every figure rendered from the plan contract
+  // (lib/plans.ts) — no price is written as copy. Paid plans carry no checkout
+  // control: only a Coming soon note, because billing is not connected yet.
+  const plans = plansSection ? (
+    <section id={plansSection.id} className="page-section">
+      {plansSection.title ? <h2>{plansSection.title}</h2> : null}
+      {plansSection.body ? <p>{renderCopy(plansSection.body)}</p> : null}
+      <ResultsCount />
+      <div className="price-grid">
+        {PLAN_ORDER.map((id) => {
+          const plan = PLANS[id];
+          const info = planInfo.get(plan.name.toLowerCase());
+          return (
+            <article key={id} className="price-card" data-shipsite-plan={id}>
+              {id === "pro" ? <p className="plan-flag">Recommended</p> : null}
+              <h3>{plan.name}</h3>
+              <p className="amount">{monthlyPrice(id)}</p>
+              <p>{pricePeriod(id)}</p>
+              {introLine(id) ? <p>{introLine(id)}</p> : null}
+              {annualLine(id) ? <p>{annualLine(id)}</p> : null}
+              {plansSection?.refundNote ? <p className="refund-note">{plansSection.refundNote}</p> : null}
+              <div>
+                {(info?.body ?? "")
+                  .split("\n\n")
+                  .filter(Boolean)
+                  .map((para) => (
+                    <p key={para.slice(0, 48)}>{renderCopy(para)}</p>
+                  ))}
+              </div>
+              {id === "free" ? (
+                <Link className="primary" href="/#tool">
+                  Make a free citation
+                </Link>
+              ) : (
+                <p className="coming">Coming soon</p>
+              )}
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  ) : null;
+
+  const limits = (() => {
+    const section = copy.sections.find((s) => s.render === "limits");
+    if (!section) return null;
+    const pageSection: PageSection = {
+      id: section.id,
+      title: section.title,
+      body: section.body,
+      table: {
+        head: ["", "Free", "Pro", "Studio"],
+        rows: limitsRows().map((row) => [row.label, row.free, row.pro, row.studio]),
+      },
+    };
+    return renderSection(pageSection);
+  })();
+
+  const faqSection = copy.sections.find((section) => section.render === "faq");
+
   return (
     <>
       <SiteHeader config={siteConfig as SiteConfig} />
       <main id="content" className="price-wrap">
         <h1>{copy.h1}</h1>
         {copy.heroText ? <p>{renderCopy(copy.heroText)}</p> : null}
-        {tiers.length ? (
-          <div className="price-grid">
-            {tiers.map((tier) => (
-              <article key={tier.name} className="price-card" data-shipsite-plan={tier.id}>
-                {tier.recommended ? <p>Recommended</p> : null}
-                <h2>{tier.name}</h2>
-                {tier.price ? <p className="amount">{tier.price}</p> : null}
-                {tier.period ? <p>{tier.period}</p> : null}
-                <ul>
-                  {(tier.items ?? []).map((item) => (
-                    <li key={item}>{item}</li>
+        {copy.sections.map((section) => {
+          if (section.render === "plans") return plans;
+          if (section.render === "limits") return limits;
+          if (section.render === "faq") {
+            return (
+              <section key={section.id} id={section.id} className="page-section">
+                {section.title ? <h2>{section.title}</h2> : null}
+                {section.body ? <p>{renderCopy(section.body)}</p> : null}
+                <div className="faq">
+                  {(copy.faq ?? []).map((item) => (
+                    <details key={item.question}>
+                      <summary>{item.question}</summary>
+                      <p>{renderCopy(item.answer)}</p>
+                    </details>
                   ))}
-                </ul>
-                {tier.id && tier.id !== "free" ? (
-                  <p className="coming">Coming soon</p>
-                ) : (
-                  <Link className="primary" href="/#tool">
-                    {tier.cta || "Format a reference"}
-                  </Link>
-                )}
-              </article>
-            ))}
-          </div>
-        ) : null}
-        {(copy.sections ?? []).map((section) => (
-          <section key={section.id} id={section.id}>
-            {section.title ? <h2>{section.title}</h2> : null}
-            {section.body ? <p>{renderCopy(section.body)}</p> : null}
-          </section>
-        ))}
-        <section className="faq" aria-label="Questions">
-          {copy.faq?.map((item) => (
-            <details key={item.question}>
-              <summary>{item.question}</summary>
-              <p>{renderCopy(item.answer)}</p>
-            </details>
-          ))}
-        </section>
+                </div>
+              </section>
+            );
+          }
+          return renderSection({ id: section.id, title: section.title, body: section.body });
+        })}
       </main>
       <SiteFooter config={siteConfig as SiteConfig} />
     </>

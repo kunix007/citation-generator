@@ -198,6 +198,9 @@ button.quiet {
 .points { list-style: none; margin: 0; padding: 0; }
 .points li { padding: 10px 0; border-bottom: 1px solid var(--line); }
 .points li:last-child { border-bottom: 0; }
+.refund-note { font-size: 0.9rem; opacity: 0.85; margin: 8px 0; }
+.results-count { font-size: 0.95rem; border-left: 3px solid var(--gold); padding-left: 12px; }
+.plan-flag { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gold); margin: 0; }
 .copy-table { width: 100%; border-collapse: collapse; background: #1c463b; border-radius: var(--radius); font-size: 0.95rem; }
 .copy-table th, .copy-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .copy-table thead th { font-family: var(--display); font-weight: 600; }

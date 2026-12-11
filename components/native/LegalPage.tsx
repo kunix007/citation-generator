@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import siteConfig from "@/lib/site-config.json";
 import type { SiteConfig } from "@/lib/site-config";
@@ -10,7 +11,14 @@ type Copy = {
   sections?: { id: string; title?: string; body?: string }[];
 };
 
-export function LegalPage({ path, copy }: { path: string; copy: Copy }) {
+type Props = {
+  path: string;
+  copy: Copy;
+  /** An optional related-pages note a route adds under its own sections. */
+  related?: ReactNode;
+};
+
+export function LegalPage({ path, copy, related }: Props) {
   return (
     <>
       <SiteHeader config={siteConfig as SiteConfig} />
@@ -24,6 +32,7 @@ export function LegalPage({ path, copy }: { path: string; copy: Copy }) {
               : null}
           </section>
         ))}
+        {related ? <div className="related-pages">{related}</div> : null}
         <p>
           <a href="/#tool">Format a reference</a>
         </p>

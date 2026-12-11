@@ -240,12 +240,27 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-10"
+    },
+    {
+      "path": "/apa-citation-generator/",
+      "contentKey": "apa-citation-generator",
+      "role": "tool_variant",
+      "title": "APA Citation Generator — Free APA 7th Edition Tool",
+      "description": "Generate APA 7th edition citations for books, journal articles and websites. Auto-fill by DOI, ISBN or URL, copy formatted references — free, no sign-in.",
+      "index": true,
+      "navLabel": "APA generator",
+      "lastModified": "2026-12-11",
+      "canonical": "/apa-citation-generator/"
     }
   ],
   "nav": [
     {
       "label": "Generator",
       "href": "/"
+    },
+    {
+      "label": "APA generator",
+      "href": "/apa-citation-generator/"
     },
     {
       "label": "Pricing",
@@ -1048,6 +1063,10 @@
         {
           "label": "Generator",
           "href": "/"
+        },
+        {
+          "label": "APA generator",
+          "href": "/apa-citation-generator/"
         },
         {
           "label": "Pricing",

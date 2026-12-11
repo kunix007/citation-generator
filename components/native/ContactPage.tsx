@@ -11,7 +11,11 @@ import contact from "@/content/contact.json";
 
 export function ContactPage() {
   const t = uiStringsFor(siteConfig.language);
-  const copy = contact as { h1: string; heroText?: string; sections?: { id: string; title?: string; body?: string }[] };
+  const copy = contact as {
+    h1: string;
+    heroText?: string;
+    sections?: { id: string; title?: string; body?: string; items?: { title: string; body: string }[] }[];
+  };
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -69,6 +73,14 @@ export function ContactPage() {
           <section key={section.id} id={section.id}>
             {section.title ? <h2>{section.title}</h2> : null}
             {section.body ? <p>{renderCopy(section.body)}</p> : null}
+            {(section.items ?? []).map((item) => (
+              <div key={item.title} className="legal-item">
+                <h3>{item.title}</h3>
+                {item.body.split("\n\n").map((para, i) => (
+                  <p key={i}>{renderCopy(para)}</p>
+                ))}
+              </div>
+            ))}
           </section>
         ))}
       </main>

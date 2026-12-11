@@ -1,4 +1,5 @@
 import rawSiteConfig from "./site-config.json";
+import type { AnalyticsMode, AnalyticsTags } from "./analytics";
 
 export type Route = {
   path: string;
@@ -201,6 +202,11 @@ export type SiteConfig = {
   contactEmail?: string | null;
   /** Search Console HTML-meta content. The home page emits it; absent when the site has none. */
   googleSiteVerification?: string | null;
+  /** Measurement (owner-accounts.md "Events"): the visitor-privacy mode the
+   * client helper reports under, and the owner's connected analytics
+   * platforms it forwards production events to. */
+  runtimePrivacy?: { analytics?: AnalyticsMode; requiresConsent?: boolean };
+  analyticsTags?: AnalyticsTags;
 };
 
 export const siteConfig = rawSiteConfig as unknown as SiteConfig;

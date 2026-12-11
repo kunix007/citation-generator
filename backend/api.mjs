@@ -62,6 +62,77 @@ function payStatus(env) {
   };
 }
 
+// ---------------------------------------------------------------
+// Site measurement (owner-accounts.md "Events"). POST /api/_site/events
+// stores one row per event the client helper reports at the moment it
+// happens (task_start, task_complete, export, page_view, …). No visitor
+// identity: sid exists only in "session" mode and never joins other data.
+const EVENT_NAME = /^[a-z][a-z0-9_]{1,39}$/;
+const SID_RE = /^[0-9a-f]{16}$/;
+const EVENT_TTL_DAYS = 90;
+const EVENT_RATE = new Map();
+
+async function handleEvents(request, env) {
+  const body = await readBody(request);
+  const name = typeof body.name === "string" ? body.name : "";
+  const path = typeof body.path === "string" ? body.path : "";
+  if (!EVENT_NAME.test(name)) return json({ ok: false, error: "bad_event" }, 400);
+  if (!path.startsWith("/") || path.length > 512) return json({ ok: false, error: "bad_event" }, 400);
+  let props = {};
+  if (body.props !== undefined) {
+    if (typeof body.props !== "object" || body.props === null || Array.isArray(body.props)) {
+      return json({ ok: false, error: "bad_event" }, 400);
+    }
+    props = body.props;
+  }
+  const propsJson = JSON.stringify(props);
+  if (propsJson.length > 2000) return json({ ok: false, error: "bad_event" }, 400);
+  const sid = typeof body.sid === "string" && SID_RE.test(body.sid) ? body.sid : "";
+
+  if (!env.DB) return json({ ok: true, stored: false });
+
+  // Per-visitor rate limit: QA's own visit header when present, else the
+  // connecting IP. 120 events in 5 minutes is far above any real visit.
+  // In-isolate and best-effort: no extra binding, and a miss never loses an
+  // event.
+  const visitor = request.headers.get("x-shipsite-qa-visit") || request.headers.get("cf-connecting-ip") || "unknown";
+  const bucket = Math.floor(Date.now() / 300000);
+  const rateKey = `${bucket}_${visitor}`;
+  const seen = EVENT_RATE.get(rateKey);
+  if (typeof seen === "number") {
+    if (seen >= 120) return json({ ok: false, error: "rate_limited" }, 429);
+    EVENT_RATE.set(rateKey, seen + 1);
+  } else {
+    EVENT_RATE.set(rateKey, 1);
+    if (EVENT_RATE.size > 5000) {
+      for (const key of EVENT_RATE.keys()) {
+        if (Number(key.split("_")[0]) !== bucket) EVENT_RATE.delete(key);
+      }
+    }
+  }
+
+  const rowId = id("evt_");
+  await env.DB.prepare(
+    "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)",
+  )
+    .bind(rowId, name, path, propsJson, new Date().toISOString(), sid)
+    .run();
+
+  // Occasionally sweep rows past their retention window.
+  if (Math.random() < 0.02) {
+    try {
+      await env.DB.prepare(
+        "DELETE FROM shipsite_events WHERE occurred_at < ?",
+      )
+        .bind(new Date(Date.now() - EVENT_TTL_DAYS * 86400000).toISOString())
+        .run();
+    } catch {
+      // Sweep failure must not fail the event write.
+    }
+  }
+  return json({ ok: true, id: rowId, stored: true });
+}
+
 async function handleMeta() {
   if (!sessionUser()) return json({ error: "sign_in_required" }, 401);
   return json({ error: "api_key_missing" }, 503);
@@ -96,15 +167,24 @@ export async function handleApi(request, env) {
     const plan = url.searchParams.get("plan") || "";
     if (!PLANS[plan] || plan === "free") return json({ error: "unknown_plan" }, 400);
     if (!env.PAYMENT_SECRET_KEY) {
-      return new Response(
-        `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Checkout not connected</title></head><body><main><h1>Checkout is not connected yet</h1><p>Payment keys are not on this site yet, so nothing was charged.</p><p><a href="/pricing/">Back to pricing</a></p></main></body></html>`,
-        { status: 503, headers: { "content-type": "text/html; charset=utf-8" } },
-      );
+      // The pinned runtime's answer when payment keys are not bound yet
+      // (backend-behavior-smoke sanctions exactly this 503).
+      return json({ error: "payments_not_ready" }, 503);
     }
     return json({ error: "checkout_not_configured" }, 501);
   }
+  if (path === "/api/health" && request.method === "GET") return json({ ok: true });
   if (path === "/api/contact" && request.method === "POST") return handleContact(request, env);
+  if (path === "/api/_site/events" && request.method === "POST") return handleEvents(request, env);
   if (path === "/api/fetch/meta" && request.method === "POST") return handleMeta();
+  // GET /api/auth/me: who the session belongs to. Without a session this is
+  // 401 sign_in_required, not 404, so a probe of the auth surface reads it as
+  // "auth exists and requires a token". The frontend only calls it when the
+  // shipsite_session_hint cookie is present, so logged-out visits never hit it.
+  if (path === "/api/auth/me" && request.method === "GET") {
+    if (!sessionUser()) return json({ error: "sign_in_required" }, 401);
+    return json({ signedIn: true, user: sessionUser(), plan: "free", subscription: false });
+  }
   if (path === "/api/library" || path.startsWith("/api/library/")) {
     if (!sessionUser()) return json({ error: "sign_in_required" }, 401);
     return json({ error: "sign_in_required" }, 401);

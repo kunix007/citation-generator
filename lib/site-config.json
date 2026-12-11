@@ -6,587 +6,336 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Citation Generator: APA 7, MLA 9, Chicago, Harvard",
-    "description": "Free citation generator for APA 7, MLA 9, Chicago, and Harvard referencing. Paste a DOI, ISBN, or title. No sign-up, no ads, and missing fields are marked.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Generator",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "40b256a82243b70fd948d8cdbf8a254d6b836b2750e2e00a93b0ad03fad9e845",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:817f33db44ea6e9606e1ec6d1640b206f53de1cb876345b12157514bfd1254f1",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-10"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "Citation Generator pricing",
-    "description": "Citation Generator pricing for writers who need more than one formatted entry: a web page with no DOI, a list on another device, or a file.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "818e2309cb92ad985b165b767855dc4e6e02dc1b882e432fd6b69b40c813bcd7",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:eac29226fe86f45f0e032f089c32021712b4458244d4be44833b40d613228e72",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-10"
-  },
-  {
-    "path": "/checkout/",
-    "contentKey": "checkout",
-    "title": "Citation Generator: Checkout",
-    "description": "Checkout attaches the plan you selected to your account. Confirm the plan name, the amount on the form, and monthly or yearly renewal before you pay.",
-    "index": false,
-    "canonical": "/checkout/",
-    "navLabel": "Checkout",
-    "role": "feature",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/checkout/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "1d2147b46fe7bb05d8aff3e6ede2c326722d43cd71773dc7e381c37de53ca264",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:e8649dffa8aa19ad5e846489bcb6470f549544012c8027e9ab3b8db2b80e36cd",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-10"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Citation Generator: Privacy",
-    "description": "What Citation Generator stores when you generate a reference, save a project, sign in, pay, or send a message, and how to ask for deletion.",
-    "index": true,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:dfcf26de8b4f8e827cabce5e382d494de104417670290f05c75c623f1ab732c7",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-10"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Citation Generator: Terms",
-    "description": "Terms for using Citation Generator: what the reference tool returns, how accounts and paid plans work, and what the site does not promise.",
-    "index": true,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:e226e94084a7c3e7619fb61833df7f662b583d48e9ddb57fc9bc1e2a9ff982bc",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-10"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Citation Generator: Cookies",
-    "description": "Cookies Citation Generator uses to keep you signed in and to complete checkout, and how to block or delete them in your browser.",
-    "index": true,
-    "canonical": "/cookies/",
-    "navLabel": "Cookies",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:de10b598b791f7a9f9e6ed6e29c247cda24204b58e8ca7e5a251fb24b4202cc6",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-10"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "Citation Generator: Refunds",
-    "description": "Cancel a Citation Generator plan anytime. The paid period stays open until it ends, the next renewal is not charged, and an undelivered plan is refunded.",
-    "index": true,
-    "canonical": "/refund/",
-    "navLabel": "Refunds",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:e22a8688ab2b05a04d3ae0a515678262f91584d5b1043d952afe550da06ddc1b",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-10"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Citation Generator: contact the owner",
-    "description": "Reach the owner with the form on this page. A wrong reference needs the input and the result you expected; a billing note needs the plan name.",
-    "index": true,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "98734eb074ad3117218e5b4a102d908b63117f869c46c2a74fef2e5908a1c967",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:e6cfd3b157f63202c7b1d2490ab9f26caae25ffbafe1f2b6366efffb4e392f28",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-10"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Citation Generator: APA 7, MLA 9, Chicago, Harvard",
+      "description": "Free citation generator for APA 7, MLA 9, Chicago, and Harvard referencing. Paste a DOI, ISBN, or title. No sign-up, no ads, and missing fields are marked.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Generator",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "40b256a82243b70fd948d8cdbf8a254d6b836b2750e2e00a93b0ad03fad9e845",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:817f33db44ea6e9606e1ec6d1640b206f53de1cb876345b12157514bfd1254f1",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-10"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Citation Generator pricing",
+      "description": "Citation Generator pricing for writers who need more than one formatted entry: a web page with no DOI, a list on another device, or a file.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "818e2309cb92ad985b165b767855dc4e6e02dc1b882e432fd6b69b40c813bcd7",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:eac29226fe86f45f0e032f089c32021712b4458244d4be44833b40d613228e72",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-10"
+    },
+    {
+      "path": "/checkout/",
+      "contentKey": "checkout",
+      "title": "Citation Generator: Checkout",
+      "description": "Checkout attaches the plan you selected to your account. Confirm the plan name, the amount on the form, and monthly or yearly renewal before you pay.",
+      "index": false,
+      "canonical": "/checkout/",
+      "navLabel": "Checkout",
+      "role": "feature",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/checkout/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "1d2147b46fe7bb05d8aff3e6ede2c326722d43cd71773dc7e381c37de53ca264",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:e8649dffa8aa19ad5e846489bcb6470f549544012c8027e9ab3b8db2b80e36cd",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-10"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Citation Generator: Privacy",
+      "description": "What Citation Generator stores when you generate a reference, save a project, sign in, pay, or send a message, and how to ask for deletion.",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:dfcf26de8b4f8e827cabce5e382d494de104417670290f05c75c623f1ab732c7",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-10"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Citation Generator: Terms",
+      "description": "Terms for using Citation Generator: what the reference tool returns, how accounts and paid plans work, and what the site does not promise.",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:e226e94084a7c3e7619fb61833df7f662b583d48e9ddb57fc9bc1e2a9ff982bc",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-10"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Citation Generator: Cookies",
+      "description": "Cookies Citation Generator uses to keep you signed in and to complete checkout, and how to block or delete them in your browser.",
+      "index": true,
+      "canonical": "/cookies/",
+      "navLabel": "Cookies",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:de10b598b791f7a9f9e6ed6e29c247cda24204b58e8ca7e5a251fb24b4202cc6",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-10"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Citation Generator: Refunds",
+      "description": "Cancel a Citation Generator plan anytime. The paid period stays open until it ends, the next renewal is not charged, and an undelivered plan is refunded.",
+      "index": true,
+      "canonical": "/refund/",
+      "navLabel": "Refunds",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:e22a8688ab2b05a04d3ae0a515678262f91584d5b1043d952afe550da06ddc1b",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-10"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Citation Generator: contact the owner",
+      "description": "Reach the owner with the form on this page. A wrong reference needs the input and the result you expected; a billing note needs the plan name.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "98734eb074ad3117218e5b4a102d908b63117f869c46c2a74fef2e5908a1c967",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:e6cfd3b157f63202c7b1d2490ab9f26caae25ffbafe1f2b6366efffb4e392f28",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-10"
+    }
+  ],
   "nav": [
-  {
-    "label": "Generator",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  }
-],
+    {
+      "label": "Generator",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#14352c",
-  "surface": "#f4efe4",
-  "text": "#14241e",
-  "accent": "#b42318",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "",
-  "navigationModel": "",
-  "heroComposition": "",
-  "radiusFamily": "",
-  "buttonGeometry": "",
-  "surfaceTreatment": "",
-  "backgroundTexture": "",
-  "dataDisplay": "",
-  "iconLanguage": "",
-  "sectionSequence": [
-    "tool",
-    "how-it-works",
-    "example-outputs",
-    "whats-free",
-    "limits"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "",
-    ""
-  ],
-  "typeScale": 1.35,
-  "headingWeight": 560,
-  "headingCase": "none",
-  "contentMeasure": 72,
-  "maxWidth": 1120,
-  "colors": {
     "background": "#14352c",
     "surface": "#f4efe4",
     "text": "#14241e",
     "accent": "#b42318",
-    "secondary": "#c8a15a",
-    "gradient": {
-      "angle": 180,
-      "from": "#27332a",
-      "to": "#443026"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "",
+    "navigationModel": "",
+    "heroComposition": "",
+    "radiusFamily": "",
+    "buttonGeometry": "",
+    "surfaceTreatment": "",
+    "backgroundTexture": "",
+    "dataDisplay": "",
+    "iconLanguage": "",
+    "sectionSequence": [
+      "tool",
+      "how-it-works",
+      "example-outputs",
+      "whats-free",
+      "limits"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "",
+      ""
+    ],
+    "typeScale": 1.35,
+    "headingWeight": 560,
+    "headingCase": "none",
+    "contentMeasure": 72,
+    "maxWidth": 1120,
+    "colors": {
+      "background": "#14352c",
+      "surface": "#f4efe4",
+      "text": "#14241e",
+      "accent": "#b42318",
+      "secondary": "#c8a15a",
+      "gradient": {
+        "angle": 180,
+        "from": "#27332a",
+        "to": "#443026"
+      },
+      "font": "\"Source Sans 3\", \"Segoe UI\", sans-serif",
+      "headingFont": "\"Fraunces\", Georgia, serif"
     },
-    "font": "\"Source Sans 3\", \"Segoe UI\", sans-serif",
-    "headingFont": "\"Fraunces\", Georgia, serif"
-  },
-  "variantDefaults": {
-    "hero": "",
-    "tool": "",
-    "actions": ""
-  },
-  "aestheticDirection": "",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1.15,
-      "section": 1.2
+    "variantDefaults": {
+      "hero": "",
+      "tool": "",
+      "actions": ""
     },
-    "displayFloorBoost": 1.15,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 0.6,
-      "distance": 0.8,
-      "ease": "ease-out"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "Citation generator",
-    "lede": "Paste a DOI, an ISBN, a title, or the fields you already know."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.15,
+        "section": 1.2
       },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "hero",
-                "variant": "左栏短标题压在墨绿上，不超过两行，下面一句导语",
-                "source": "tool",
-                "emphasis": "lead"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "tool",
-                "variant": "一张暖白参考页：页眉印体例名，体例选择与一个输入在上，主按钮占满页宽，结果以悬挂缩进出现在页的下半，运行前不画结果区",
-                "source": "tool",
-                "capability": "citation-entry"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "steps",
-                "source": "how-it-works"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "media",
-                "source": "how-it-works"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "cards",
-        "source": "example-outputs"
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 6,
-            "children": [
-              {
-                "type": "prose",
-                "source": "whats-free"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 6,
-            "children": [
-              {
-                "type": "prose",
-                "source": "limits"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "faq",
-        "source": "limits"
-      },
-      {
-        "type": "actions",
-        "variant": "整页唯一收尾动作，动词指向本页工具",
-        "source": "limits"
-      },
-      {
-        "type": "footer"
+      "displayFloorBoost": 1.15,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.6,
+        "distance": 0.8,
+        "ease": "ease-out"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "source": "plans",
-          "emphasis": "lead"
-        },
-        {
-          "type": "cards",
-          "source": "plans"
-        },
-        {
-          "type": "table",
-          "source": "comparison"
-        },
-        {
-          "type": "faq",
-          "source": "faq"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Citation generator",
+      "lede": "Paste a DOI, an ISBN, a title, or the fields you already know."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/login/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "saved-reference"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "actions",
-                  "source": "google-sign-in"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/account/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "dataGrid",
-          "source": "works-cited",
-          "mobilePresentation": "cards"
-        },
-        {
-          "type": "prose",
-          "source": "plan-and-deletion"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/checkout/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "form",
-          "source": "confirm-the-charge",
-          "capability": "citation-entry",
-          "children": [
-            {
-              "type": "input",
-              "label": "Plan confirmation",
-              "name": "cg-entry"
-            }
-          ]
-        },
-        {
-          "type": "prose",
-          "source": "after-you-pay"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "form",
-          "source": "what-to-include",
-          "capability": "citation-entry",
-          "children": [
-            {
-              "type": "textarea",
-              "label": "Message",
-              "name": "cg-entry",
-              "required": true
-            }
-          ]
-        },
-        {
-          "type": "prose",
-          "source": "outside-this-form"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -690,392 +439,664 @@
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "source": "plans",
+            "emphasis": "lead"
+          },
+          {
+            "type": "cards",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "source": "comparison"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/login/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "saved-reference"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "actions",
+                    "source": "google-sign-in"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/account/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "dataGrid",
+            "source": "works-cited",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "prose",
+            "source": "plan-and-deletion"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/checkout/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "form",
+            "source": "confirm-the-charge",
+            "capability": "citation-entry",
+            "children": [
+              {
+                "type": "input",
+                "label": "Plan confirmation",
+                "name": "cg-entry"
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "source": "after-you-pay"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "form",
+            "source": "what-to-include",
+            "capability": "citation-entry",
+            "children": [
+              {
+                "type": "textarea",
+                "label": "Message",
+                "name": "cg-entry",
+                "required": true
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "source": "outside-this-form"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "左栏短标题压在墨绿上，不超过两行，下面一句导语",
+                    "source": "tool",
+                    "emphasis": "lead"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "tool",
+                    "variant": "一张暖白参考页：页眉印体例名，体例选择与一个输入在上，主按钮占满页宽，结果以悬挂缩进出现在页的下半，运行前不画结果区",
+                    "source": "tool",
+                    "capability": "citation-entry"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "steps",
+                    "source": "how-it-works"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "source": "how-it-works"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "cards",
+            "source": "example-outputs"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "whats-free"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "limits"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "faq",
+            "source": "limits"
+          },
+          {
+            "type": "actions",
+            "variant": "整页唯一收尾动作，动词指向本页工具",
+            "source": "limits"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [
-  {
-    "id": "entry-normalize",
-    "title": "Normalize entry text",
-    "summary": "Trim and collapse the pasted source before the reference is formatted.",
-    "operation": "text-transform",
-    "params": {
-      "pipeline": [
-        "trim",
-        "collapse-whitespace"
+    {
+      "id": "entry-normalize",
+      "title": "Normalize entry text",
+      "summary": "Trim and collapse the pasted source before the reference is formatted.",
+      "operation": "text-transform",
+      "params": {
+        "pipeline": [
+          "trim",
+          "collapse-whitespace"
+        ],
+        "sourceInput": "entry"
+      },
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Cleaning runs in the visitor's browser and the text is not uploaded.",
+      "inputs": [
+        {
+          "id": "entry",
+          "kind": "text",
+          "label": "Source",
+          "required": true
+        }
       ],
-      "sourceInput": "entry"
-    },
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Cleaning runs in the visitor's browser and the text is not uploaded.",
-    "inputs": [
-      {
-        "id": "entry",
-        "kind": "text",
-        "label": "Source",
-        "required": true
-      }
-    ],
-    "outputs": [
-      {
-        "kind": "text",
-        "label": "Cleaned source"
-      }
-    ],
-    "states": {
-      "idle": "Waiting for a source",
-      "working": "Cleaning the pasted text",
-      "success": "Cleaned text ready to format",
-      "error": "The paste could not be read",
-      "empty": "Nothing pasted yet"
-    },
-    "validation": [
-      {
-        "id": "need-source",
-        "rule": "entry is non-empty",
-        "message": "Paste a DOI, ISBN, or title first"
-      }
-    ],
-    "limits": {
-      "maxInputBytes": 8000,
-      "notes": "Single text entry, no file upload"
-    },
-    "telemetry": [
-      "task-start"
-    ]
-  }
-],
+      "outputs": [
+        {
+          "kind": "text",
+          "label": "Cleaned source"
+        }
+      ],
+      "states": {
+        "idle": "Waiting for a source",
+        "working": "Cleaning the pasted text",
+        "success": "Cleaned text ready to format",
+        "error": "The paste could not be read",
+        "empty": "Nothing pasted yet"
+      },
+      "validation": [
+        {
+          "id": "need-source",
+          "rule": "entry is non-empty",
+          "message": "Paste a DOI, ISBN, or title first"
+        }
+      ],
+      "limits": {
+        "maxInputBytes": 8000,
+        "notes": "Single text entry, no file upload"
+      },
+      "telemetry": [
+        "task-start"
+      ]
+    }
+  ],
   "toolSpecs": [
-  {
-    "id": "citation-entry",
-    "title": "Citation entry",
-    "jtbd": "Parse a DOI, ISBN, title, or manual fields in the browser and return one APA 7, MLA 9, Chicago, or Harvard reference with missing fields marked.",
-    "inputs": [
-      {
-        "id": "cg-style",
-        "kind": "select",
-        "label": "Style",
-        "required": true,
-        "options": [
-          {
-            "value": "apa7",
-            "label": "APA 7"
+    {
+      "id": "citation-entry",
+      "title": "Citation entry",
+      "jtbd": "Parse a DOI, ISBN, title, or manual fields in the browser and return one APA 7, MLA 9, Chicago, or Harvard reference with missing fields marked.",
+      "inputs": [
+        {
+          "id": "cg-style",
+          "kind": "select",
+          "label": "Style",
+          "required": true,
+          "options": [
+            {
+              "value": "apa7",
+              "label": "APA 7"
+            },
+            {
+              "value": "mla9",
+              "label": "MLA 9"
+            },
+            {
+              "value": "chicago",
+              "label": "Chicago"
+            },
+            {
+              "value": "harvard",
+              "label": "Harvard"
+            }
+          ]
+        },
+        {
+          "id": "cg-entry",
+          "kind": "text",
+          "label": "DOI, ISBN, or title",
+          "placeholder": "10.1038/s41586-020-2649-2",
+          "required": true
+        },
+        {
+          "id": "cg-author",
+          "kind": "text",
+          "label": "Author",
+          "placeholder": "Family name, Given"
+        },
+        {
+          "id": "cg-year",
+          "kind": "text",
+          "label": "Year",
+          "placeholder": "2020"
+        },
+        {
+          "id": "cg-title",
+          "kind": "text",
+          "label": "Title",
+          "placeholder": "Article or book title"
+        },
+        {
+          "id": "cg-source",
+          "kind": "text",
+          "label": "Source",
+          "placeholder": "Journal, publisher, or site"
+        }
+      ],
+      "output": {
+        "label": "Reference",
+        "description": "One hanging-indent reference in the chosen style, with any missing field shown in square brackets."
+      },
+      "acceptance": [
+        {
+          "id": "basic",
+          "given": {
+            "cg-style": "apa7",
+            "cg-entry": "10.1038/s41586-020-2649-2"
           },
-          {
-            "value": "mla9",
-            "label": "MLA 9"
+          "expect": [
+            {
+              "kind": "non-empty"
+            },
+            {
+              "kind": "contains",
+              "value": "10.1038/s41586-020-2649-2"
+            }
+          ]
+        },
+        {
+          "id": "manual-mla",
+          "given": {
+            "cg-style": "mla9",
+            "cg-entry": "Array programming with NumPy",
+            "cg-author": "Harris, Charles R.",
+            "cg-year": "2020",
+            "cg-title": "Array programming with NumPy",
+            "cg-source": "Nature"
           },
-          {
-            "value": "chicago",
-            "label": "Chicago"
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Harris"
+            },
+            {
+              "kind": "contains",
+              "value": "Nature"
+            }
+          ]
+        },
+        {
+          "id": "gap-marked",
+          "given": {
+            "cg-style": "harvard",
+            "cg-entry": "A title with no record",
+            "cg-title": "A title with no record"
           },
-          {
-            "value": "harvard",
-            "label": "Harvard"
-          }
-        ]
-      },
-      {
-        "id": "cg-entry",
-        "kind": "text",
-        "label": "DOI, ISBN, or title",
-        "placeholder": "10.1038/s41586-020-2649-2",
-        "required": true
-      },
-      {
-        "id": "cg-author",
-        "kind": "text",
-        "label": "Author",
-        "placeholder": "Family name, Given"
-      },
-      {
-        "id": "cg-year",
-        "kind": "text",
-        "label": "Year",
-        "placeholder": "2020"
-      },
-      {
-        "id": "cg-title",
-        "kind": "text",
-        "label": "Title",
-        "placeholder": "Article or book title"
-      },
-      {
-        "id": "cg-source",
-        "kind": "text",
-        "label": "Source",
-        "placeholder": "Journal, publisher, or site"
-      }
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "["
+            },
+            {
+              "kind": "contains",
+              "value": "A title with no record"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Formatting runs in the browser. A DOI lookup reads the public Crossref record and does not store the entry."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [
+      "text-transform"
     ],
-    "output": {
-      "label": "Reference",
-      "description": "One hanging-indent reference in the chosen style, with any missing field shown in square brackets."
-    },
-    "acceptance": [
-      {
-        "id": "basic",
-        "given": {
-          "cg-style": "apa7",
-          "cg-entry": "10.1038/s41586-020-2649-2"
-        },
-        "expect": [
-          {
-            "kind": "non-empty"
-          },
-          {
-            "kind": "contains",
-            "value": "10.1038/s41586-020-2649-2"
-          }
-        ]
-      },
-      {
-        "id": "manual-mla",
-        "given": {
-          "cg-style": "mla9",
-          "cg-entry": "Array programming with NumPy",
-          "cg-author": "Harris, Charles R.",
-          "cg-year": "2020",
-          "cg-title": "Array programming with NumPy",
-          "cg-source": "Nature"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Harris"
-          },
-          {
-            "kind": "contains",
-            "value": "Nature"
-          }
-        ]
-      },
-      {
-        "id": "gap-marked",
-        "given": {
-          "cg-style": "harvard",
-          "cg-entry": "A title with no record",
-          "cg-title": "A title with no record"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "["
-          },
-          {
-            "kind": "contains",
-            "value": "A title with no record"
-          }
-        ]
-      }
+    "toolPromises": [
+      "Parse a DOI, ISBN, title, or manual fields in the browser and return one APA 7, MLA 9, Chicago, or Harvard reference with missing fields marked."
     ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Formatting runs in the browser. A DOI lookup reads the public Crossref record and does not store the entry."
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["text-transform"],"toolPromises":["Parse a DOI, ISBN, title, or manual fields in the browser and return one APA 7, MLA 9, Chicago, or Harvard reference with missing fields marked."],"requiresAuth":true,"requiresBilling":false},
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in","live_payment_keys"]},
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "1a5bdbdd345ee50dc2aafb7e1698aec02d51cb79c73464fdd6c6f6ee712c3ecf",
   "assetPlan": [
-  {
-    "path": "/images/reading-room.png",
-    "subject": "A library reading room desk with an open journal",
-    "purpose": "",
-    "alt": "An open journal on a library desk under a lamp",
-    "source": "https://images.pexels.com/photos/12001299/pexels-photo-12001299.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/books-on-a-table-12001299/",
-    "license": "pexels-license",
-    "attribution": "Denis Tuev via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "how-it-works",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "",
-    "caption": "A journal left open on a reading-room desk."
-  },
-  {
-    "path": "/images/home-hero.png",
-    "subject": "hero figure depicting the product's core outcome",
-    "purpose": "",
-    "alt": "illustration of the product's core outcome",
-    "source": "https://images.pexels.com/photos/20209013/pexels-photo-20209013.png?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/photo-of-a-sculpture-20209013/",
-    "license": "pexels-license",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "hero-subject",
-    "route": "/",
-    "sectionId": null,
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/styles.svg",
-    "subject": "Citation styles",
-    "purpose": "",
-    "alt": "Citation styles",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "styles",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/projects.svg",
-    "subject": "Saved projects",
-    "purpose": "",
-    "alt": "Saved projects",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "projects",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/sources.svg",
-    "subject": "Sources per bibliography",
-    "purpose": "",
-    "alt": "Sources per bibliography",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "sources",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/fetches.svg",
-    "subject": "URL fetches a month",
-    "purpose": "",
-    "alt": "URL fetches a month",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "fetches",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/files.svg",
-    "subject": "File download",
-    "purpose": "",
-    "alt": "File download",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "files",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/reading-room.png",
+      "subject": "A library reading room desk with an open journal",
+      "purpose": "",
+      "alt": "An open journal on a library desk under a lamp",
+      "source": "https://images.pexels.com/photos/12001299/pexels-photo-12001299.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/books-on-a-table-12001299/",
+      "license": "pexels-license",
+      "attribution": "Denis Tuev via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "how-it-works",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "",
+      "caption": "A journal left open on a reading-room desk."
+    },
+    {
+      "path": "/images/home-hero.png",
+      "subject": "hero figure depicting the product's core outcome",
+      "purpose": "",
+      "alt": "illustration of the product's core outcome",
+      "source": "https://images.pexels.com/photos/20209013/pexels-photo-20209013.png?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/photo-of-a-sculpture-20209013/",
+      "license": "pexels-license",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "hero-subject",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/styles.svg",
+      "subject": "Citation styles",
+      "purpose": "",
+      "alt": "Citation styles",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "styles",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/projects.svg",
+      "subject": "Saved projects",
+      "purpose": "",
+      "alt": "Saved projects",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "projects",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/sources.svg",
+      "subject": "Sources per bibliography",
+      "purpose": "",
+      "alt": "Sources per bibliography",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "sources",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/fetches.svg",
+      "subject": "URL fetches a month",
+      "purpose": "",
+      "alt": "URL fetches a month",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "fetches",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/files.svg",
+      "subject": "File download",
+      "purpose": "",
+      "alt": "File download",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "files",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#14352c;--surface:#f4efe4;--text:#14241e;--accent:#e23b2f;--secondary:#c8a15a;--heading:\"Fraunces\",Georgia,serif;--body:\"Source Sans 3\",sans-serif;--ink:#14241e;--paper:#f4efe4;--desk:#14352c}html,body{background:var(--background);color:var(--paper);font-family:var(--body);font-size:18px;line-height:1.6}h1,h2,h3{font-family:var(--heading);font-weight:560;text-wrap:balance}p{text-wrap:pretty;max-width:72ch}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "entry-normalize",
-    "citation-entry"
+    "executableCapabilityIds": [
+      "entry-normalize",
+      "citation-entry"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Fraunces:wght@400;700&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Fraunces:wght@400;700&display=swap"],
   "ogImage": "/images/home-hero.png",
-  "nav": [
-    { "label": "Generator", "href": "/" },
-    { "label": "Pricing", "href": "/pricing/" },
-    { "label": "Contact", "href": "/contact/" }
-  ],
-  "publicSalesAllowed": false,
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Product",
-    "links": [
-      {
-        "label": "Generator",
-        "href": "/"
-      },
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      }
-    ]
-  },
-  {
-    "title": "Account",
-    "links": [
-      {
-        "label": "Checkout",
-        "href": "/checkout/"
-      },
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      }
-    ]
-  },
-  {
-    "title": "Trust",
-    "links": [
-      {
-        "label": "Privacy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookies",
-        "href": "/cookies/"
-      },
-      {
-        "label": "Refunds",
-        "href": "/refund/"
-      }
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "Generator",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "Account",
+      "links": [
+        {
+          "label": "Checkout",
+          "href": "/checkout/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Trust",
+      "links": [
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Refunds",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Citation Generator is an independent site run by its owner. It is not affiliated with APA, MLA, Chicago, or Harvard. A reference is a formatted entry, not legal, medical, or academic advice; check it against your department sheet.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "live_payment_keys"
     ]
   }
-],
-  "footerNote": "Citation Generator is an independent site run by its owner. It is not affiliated with APA, MLA, Chicago, or Harvard. A reference is a formatted entry, not legal, medical, or academic advice; check it against your department sheet."
 }

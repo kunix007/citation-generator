@@ -1,0 +1,19 @@
+{
+  "contract": "shipsite.backend-manifest.v1",
+  "backendMode": "WORKER_REQUIRED",
+  "authEnabled": true,
+  "routes": [
+    { "path": "/api/health", "method": "GET", "implementation": "handler", "samples": [{}], "responseKeys": ["ok"] },
+    { "path": "/api/pay/plan", "method": "GET", "implementation": "handler", "samples": [{}], "responseKeys": ["project", "plan", "plans"] },
+    { "path": "/api/pay/status", "method": "GET", "implementation": "handler", "samples": [{}], "responseKeys": ["keysBound", "mode", "project", "products", "publicSalesAllowed", "plans"] },
+    { "path": "/api/pay/portal", "method": "GET", "implementation": "handler", "samples": [{}] },
+    { "path": "/api/pay/checkout", "method": "GET", "implementation": "handler", "samples": [{}] },
+    { "path": "/api/pay/webhook", "method": "POST", "implementation": "handler", "samples": [{ "request": { "body": {} } }], "responseKeys": ["ok", "ignored"] },
+    { "path": "/api/contact", "method": "POST", "implementation": "handler", "samples": [{ "request": { "body": { "email": "qa@shipsite.test", "message": "contract probe" } } }], "responseKeys": ["ok", "id", "stored"] },
+    { "path": "/api/_site/events", "method": "POST", "implementation": "handler", "samples": [{ "request": { "body": { "name": "page_view", "path": "/", "props": { "ref": "manifest" } } } }], "responseKeys": ["ok", "id", "stored"] },
+    { "path": "/api/fetch/meta", "method": "POST", "auth": true, "implementation": "handler", "samples": [{ "request": { "body": {} } }] },
+    { "path": "/api/library", "method": "GET", "auth": true, "implementation": "handler", "samples": [{}] },
+    { "path": "/api/export", "method": "POST", "auth": true, "implementation": "handler", "samples": [{ "request": { "body": {} } }] },
+    { "path": "/api/account/delete", "method": "POST", "auth": true, "implementation": "handler", "samples": [{ "request": { "body": {} } }] }
+  ]
+}

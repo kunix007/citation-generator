@@ -14,6 +14,7 @@ import {
   mergeManual,
   toBibTeX,
 } from "@/lib/citation";
+import { trackEvent } from "@/lib/analytics";
 
 const STYLES: { value: StyleId; label: string }[] = [
   { value: "apa7", label: "APA 7" },
@@ -62,6 +63,8 @@ export function CitationTool({ t, id = "tool" }: Props) {
     setError("");
     setCopied(false);
     setState("working");
+    // Measurement (owner-accounts.md "Events"): the visitor started the tool.
+    trackEvent("task_start", { tool: "citation-entry", style });
     setProgress(12);
     const timer = window.setInterval(() => setProgress((p) => Math.min(90, p + 8)), 120);
     try {
@@ -83,6 +86,7 @@ export function CitationTool({ t, id = "tool" }: Props) {
       setWork(merged);
       setReference(text);
       setProgress(100);
+      trackEvent("task_complete", { tool: "citation-entry", style, lookup: doi ? "doi" : isbn ? "isbn" : "manual" });
       setState("success");
     } catch {
       const merged = mergeManual(emptyWork(), {
@@ -93,6 +97,7 @@ export function CitationTool({ t, id = "tool" }: Props) {
       setWork(merged);
       setReference(formatReference(style, merged));
       setError(t.lookupFailed);
+      trackEvent("task_complete", { tool: "citation-entry", style, lookup: "manual" });
       setState("success");
     } finally {
       window.clearInterval(timer);
@@ -101,6 +106,8 @@ export function CitationTool({ t, id = "tool" }: Props) {
 
   function download(kind: "bib" | "rtf") {
     if (!work || !reference) return;
+    // Measurement (owner-accounts.md "Events"): the visitor exported the result.
+    trackEvent("export", { tool: "citation-entry", format: kind });
     const body = kind === "bib" ? toBibTeX(work) : `{\\rtf1\\ansi ${reference.replace(/[\\{}]/g, "")}}`;
     const blob = new Blob([body], { type: kind === "bib" ? "application/x-bibtex" : "application/rtf" });
     const a = document.createElement("a");

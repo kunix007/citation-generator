@@ -210,6 +210,23 @@ async function handleEvents(request, env) {
   return json({ ok: true, id: rowId, stored: true });
 }
 
+// GET /api/_site/stats: this week's real results, for the pricing page's
+// trust line. The count is read straight from the event log — nothing is
+// invented when the log is empty or unreadable (results7d: null).
+async function handleStats(env) {
+  if (!env.DB) return json({ results7d: null });
+  try {
+    const row = await env.DB.prepare(
+      "SELECT COUNT(*) AS n FROM shipsite_events WHERE name = 'task_complete' AND occurred_at >= ?",
+    )
+      .bind(new Date(Date.now() - 7 * 86400000).toISOString())
+      .first();
+    return json({ results7d: row ? Number(row.n) : 0 });
+  } catch {
+    return json({ results7d: null });
+  }
+}
+
 async function handleMeta() {
   if (!sessionUser()) return json({ error: "sign_in_required" }, 401);
   return json({ error: "api_key_missing" }, 503);
@@ -251,6 +268,7 @@ export async function handleApi(request, env) {
   if (path === "/api/health" && request.method === "GET") return json({ ok: true });
   if (path === "/api/contact" && request.method === "POST") return handleContact(request, env);
   if (path === "/api/_site/events" && request.method === "POST") return handleEvents(request, env);
+  if (path === "/api/_site/stats" && request.method === "GET") return handleStats(env);
   if (path === "/api/fetch/meta" && request.method === "POST") return handleMeta();
   // GET /api/auth/me: who the session belongs to. Without a session this is
   // 401 sign_in_required, not 404, so a probe of the auth surface reads it as

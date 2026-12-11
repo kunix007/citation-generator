@@ -1,0 +1,51 @@
+{
+  "currency": "USD",
+  "comment": "The site's plan contract (approved pricing contract): every price and limit the pages show is rendered from here, never written as copy.",
+  "plans": {
+    "free": {
+      "id": "free",
+      "name": "Free",
+      "priceUsd": 0,
+      "period": "forever",
+      "styles": "4: APA 7, MLA 9, Chicago, Harvard",
+      "stylesShort": "4",
+      "listLimit": 100,
+      "urlFetchesPerMonth": 0,
+      "exportsFormats": "Copy only",
+      "exportsPerMonth": 0,
+      "savedProjects": 1
+    },
+    "pro": {
+      "id": "pro",
+      "name": "Pro",
+      "priceUsd": 4.99,
+      "period": "month",
+      "introUsd": 1.99,
+      "introNote": "first month for new customers",
+      "annualPriceUsd": 49,
+      "annualPerMonthUsd": 4.08,
+      "annualSavePct": 18,
+      "styles": "10,000+",
+      "listLimit": 1000,
+      "urlFetchesPerMonth": 150,
+      "exportsFormats": "Word, BibTeX, and RIS",
+      "exportsPerMonth": 100,
+      "savedProjects": 10
+    },
+    "studio": {
+      "id": "studio",
+      "name": "Studio",
+      "priceUsd": 9.99,
+      "period": "month",
+      "annualPriceUsd": 99,
+      "annualPerMonthUsd": 8.25,
+      "annualSavePct": 17,
+      "styles": "10,000+",
+      "listLimit": 5000,
+      "urlFetchesPerMonth": 600,
+      "exportsFormats": "Word, BibTeX, and RIS",
+      "exportsPerMonth": 400,
+      "savedProjects": 50
+    }
+  }
+}

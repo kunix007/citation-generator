@@ -127,6 +127,124 @@
         }
       ],
       "layout": "points"
+    },
+    {
+      "id": "mla-in-practice",
+      "title": "MLA 9 in practice: what a works-cited line looks like",
+      "body": "An MLA citation generator earns its keep on the works-cited line, so it helps to know what the line asks for. MLA 9 puts the author first, then the title of the source, then the container that holds it, and finishes with the publication details and the location. For the NumPy paper behind the tool's sample, the finished works-cited line reads: Harris, Charles R., et al. “Array Programming with NumPy.” Nature, vol. 585, 2020, pp. 357–362, https://doi.org/10.1038/s41586-020-2649-2.",
+      "table": {
+        "head": ["MLA 9 element", "In that line"],
+        "rows": [
+          ["Author", "Harris, Charles R., et al. — three or more authors take the first one plus et al."],
+          ["Title of source", "“Array Programming with NumPy.” — in quotation marks"],
+          ["Container", "Nature — italicised in your document, followed by a comma"],
+          ["Version, number, date", "vol. 585, 2020 — this journal has no issue number, so the volume stands alone"],
+          ["Location", "pp. 357–362, then the DOI as the stable link"]
+        ]
+      }
+    },
+    {
+      "id": "chicago-footnotes",
+      "title": "Chicago footnote format in practice",
+      "body": "This site's Chicago choice is the notes form, so a chicago citation generator entry here is written to be dropped into a footnote. The first note spells the source out in full; a note that cites it again is shortened. The first footnote for the NumPy paper reads: 1. Charles R. Harris et al., “Array Programming with NumPy,” Nature 585 (2020): 357–62, https://doi.org/10.1038/s41586-020-2649-2.",
+      "items": [
+        {
+          "title": "The shortened note",
+          "body": "Cite the same paper again and the note becomes: Harris et al., “Array Programming,” 359."
+        },
+        {
+          "title": "The bibliography entry",
+          "body": "Chicago also asks for a bibliography line at the end: Harris, Charles R., Kevin J. Millman, Stéfan J. van der Walt, et al. “Array Programming with NumPy.” Nature 585 (2020): 357–362. Paste the full author list into the Author field to build it."
+        },
+        {
+          "title": "What the tool returns",
+          "body": "The full first note, not the author-date form. If your department wants Chicago author-date, its line is built like Harvard's."
+        }
+      ],
+      "layout": "points"
+    },
+    {
+      "id": "isbn-book",
+      "title": "Cite a book with an ISBN: paste and format",
+      "body": "An isbn to citation lookup is the fastest path for a book: the thirteen-digit number on the copyright page names one exact edition, so the record it returns already has the edition your page numbers belong to. For example, ISBN 978-0-262-03384-8 is Introduction to Algorithms, Fourth Edition (MIT Press, 2022) — the fourth edition and the third share a title and authors, and only the ISBN tells the lookup apart.",
+      "steps": [
+        {
+          "title": "Paste the ISBN",
+          "body": "With or without hyphens, into the first field."
+        },
+        {
+          "title": "Press Format reference",
+          "body": "The public book record fills Author, Year, Title, and Source, and the hanging line appears in the chosen style."
+        },
+        {
+          "title": "Check the edition",
+          "body": "If your assignment names an edition the record did not return, type the correction in the fields below the entry and format again."
+        }
+      ]
+    },
+    {
+      "id": "doi-article",
+      "title": "Cite a journal article with a DOI: paste and format",
+      "body": "A doi citation is the reliable path for a journal article: the DOI is the article's permanent address, so the public record behind it carries the journal, volume, year, and page range the entry needs. Paste 10.1038/s41586-020-2649-2 and the tool builds the entry from that record — in MLA 9 as the works-cited line above, in Chicago as the footnote above, and in APA 7 and Harvard as author-date lines with the DOI as a link.",
+      "items": [
+        {
+          "title": "The DOI is enough",
+          "body": "No title, author, or journal needed first. If the public record cannot be read, the page says so and the fields below the entry take over."
+        },
+        {
+          "title": "A web address is not a DOI",
+          "body": "A bare URL is treated as a title and never fetched; strip a publisher page down to its doi.org address to keep the record path."
+        }
+      ],
+      "layout": "points"
+    },
+    {
+      "id": "no-ads-difference",
+      "title": "No ads, no sign-up, no mid-way charge: how this differs from Citation Machine and EasyBib",
+      "body": "The big free citation generator names — Citation Machine, EasyBib, BibMe — surround their box with advertising, ask for an account before the useful exports, and show a subscription charge part-way through a paper. This page keeps the parts those sites charge for on the free side of the line.",
+      "items": [
+        {
+          "title": "No ads",
+          "body": "Nothing on this page is an ad slot, so nothing moves while you type an identifier."
+        },
+        {
+          "title": "No sign-up",
+          "body": "Format reference runs with no account, and the work you build stays in this browser."
+        },
+        {
+          "title": "No mid-way charge",
+          "body": "Copy reference, Download .bib and Download .rtf work here; paid plans exist for saved libraries and bulk fetches, and they are marked Coming soon rather than teased."
+        },
+        {
+          "title": "Independence",
+          "body": "Citation Generator is not affiliated with Citation Machine, EasyBib, BibMe, or any style manual named on this page."
+        }
+      ],
+      "layout": "cards"
+    },
+    {
+      "id": "faq-pitfalls",
+      "title": "FAQ: wrong style chosen, missing fields",
+      "body": "The two mistakes a citation page sees most, answered where they happen.",
+      "items": [
+        {
+          "title": "I picked the wrong style — how do I start over?",
+          "body": "Choose the right style in the menu and press Format reference again; the entry is rebuilt in that style and nothing else on the page moves."
+        },
+        {
+          "title": "Why are there square brackets in my entry?",
+          "body": "A bracket such as [missing year] marks a field the DOI or ISBN record did not include. Type the value into the field below the entry and format again; the bracket is replaced."
+        },
+        {
+          "title": "The record found a different edition or author",
+          "body": "Any value you type in Author, Year, Title, or Source overrides the looked-up record, so correct one field without redoing the rest."
+        },
+        {
+          "title": "Who do I tell when the entry looks wrong?",
+          "body": "Use the form on the contact page with the identifier you pasted and the line you expected."
+        }
+      ],
+      "layout": "points"
     }
   ],
   "faq": [

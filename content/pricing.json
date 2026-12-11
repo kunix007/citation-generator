@@ -41,106 +41,47 @@
   "sections": [
     {
       "id": "plans",
-      "title": "Plans",
-      "body": "The toggle opens on monthly. Switch it for yearly, which bills about ten months of the monthly price. Secure checkout, cancel anytime.",
+      "render": "plans",
+      "title": "Free vs Pro: plans side by side",
+      "body": "The site launches free first: the whole citation generator — four styles, ISBN and DOI lookups, copy and export — runs with no account, and the paid plans sit beside it so you can see what they would add. Every price and limit below is rendered from the site’s plan contract; billing itself is not connected yet, so the paid tiers carry no buy button.",
+      "refundNote": "Nothing is charged today — paid plans stay Coming soon until billing opens. When billing opens, a plan renews monthly until you cancel: canceling before the next renewal stops the next charge, and a charge you did not expect is raised through the contact page and the payment provider’s own dispute process.",
       "items": [
         {
           "title": "Free",
-          "body": "For one paper tonight. $0. The finished entry, with no sign-up and no ads."
+          "body": "The whole tool on the home page, with no account and nothing installed: all four styles, ISBN and DOI lookups, copy reference, Download .bib and Download .rtf, and a reference list kept in this browser."
         },
         {
           "title": "Pro",
-          "body": "Recommended, for several papers a term. First month $1.99 for new customers, with $4.99 struck through, then $4.99/mo. A web address filled in, a list that opens on another device, and a file you can hand in."
-        },
-        {
-          "title": "Pro yearly",
-          "body": "$4.08 a month, save 18%, billed $49 yearly. The same Pro job, paid once."
+          "body": "For a paper with many sources: longer pastes in one go, URL fetches that pull a web source’s metadata for you, and exports with the heading and hanging indent already set."
         },
         {
           "title": "Studio",
-          "body": "For a thesis-sized reference list. $9.99 a month. Fifty identifiers in one paste, and a Word file with the heading and hanging indent already set."
-        },
-        {
-          "title": "Studio yearly",
-          "body": "$8.25 a month, save 17%, billed $99 yearly. The same Studio job, paid once."
+          "body": "For a thesis or a lab’s shared list: the same engine, with the highest limits in every row of the table below."
         }
       ]
     },
     {
-      "id": "comparison",
-      "title": "What changes between plans",
-      "body": "Only the rows that differ are listed.",
-      "table": {
-        "caption": "Plan differences",
-        "columns": [
-          "Free",
-          "Pro",
-          "Studio"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Citation styles",
-              "4: APA 7, MLA 9, Chicago, Harvard",
-              "10,000"
-            ],
-            "status": "working",
-            "recordKey": "styles",
-            "observedAt": "2026-12-09",
-            "sourceUrl": "https://site.example/pricing/"
-          },
-          {
-            "cells": [
-              "Saved projects",
-              "1, in this browser",
-              "10"
-            ],
-            "status": "working",
-            "recordKey": "projects",
-            "observedAt": "2026-12-09",
-            "sourceUrl": "https://site.example/pricing/"
-          },
-          {
-            "cells": [
-              "Sources per bibliography",
-              "100",
-              "1,000"
-            ],
-            "status": "working",
-            "recordKey": "sources",
-            "observedAt": "2026-12-09",
-            "sourceUrl": "https://site.example/pricing/"
-          },
-          {
-            "cells": [
-              "URL fetches a month",
-              "0",
-              "150"
-            ],
-            "status": "working",
-            "recordKey": "fetches",
-            "observedAt": "2026-12-09",
-            "sourceUrl": "https://site.example/pricing/"
-          },
-          {
-            "cells": [
-              "File download",
-              "Copy only",
-              "Word, BibTeX, and RIS"
-            ],
-            "status": "working",
-            "recordKey": "files",
-            "observedAt": "2026-12-09",
-            "sourceUrl": "https://site.example/pricing/"
-          }
-        ],
-        "lastCheckedAt": "2026-12-09"
-      }
+      "id": "limits",
+      "render": "limits",
+      "title": "Limits table: styles, bibliography entries, exports, URL fetch",
+      "body": "Only the rows where the plans differ are listed, and every figure in the table is the site’s plan contract, not a marketing claim."
+    },
+    {
+      "id": "refunds",
+      "render": "text",
+      "title": "Next to each price: one line on refunds and cancellation",
+      "body": "The line beside each price says three things. What is charged today: nothing — paid plans stay Coming soon until billing opens. How a plan stops: canceling before the next renewal ends it, on the billing page that opens together with billing itself. Where a charge you did not expect goes: the [contact page](/contact/), then the payment provider’s own dispute process — no refund beyond that process is promised. No review, user count, or refund statistic is claimed anywhere on this page, because none of those numbers is measured yet; the only figure shown beside the prices is this week’s real count from the site’s own event log."
     },
     {
       "id": "faq",
-      "title": "Billing questions",
-      "body": "Refund steps and eligibility are on the [refunds](/refund/) page. Checkout states any tax before you pay."
+      "render": "faq",
+      "title": "FAQ"
+    },
+    {
+      "id": "back-to-tool",
+      "render": "text",
+      "title": "Back to the tool",
+      "body": "Nothing on this page needs a decision today: [make a free citation](/#tool) — no sign-up, no card."
     }
   ],
   "faq": [

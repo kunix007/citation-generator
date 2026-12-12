@@ -1,0 +1,129 @@
+{
+  "title": "Cite a Book — APA, MLA, Chicago & Harvard from ISBN",
+  "description": "Paste an ISBN or a book title and get a ready-to-paste book citation in APA 7, MLA 9, Chicago and Harvard at once, with missing fields clearly flagged.",
+  "h1": "Cite a Book",
+  "heroText": "Paste an ISBN or a book title and the tool below looks up the book's metadata and writes the citation in APA 7, MLA 9, Chicago and Harvard at once — no sign-up, no ads, and any missing field flagged rather than faked.",
+  "ctas": [
+    {
+      "label": "Cite your book",
+      "href": "/cite-a-book/#tool",
+      "primary": true
+    },
+    {
+      "label": "Switch styles on the homepage",
+      "href": "/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "The generator, set for books",
+      "body": "Type or paste an ISBN or a book title into the tool on this page. It looks the book up in public bibliographic data, fills the entry, and shows the result in all four styles at once — APA 7, MLA 9, Chicago and Harvard — so you copy the one your brief asks for. There is no sign-up and no ad between you and the result. If the lookup can't find the publisher or the publication year, the tool leaves that field visibly marked instead of inventing a value; the section further down shows you how to fill it."
+    },
+    {
+      "id": "cite-by-isbn-or-title",
+      "title": "Cite a book by ISBN or by title",
+      "body": "An ISBN is the fastest route: it pins down one edition exactly, so the lookup usually brings back the authors, title, year and publisher in one go. A title works too — paste the title as it appears on the cover, and if several books share it, pick yours from what the lookup returns. Either way, the fields arrive editable: check them against the copyright page of the copy in front of you, correct anything that differs — a spelling in the author's name, a later printing year — and only then copy the entry into your reference list."
+    },
+    {
+      "id": "apa-book-citation",
+      "title": "APA 7 book citation",
+      "body": "An APA 7 reference-list entry for a book runs author, year in parentheses, title in italics, then publisher — no city, which APA 7 dropped. In the text you cite it by surname and year.",
+      "items": [
+        {
+          "title": "Reference list entry",
+          "body": "Kahneman, D. (2011). *Thinking, fast and slow.* Farrar, Straus and Giroux."
+        },
+        {
+          "title": "Matching in-text citation",
+          "body": "(Kahneman, 2011) — add the page for a quotation: (Kahneman, 2011, p. 29)"
+        }
+      ]
+    },
+    {
+      "id": "mla-book-citation",
+      "title": "MLA 9 book citation",
+      "body": "The MLA 9 works-cited entry puts the year at the end instead of after the author, and capitalises the title in title case. In the text you cite the surname with the page you're quoting or paraphrasing — no year, no comma.",
+      "items": [
+        {
+          "title": "Works-cited entry",
+          "body": "Kahneman, Daniel. *Thinking, Fast and Slow.* Farrar, Straus and Giroux, 2011."
+        },
+        {
+          "title": "Matching in-text citation",
+          "body": "(Kahneman 29)"
+        }
+      ]
+    },
+    {
+      "id": "chicago-and-harvard",
+      "title": "Chicago and Harvard, on the same book",
+      "body": "Set the same source side by side with the two entries above and the differences between all four styles become obvious. Chicago's notes-bibliography style cites in footnotes rather than in-text parentheses, and Harvard, closest to APA, still keeps the publisher's place. Here is the identical Kahneman book in each.",
+      "items": [
+        {
+          "title": "Chicago 17 — bibliography entry",
+          "body": "Kahneman, Daniel. *Thinking, Fast and Slow.* New York: Farrar, Straus and Giroux, 2011."
+        },
+        {
+          "title": "Chicago 17 — footnote",
+          "body": "1. Daniel Kahneman, *Thinking, Fast and Slow* (New York: Farrar, Straus and Giroux, 2011), 29."
+        },
+        {
+          "title": "Harvard — reference list entry",
+          "body": "Kahneman, D. (2011) *Thinking, fast and slow.* New York: Farrar, Straus and Giroux."
+        },
+        {
+          "title": "Harvard — in-text citation",
+          "body": "(Kahneman, 2011)"
+        }
+      ]
+    },
+    {
+      "id": "chapter-vs-whole-book",
+      "title": "Whole book or one chapter",
+      "body": "Cite the whole book when your argument rests on the book as a whole — the entry above is all you need. Cite a single chapter when it's the chapter you're actually using, and the entry changes shape: the chapter's own author leads, the chapter title appears in plain text, the book title stays in italics after the word \"In\", and the editors and page range close the entry. In an edited book, your in-text citation names the chapter's author, not the editors.",
+      "items": [
+        {
+          "title": "APA 7 chapter in an edited book",
+          "body": "Author, A. (2011). Title of the chapter. In B. Editor & C. Editor (Eds.), *Book title* (pp. 45–67). Publisher."
+        },
+        {
+          "title": "MLA 9 chapter in an edited book",
+          "body": "Author, Anne. \"Title of the Chapter.\" *Book Title*, edited by Bob Editor and Carol Editor, Publisher, 2011, pp. 45–67."
+        }
+      ]
+    },
+    {
+      "id": "missing-fields",
+      "title": "When the publisher or year is missing",
+      "body": "Some ISBN lookups come back thin — older printings, small presses and translated editions are the usual offenders. When a field can't be found, the tool marks it explicitly as missing rather than returning an entry that only looks complete, so a gap never reaches your reference list unnoticed. To fill it by hand, turn to the copyright page: the verso of the title page carries the publisher's name and the year of the edition you're holding, and the year of the edition you actually read is the one the entry needs. Fill the marked field, then copy."
+    },
+    {
+      "id": "cite-your-book",
+      "title": "Cite your book now",
+      "body": "Scroll back to the tool at the top of this page, paste the ISBN or title of the book on your desk, and cite your book in all four styles at once. If you're assembling the whole reference list rather than a single entry, the [bibliography generator](/bibliography-generator/) gathers, sorts and deduplicates the full page."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I paste the ISBN with hyphens, or copy it from a shop listing?",
+      "answer": "Yes — paste the string as you have it, hyphens and surrounding text included. The lookup finds the identifier inside whatever you paste, so there's no need to clean it first."
+    },
+    {
+      "question": "Which style should I choose?",
+      "answer": "The one your assignment brief names — when in doubt, it's written in the submission instructions. If the whole paper is in one style, the preset generators go deeper: the [APA citation generator](/apa-citation-generator/) is the same tool set to APA 7, with APA's rules and more worked examples."
+    },
+    {
+      "question": "How do I cite a book with two or more authors?",
+      "answer": "Paste it and the lookup brings all the authors across; the fields are editable if one is missing or misspelled. Inside the text, APA 7 and MLA 9 both shorten any work with three or more authors to the first surname followed by \"et al.\", from the very first citation."
+    },
+    {
+      "question": "What if my copy is a second edition?",
+      "answer": "The edition goes into the entry after the title — (2nd ed.) in APA 7, 2nd ed. in MLA 9. The ISBN sometimes carries it and sometimes doesn't; when it doesn't, the tool leaves the field marked, and you copy the edition statement from your copyright page."
+    },
+    {
+      "question": "Do I cite an ebook differently from a print book?",
+      "answer": "Structurally, no — author, year, title and publisher stay the same. If the ebook has a DOI or a stable URL, the entry ends with it where the style asks for one; cite the edition you actually read."
+    }
+  ]
+}

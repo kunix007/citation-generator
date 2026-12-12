@@ -273,6 +273,17 @@
       "navLabel": "Harvard",
       "lastModified": "2026-12-12",
       "canonical": "/harvard-referencing-generator/"
+    },
+    {
+      "path": "/cite-a-book/",
+      "contentKey": "cite-a-book",
+      "role": "tool_variant",
+      "title": "Cite a Book — APA, MLA, Chicago & Harvard from ISBN",
+      "description": "Paste an ISBN or a book title and get a ready-to-paste book citation in APA 7, MLA 9, Chicago and Harvard at once, with missing fields clearly flagged.",
+      "index": true,
+      "navLabel": "Cite a book",
+      "lastModified": "2026-12-12",
+      "canonical": "/cite-a-book/"
     }
   ],
   "nav": [
@@ -291,6 +302,10 @@
     {
       "label": "Harvard",
       "href": "/harvard-referencing-generator/"
+    },
+    {
+      "label": "Cite a book",
+      "href": "/cite-a-book/"
     },
     {
       "label": "Pricing",
@@ -1105,6 +1120,10 @@
         {
           "label": "Harvard",
           "href": "/harvard-referencing-generator/"
+        },
+        {
+          "label": "Cite a book",
+          "href": "/cite-a-book/"
         },
         {
           "label": "Pricing",

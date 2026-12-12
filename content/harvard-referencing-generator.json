@@ -1,0 +1,114 @@
+{
+  "title": "Harvard Referencing Generator — Free Harvard Tool",
+  "description": "Generate Harvard references for books, journal articles and websites free in your browser. In-text citation examples, reference list rules and what differs from APA.",
+  "h1": "Harvard Referencing Generator",
+  "heroText": "Paste a URL, DOI, ISBN or title and get a finished Harvard reference — no sign-up, no ads, no limit. The generator below is already set to Harvard.",
+  "ctas": [
+    {
+      "label": "Generate your Harvard reference",
+      "href": "/harvard-referencing-generator/#tool",
+      "primary": true
+    },
+    {
+      "label": "Switch styles on the homepage",
+      "href": "/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "The generator, set to Harvard",
+      "body": "Paste a URL, DOI, ISBN or the title of a book, journal article or website into the box, and this Harvard referencing generator looks up the bibliographic data where it can and hands you the formatted reference-list entry, ready to copy. Fields it can't verify are left visibly empty rather than guessed quietly, and the style is preset to Harvard, so nothing to switch. It runs in your browser: no sign-up, no ads, and as many references as your assignment needs."
+    },
+    {
+      "id": "format-basics",
+      "title": "How Harvard referencing works",
+      "body": "Harvard is an author–date system: you cite in the text as (Author, Year) and list every cited source at the end under the heading 'Reference list'. If your brief mentions APA instead, the two are close cousins with small differences that markers notice — the [APA citation generator](/apa-citation-generator/) handles that style if it's the one you need. Where Harvard differs from APA 7:\n\n- The list is headed 'Reference list', not 'References'\n- The place of publication appears before the publisher in book entries\n- Editions are marked 'edn.' ('2nd edn.') rather than a numbered ordinal\n- A DOI appears in a shorter form, such as 'doi: 10.xxxx/xxxxx', and isn't required to be a full https://doi.org/ link\n- There is no single official Harvard manual — your institution's guide is the authority (see the next section)"
+    },
+    {
+      "id": "examples",
+      "title": "Harvard examples: reference list and in-text",
+      "body": "Real entries in standard Harvard form, with the matching in-text citation beside each. Parenthetical citations that quote directly add a page number; copy the shape, not the content.",
+      "items": [
+        {
+          "title": "Book",
+          "body": "Kahneman, D. (2011) *Thinking, fast and slow.* New York: Farrar, Straus and Giroux.\n\nIn-text: (Kahneman, 2011)\nQuoting a page: (Kahneman, 2011, p. 29)"
+        },
+        {
+          "title": "Journal article",
+          "body": "Open Science Collaboration (2015) 'Estimating the reproducibility of psychological science', *Science*, 349(6251), pp. 943–953. doi: 10.1126/science.aac4716\n\nIn-text: (Open Science Collaboration, 2015)"
+        },
+        {
+          "title": "Website",
+          "body": "Baker, R. (2025) 'Reading a seed catalogue before spring', *The Back Plot*. Available at: the page's own address, pasted whole from your browser's address bar (Accessed: 12 May 2025).\n\nIn-text: (Baker, 2025)"
+        }
+      ]
+    },
+    {
+      "id": "which-harvard",
+      "title": "Which Harvard? What to check in your brief",
+      "body": "\"Harvard\" names a family of variants rather than one fixed style — Cite Them Right, university library guides and department handbooks each adjust punctuation, italics and the order of elements slightly. Before you start, check your assignment brief or institution's guide for three things: whether an access date is required on web sources, how a DOI should be formatted, and whether the list is headed 'Reference list' or 'References'. This tool outputs a standard author–date Harvard form that sits within that family; where a field is variant-dependent, it is flagged so you know what to verify against your own guide before submitting."
+    },
+    {
+      "id": "in-text-rules",
+      "title": "In-text citation and reference list rules",
+      "body": "The rules that cover nearly every entry you'll write.",
+      "items": [
+        {
+          "title": "Quoting",
+          "body": "Direct quotations carry a page number in the citation: (Kahneman, 2011, p. 29). Paraphrases need only the author and year."
+        },
+        {
+          "title": "Two authors",
+          "body": "Join both names with 'and' in the citation: (Smith and Jones, 2020). Both appear in the reference entry in the order given by the source."
+        },
+        {
+          "title": "No author or no date",
+          "body": "No author: begin the entry with the title and cite by it. No date: write (n.d.) where the year would go — a copyright or last-updated date on the page is a better substitute than nothing."
+        },
+        {
+          "title": "Order and indent",
+          "body": "Sort the list alphabetically by first author's surname, and give every entry a hanging indent: first line flush left, the rest indented. Sorting a long list by hand is slow, so the [bibliography generator](/bibliography-generator/) assembles the full page in order for you."
+        }
+      ]
+    },
+    {
+      "id": "mistakes",
+      "title": "Harvard mistakes that cost marks",
+      "body": "The errors markers flag most, as fixes.",
+      "items": [
+        {
+          "title": "Wrong punctuation between elements",
+          "body": "Harvard separates elements with commas and encloses an article title in single quotation marks; a period or missing quotes where your guide expects them reads as a borrowed template. Follow one variant consistently rather than mixing habits from two."
+        },
+        {
+          "title": "Missing access dates on web sources",
+          "body": "Where your guide requires them, web entries end with '(Accessed: date)' — the date you read the page. Journal articles and books with a DOI don't need one."
+        },
+        {
+          "title": "Mixing APA and Harvard conventions",
+          "body": "The giveaway is 'https://doi.org/' links, 'Retrieved from', or a list headed 'References' sitting in an otherwise Harvard paper. Pick the style your brief names and stay inside it; if that style is APA, the [APA citation generator](/apa-citation-generator/) is the page for it."
+        },
+        {
+          "title": "Entries out of alphabetical order",
+          "body": "Markers scan the first letters of your list first. Sort by surname before submitting, and remove duplicate entries for the same source."
+        }
+      ]
+    },
+    {
+      "id": "get-started",
+      "title": "Generate your Harvard reference",
+      "body": "Scroll back to the tool at the top of the page, paste your source, and generate your Harvard reference. Saved libraries that follow you between devices and file exports are part of the paid plans, described on the [pricing](/pricing/) page — everything on this page works free, in your browser, right now."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do I cite a source with three or more authors in Harvard?",
+      "answer": "In-text, use the first author followed by 'et al.': (Nguyen et al., 2022). In the reference list, however, Harvard generally names every author — check your institution's guide, since this is one of the points its variants differ on."
+    },
+    {
+      "question": "Does Harvard need a separate bibliography as well as the reference list?",
+      "answer": "Usually no: the reference list covers what you cited, and that's all most briefs ask for. Some departments want an extra list of sources you read but didn't cite — if yours does, it goes after the reference list under its own heading."
+    }
+  ]
+}

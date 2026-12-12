@@ -14,7 +14,7 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
-_(none yet)_
+- 2026-12-11 · The refunds trust page lives at /refund/ (the plan's compliance contract path); /refunds and /refunds/ are served by worker.mjs as a 308 alias to /refund/, not as a separate route — do not "add the missing /refunds page" — why: Run 2026-12-11 repair: platform re-check flagged "/refunds/ not in route set"; the page exists at /refund/, all content links point there, and the Worker alias covers the plural visitors reach for (verified 308→200). (from run_85d7d69b-3bd)
 
 ## Open issues
 _(none yet)_

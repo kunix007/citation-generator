@@ -262,6 +262,17 @@
       "navLabel": "Bibliography generator",
       "lastModified": "2026-12-11",
       "canonical": "/bibliography-generator/"
+    },
+    {
+      "path": "/harvard-referencing-generator/",
+      "contentKey": "harvard-referencing-generator",
+      "role": "tool_variant",
+      "title": "Harvard Referencing Generator — Free Harvard Tool",
+      "description": "Generate Harvard references for books, journal articles and websites free in your browser. In-text citation examples, reference list rules and what differs from APA.",
+      "index": true,
+      "navLabel": "Harvard",
+      "lastModified": "2026-12-12",
+      "canonical": "/harvard-referencing-generator/"
     }
   ],
   "nav": [
@@ -276,6 +287,10 @@
     {
       "label": "Bibliography generator",
       "href": "/bibliography-generator/"
+    },
+    {
+      "label": "Harvard",
+      "href": "/harvard-referencing-generator/"
     },
     {
       "label": "Pricing",
@@ -1086,6 +1101,10 @@
         {
           "label": "Bibliography generator",
           "href": "/bibliography-generator/"
+        },
+        {
+          "label": "Harvard",
+          "href": "/harvard-referencing-generator/"
         },
         {
           "label": "Pricing",

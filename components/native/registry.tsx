@@ -14,6 +14,7 @@ import { RefundPage } from "./RefundPage";
 import { TermsPage } from "./TermsPage";
 import { ApaCitationGeneratorPage } from "./ApaCitationGeneratorPage";
 import { BibliographyGeneratorPage } from "./BibliographyGeneratorPage";
+import { HarvardReferencingGeneratorPage } from "./HarvardReferencingGeneratorPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -29,6 +30,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/apa-citation-generator/": ApaCitationGeneratorPage,
   "/bibliography-generator/": BibliographyGeneratorPage,
+  "/harvard-referencing-generator/": HarvardReferencingGeneratorPage,
   "/checkout/": CheckoutPage,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,

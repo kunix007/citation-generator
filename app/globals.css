@@ -204,6 +204,7 @@ button.quiet {
 .copy-table { width: 100%; border-collapse: collapse; background: #1c463b; border-radius: var(--radius); font-size: 0.95rem; }
 .copy-table th, .copy-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .copy-table thead th { font-family: var(--display); font-weight: 600; }
+.copy-table tbody th { min-width: 10rem; }
 .ss-scroll { overflow-x: auto; }
 .section-media { margin: 18px 0 10px; }
 .section-media img { display: block; width: min(100%, 340px); height: auto; border-radius: var(--radius); }
@@ -245,6 +246,7 @@ button.quiet {
 .copy-table { width: 100%; border-collapse: collapse; background: #1c463b; border-radius: var(--radius); font-size: 0.95rem; }
 .copy-table th, .copy-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line, rgba(255, 255, 255, 0.25)); vertical-align: top; }
 .copy-table thead th { font-family: var(--display); font-weight: 600; }
+.copy-table tbody th { min-width: 10rem; }
 .ss-scroll { overflow-x: auto; }
 .section-media { margin: 18px 0 8px; max-width: 75ch; }
 .section-media img { display: block; width: min(100%, 340px); height: auto; border-radius: var(--radius); }

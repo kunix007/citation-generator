@@ -118,6 +118,18 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const api = await handleApi(request, env);
     if (api) return api;
+    // "Refunds" alias: the refunds trust page lives at /refund/ (the path the
+    // plan's compliance contract declares), but visitors and checkers reach
+    // for the plural from the nav label "Refunds". A miss here serves the 404
+    // page, so the alias moves them to the real page permanently (308 keeps
+    // the method, like the slash redirect).
+    const aliasTarget = { "/refunds": "/refund/", "/refunds/": "/refund/" }[new URL(request.url).pathname];
+    if (aliasTarget) {
+      return new Response(null, {
+        status: 308,
+        headers: { Location: new URL(aliasTarget, request.url).toString(), "Cache-Control": "public, max-age=3600" },
+      });
+    }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);

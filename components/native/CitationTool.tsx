@@ -24,10 +24,10 @@ const STYLES: { value: StyleId; label: string }[] = [
   { value: "harvard", label: "Harvard" },
 ];
 
-type Props = { t: UiStrings; id?: string };
+type Props = { t: UiStrings; id?: string; defaultStyle?: StyleId };
 
-export function CitationTool({ t, id = "tool" }: Props) {
-  const [style, setStyle] = useState<StyleId>("apa7");
+export function CitationTool({ t, id = "tool", defaultStyle = "apa7" }: Props) {
+  const [style, setStyle] = useState<StyleId>(defaultStyle);
   const [entry, setEntry] = useState("");
   const [author, setAuthor] = useState("");
   const [year, setYear] = useState("");

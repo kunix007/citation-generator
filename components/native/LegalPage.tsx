@@ -9,6 +9,7 @@ type Copy = {
   title?: string;
   description?: string;
   heroText?: string;
+  lastUpdated?: string;
   ctas?: { label: string; href: string; primary?: boolean }[];
   sections?: { id: string; title?: string; body?: string; items?: { title: string; body: string }[] }[];
   faq?: { question: string; answer: string }[];
@@ -36,6 +37,18 @@ export function LegalPage({ path, copy, related }: Props) {
       <main id="main" className="legal">
         <h1>{copy.h1 || copy.title}</h1>
         {copy.heroText ? <p className="lede">{renderCopy(copy.heroText)}</p> : null}
+        {copy.lastUpdated ? (
+          <p className="updated">
+            Last updated:{" "}
+            <time dateTime={copy.lastUpdated}>
+              {new Date(`${copy.lastUpdated}T00:00:00`).toLocaleDateString("en-GB", {
+                day: "numeric",
+                month: "long",
+                year: "numeric",
+              })}
+            </time>
+          </p>
+        ) : null}
         {ctas.length ? (
           <p className="legal-ctas">
             {ctas.map((cta, i) => (

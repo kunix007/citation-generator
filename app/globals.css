@@ -210,9 +210,12 @@ button.quiet {
 .section-media img { display: block; width: min(100%, 340px); height: auto; border-radius: var(--radius); }
 .section-media figcaption { font-size: 0.9rem; opacity: 0.85; margin-top: 6px; max-width: 60ch; }
 .page-section p, .page-section li, .legal p, .legal li, .price-wrap p, .price-wrap li, .closing p { max-width: 75ch; text-wrap: pretty; }
-/* The pricing head sits on the same left edge as the .page-section blocks
-   below it: they carry a 20px inline inset inside .price-wrap, so does it. */
-.price-head { padding-inline: 20px; }
+/* One left edge for every block on a .price-wrap page: the wrapper's own 20px
+   inline inset already puts its children at the page's shared edge, so a
+   nested .page-section's own 20px doubled it (x=200 against x=180) and
+   .price-head used to carry a matching 20px to meet it. Zero the doubled
+   inset instead and both sit on the wrapper's edge with everything else. */
+.price-head, .price-wrap .page-section { padding-inline: 0; }
 /* Repair: one-screen tool loop on desktop (extra fields in two columns) and a
    start button that reads as a button, not a full-width banner. */
 @media (min-width: 801px) {

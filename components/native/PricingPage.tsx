@@ -108,8 +108,9 @@ export function PricingPage() {
     <>
       <SiteHeader config={siteConfig as SiteConfig} />
       <main id="main" className="price-wrap">
-        {/* Same inline inset as the .page-section blocks below (20px inside
-            price-wrap), so the h1 shares their left edge. */}
+        {/* price-head and the .page-section blocks below both sit inside
+            price-wrap's 20px inline inset with no extra of their own, so the
+            h1 shares their left edge. */}
         <header className="price-head">
           <h1>{copy.h1}</h1>
           {copy.heroText ? <p>{renderCopy(copy.heroText)}</p> : null}

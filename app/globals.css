@@ -257,3 +257,6 @@ button.quiet {
 /* A legal page's frozen intro calls to action, and the home page's last-updated marker. */
 .legal-ctas a { margin-right: 16px; }
 .updated { margin: 0; font-size: 0.9rem; color: var(--surface); }
+/* The home lede is centred; without this the marker's 80ch-capped box sits at
+   the column's left edge, so a short centred line reads ~250px off-left. */
+.lede-col .updated { margin-inline: auto; width: fit-content; }

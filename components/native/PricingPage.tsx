@@ -32,6 +32,7 @@ export function PricingPage() {
   const copy = pricing as {
     h1: string;
     heroText?: string;
+    lastUpdated?: string;
     sections: PricingSection[];
     faq?: { question: string; answer: string }[];
   };
@@ -112,6 +113,18 @@ export function PricingPage() {
         <header className="price-head">
           <h1>{copy.h1}</h1>
           {copy.heroText ? <p>{renderCopy(copy.heroText)}</p> : null}
+          {copy.lastUpdated ? (
+            <p className="updated">
+              Last updated:{" "}
+              <time dateTime={copy.lastUpdated}>
+                {new Date(`${copy.lastUpdated}T00:00:00`).toLocaleDateString("en-GB", {
+                  day: "numeric",
+                  month: "long",
+                  year: "numeric",
+                })}
+              </time>
+            </p>
+          ) : null}
         </header>
         {copy.sections.map((section) => {
           if (section.render === "plans") return plans;

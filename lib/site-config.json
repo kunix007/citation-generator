@@ -1174,5 +1174,7 @@
       "google_sign_in",
       "live_payment_keys"
     ]
-  }
+  },
+  "attribution": false,
+  "googleSiteVerification": "NP1_vJ2RnB1EUxMzxu7sg2ynEGaJBvg-jHcO17IKlyo"
 }

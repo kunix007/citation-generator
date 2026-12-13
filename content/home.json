@@ -44,7 +44,7 @@
       ],
       "layout": "cards",
       "title": "Walked examples, one page each",
-      "body": "This page stays a decision page; the step-by-step walks live on the page whose job they are:"
+      "body": "This page stays a decision page:"
     },
     {
       "body": "Formatting runs in this tab after you press Format reference. A progress bar labelled Formatting the reference fills while the entry is built.",
@@ -139,7 +139,7 @@
       "id": "limits",
       "items": [
         {
-          "body": "The tool returns plain text. The hanging indent APA 7 and MLA 9 ask for is applied in your word processor, not carried in the copied text.",
+          "body": "The tool returns plain text: the hanging indent APA 7 and MLA 9 ask for is applied in your word processor, not carried in the copied text.",
           "title": "A hanging indent"
         },
         {

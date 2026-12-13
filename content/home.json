@@ -18,67 +18,71 @@
   ],
   "sections": [
     {
+      "body": "Choose APA 7, MLA 9, Chicago, or Harvard, then press Format reference.",
       "id": "tool",
-      "title": "Four styles, one entry",
-      "body": "Choose APA 7, MLA 9, Chicago, or Harvard, then press Format reference."
+      "title": "Four styles, one entry"
     },
     {
       "id": "guides",
-      "title": "Walked examples, one page each",
-      "body": "This page stays a decision page; the step-by-step walks live on the page whose job they are:",
       "items": [
         {
-          "title": "Cite a book by ISBN",
-          "body": "[Cite a book](/cite-a-book/) walks a full book entry: paste the ISBN, check the edition, format."
+          "body": "[Cite a book](/cite-a-book/) walks a full book entry: paste the ISBN, check the edition, format.",
+          "title": "Cite a book by ISBN"
         },
         {
-          "title": "APA 7 entries",
-          "body": "[APA citation generator](/apa-citation-generator/) shows journal, book and web examples."
+          "body": "[APA citation generator](/apa-citation-generator/) shows journal, book and web examples.",
+          "title": "APA 7 entries"
         },
         {
-          "title": "Harvard referencing",
-          "body": "[Harvard referencing generator](/harvard-referencing-generator/) covers the version this site follows."
+          "body": "[Harvard referencing generator](/harvard-referencing-generator/) covers the version this site follows.",
+          "title": "Harvard referencing"
         },
         {
-          "title": "The whole list",
-          "body": "[Bibliography generator](/bibliography-generator/) formats every entry in a list at once."
+          "body": "[Bibliography generator](/bibliography-generator/) formats every entry in a list at once.",
+          "title": "The whole list"
         }
       ],
-      "layout": "cards"
+      "layout": "cards",
+      "title": "Walked examples, one page each",
+      "body": "This page stays a decision page; the step-by-step walks live on the page whose job they are:"
     },
     {
-      "id": "how-it-works",
-      "title": "How a citation is built",
       "body": "Formatting runs in this tab after you press Format reference. A progress bar labelled Formatting the reference fills while the entry is built.",
-      "steps": [
-        {
-          "title": "You give the identifier",
-          "body": "A DOI (10.1038/s41586-020-2649-2), an ISBN, or a title goes in the first field; the button waits until it has text."
-        },
-        {
-          "title": "Optional fields sit below",
-          "body": "Author, Year, Title, and Source sit under the entry field, ready for a detail the record is missing."
-        },
-        {
-          "title": "The style is applied here",
-          "body": "All four styles are applied in this tab — the line is never sent away to be styled."
-        },
-        {
-          "title": "Gaps stay visible",
-          "body": "A field the record did not include stays in square brackets, for example [missing title]."
-        }
-      ],
+      "id": "how-it-works",
       "media": {
-        "src": "/images/reading-room.png",
         "alt": "An open journal on a library desk under a lamp",
         "caption": "A journal left open on a reading-room desk.",
-        "credit": "Denis Tuev via Pexels"
-      }
+        "credit": "Denis Tuev via Pexels",
+        "src": "/images/reading-room.png"
+      },
+      "steps": [
+        {
+          "body": "A DOI (10.1038/s41586-020-2649-2), an ISBN, or a title goes in the first field; the button waits until it has text.",
+          "title": "You give the identifier"
+        },
+        {
+          "body": "Author, Year, Title, and Source sit under the entry field, ready for a detail the record is missing.",
+          "title": "Optional fields sit below"
+        },
+        {
+          "body": "All four styles are applied in this tab — the line is never sent away to be styled.",
+          "title": "The style is applied here"
+        },
+        {
+          "body": "A field the record did not include stays in square brackets, for example [missing title].",
+          "title": "Gaps stay visible"
+        }
+      ],
+      "title": "How a citation is built"
     },
     {
-      "id": "example-outputs",
-      "title": "What each style asks for",
+      "body": "The MLA citation generator is the same tool: choose MLA 9 and the entry is rebuilt in MLA 9 order — author, title, container, and location. A journal article's container is the journal name; a book's is nothing extra. DOI and ISBN lookups fill these fields from the public record, and a field the record left out stays in square brackets until you type it in.",
+      "id": "mla-chicago",
+      "title": "MLA 9 entries, step by step"
+    },
+    {
       "body": "The style menu has four choices. The same source does not look the same in every one.",
+      "id": "example-outputs",
       "table": {
         "head": [
           "Style",
@@ -107,85 +111,66 @@
             "One author-date line; check department sheets that differ on punctuation"
           ]
         ]
-      }
+      },
+      "title": "What each style asks for"
     },
     {
-      "id": "whats-free",
-      "title": "What stays free",
       "body": "One formatted entry, Copy reference, and Download .bib stay on this page with no sign-up. Closing the tab does not keep a list.",
+      "id": "whats-free",
       "items": [
         {
-          "title": "As many single citations as the paper needs",
-          "body": "Start over clears the fields so the next identifier can go in."
+          "body": "Start over clears the fields so the next identifier can go in.",
+          "title": "As many single citations as the paper needs"
         },
         {
-          "title": "Copy and export on this page",
-          "body": "Copy reference copies the hanging line; Download .bib and Download .rtf save the same work as small files."
+          "body": "Copy reference copies the hanging line; Download .bib and Download .rtf save the same work as small files.",
+          "title": "Copy and export on this page"
         },
         {
-          "title": "Paid plans add a library",
-          "body": "A saved library that follows you between devices and file downloads that open elsewhere are what pricing sells. This page does not sell them yet."
+          "body": "A saved library that follows you between devices and file downloads that open elsewhere are what pricing sells. This page does not sell them yet.",
+          "title": "Paid plans add a library"
         }
       ],
-      "layout": "points"
+      "layout": "points",
+      "title": "What stays free"
     },
     {
-      "id": "limits",
-      "title": "What this page will not do",
       "body": "The tool formats what you give it. It does not fetch a bare web page, keep an account, or claim to be the style guide; it formats to the [APA](https://apastyle.apa.org/), [MLA](https://style.mla.org/) and [Chicago Manual of Style](https://www.chicagomanualofstyle.org/) guides and is not affiliated with any of them.",
+      "id": "limits",
       "items": [
         {
-          "title": "A hanging indent",
-          "body": "The tool returns plain text. The hanging indent APA 7 and MLA 9 ask for is applied in your word processor, not carried in the copied text."
+          "body": "The tool returns plain text. The hanging indent APA 7 and MLA 9 ask for is applied in your word processor, not carried in the copied text.",
+          "title": "A hanging indent"
         },
         {
-          "title": "Publisher records",
-          "body": "A DOI or ISBN lookup asks the public record. If it cannot be read, the page says so and you fill Author, Year, Title, and Source yourself."
+          "body": "A DOI or ISBN lookup asks the public record. If it cannot be read, the page says so and you fill Author, Year, Title, and Source yourself.",
+          "title": "Publisher records"
         },
         {
-          "title": "Independent, not official",
-          "body": "Citation Generator is an independent site run by its owner, not affiliated with the style manuals or the tools named on this page."
+          "body": "Citation Generator is an independent site run by its owner, not affiliated with the style manuals or the tools named on this page.",
+          "title": "Independent, not official"
         },
         {
-          "title": "A wrong entry",
-          "body": "If a field looks wrong, use the form on the contact page with the identifier you used and the entry you expected."
+          "body": "If a field looks wrong, use the form on the contact page with the identifier you used and the entry you expected.",
+          "title": "A wrong entry"
         }
       ],
-      "layout": "points"
+      "layout": "points",
+      "title": "What this page will not do"
     }
   ],
   "faq": [
     {
-      "question": "Does this citation generator write the in-text citation too?",
-      "answer": "It returns the reference-list or works-cited line under Format reference, not the parenthetical in the sentence. APA 7 and Harvard put the author and year in the text; MLA 9 puts the author and page. You still write that short form yourself."
+      "answer": "Choose MLA 9 in the style menu, paste a DOI, ISBN, or title, and press Format reference. The entry follows MLA 9: author, title, container, and location, with missing fields left in square brackets for you to fill.",
+      "question": "How do I make an MLA citation with this MLA citation generator?"
     },
     {
-      "question": "Which Harvard referencing version does it follow?",
-      "answer": "Harvard is not one published manual. The entry uses a common author-date pattern: author, year, title, and source. If your department sheet differs on punctuation or the place of the URL, match that sheet."
+      "answer": "Yes. Paste the ISBN for a book or the DOI for a journal article and press Format reference; the public record supplies the details, and anything it leaves out you type into the fields below the entry.",
+      "question": "Can I cite a book by ISBN or a journal article by DOI?"
     },
     {
-      "question": "Which Chicago edition is the entry based on?",
-      "answer": "This page's Chicago choice is the notes form, not Chicago author-date. The line is author, title, and source, with missing fields in square brackets."
-    },
-    {
-      "question": "Can I make a DOI citation without the other fields?",
-      "answer": "Yes. Paste the DOI and press Format reference. When the public record answers, the entry is built from it. If it does not, add Author, Year, Title, and Source and format again. A plain web address is not fetched."
-    },
-    {
-      "question": "I picked the wrong style — how do I start over?",
-      "answer": "Choose the right style in the menu and press Format reference again; the entry is rebuilt in that style and nothing else on the page moves."
-    },
-    {
-      "question": "Why are there square brackets in my entry?",
-      "answer": "A bracket such as [missing year] marks a field the DOI or ISBN record did not include. Type the value into the field below the entry and format again; the bracket is replaced."
-    },
-    {
-      "question": "The record found a different edition or author",
-      "answer": "Any value you type in Author, Year, Title, or Source overrides the looked-up record, so correct one field without redoing the rest."
-    },
-    {
-      "question": "Who do I tell when the entry looks wrong?",
-      "answer": "Use the form on the contact page with the identifier you pasted and the line you expected."
+      "answer": "Choose Chicago in the style menu. This page's Chicago output is the notes form — author, title, and source — not Chicago author-date; the footnote numbering itself is done in your word processor.",
+      "question": "Does the Chicago option give footnotes?"
     }
   ],
   "schema": {

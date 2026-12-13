@@ -1167,6 +1167,7 @@
     }
   ],
   "footerNote": "Citation Generator is an independent site run by its owner. It is not affiliated with APA, MLA, Chicago, or Harvard. A reference is a formatted entry, not legal, medical, or academic advice; check it against your department sheet.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1175,6 +1176,5 @@
       "live_payment_keys"
     ]
   },
-  "attribution": false,
   "googleSiteVerification": "NP1_vJ2RnB1EUxMzxu7sg2ynEGaJBvg-jHcO17IKlyo"
 }

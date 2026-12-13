@@ -221,6 +221,9 @@ button.quiet {
 @media (min-width: 801px) {
   .extra-fields { grid-template-columns: 1fr 1fr; }
   .tool-card button.primary { width: auto; padding: 0 32px; }
+  /* Step lists read as two columns on desktop: four stacked full-width steps
+     stretch a page without adding anything a visitor decides with. */
+  .steps { grid-template-columns: 1fr 1fr; }
 }
 .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 0; }
 /* The primary button hangs into the gutter so its label starts on the shared

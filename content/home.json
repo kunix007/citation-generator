@@ -20,7 +20,31 @@
     {
       "id": "tool",
       "title": "Four styles, one entry",
-      "body": "Choose APA 7, MLA 9, Chicago, or Harvard, then press Format reference. The hanging reference appears under that button, with missing fields in square brackets. The four guides behind those menus are published by the [APA](https://apastyle.apa.org/), the [MLA](https://style.mla.org/) and the [Chicago Manual of Style](https://www.chicagomanualofstyle.org/); this tool formats to them and is not affiliated with any of them."
+      "body": "Choose APA 7, MLA 9, Chicago, or Harvard, then press Format reference."
+    },
+    {
+      "id": "guides",
+      "title": "Walked examples, one page each",
+      "body": "This page stays a decision page; the step-by-step walks live on the page whose job they are:",
+      "items": [
+        {
+          "title": "Cite a book by ISBN",
+          "body": "[Cite a book](/cite-a-book/) walks a full book entry: paste the ISBN, check the edition, format."
+        },
+        {
+          "title": "APA 7 entries",
+          "body": "[APA citation generator](/apa-citation-generator/) shows journal, book and web examples."
+        },
+        {
+          "title": "Harvard referencing",
+          "body": "[Harvard referencing generator](/harvard-referencing-generator/) covers the version this site follows."
+        },
+        {
+          "title": "The whole list",
+          "body": "[Bibliography generator](/bibliography-generator/) formats every entry in a list at once."
+        }
+      ],
+      "layout": "cards"
     },
     {
       "id": "how-it-works",
@@ -33,7 +57,7 @@
         },
         {
           "title": "Optional fields sit below",
-          "body": "Author, Year, Title, and Source sit under the entry field; values you type there override a looked-up record."
+          "body": "Author, Year, Title, and Source sit under the entry field, ready for a detail the record is missing."
         },
         {
           "title": "The style is applied here",
@@ -108,7 +132,7 @@
     {
       "id": "limits",
       "title": "What this page will not do",
-      "body": "The tool formats what you give it. It does not fetch a bare web page, keep an account, or claim to be the style guide.",
+      "body": "The tool formats what you give it. It does not fetch a bare web page, keep an account, or claim to be the style guide; it formats to the [APA](https://apastyle.apa.org/), [MLA](https://style.mla.org/) and [Chicago Manual of Style](https://www.chicagomanualofstyle.org/) guides and is not affiliated with any of them.",
       "items": [
         {
           "title": "A hanging indent",
@@ -120,187 +144,11 @@
         },
         {
           "title": "Independent, not official",
-          "body": "Citation Generator is an independent site run by its owner, not affiliated with APA, MLA, Chicago, Harvard, or the tools named on this page."
+          "body": "Citation Generator is an independent site run by its owner, not affiliated with the style manuals or the tools named on this page."
         },
         {
           "title": "A wrong entry",
           "body": "If a field looks wrong, use the form on the contact page with the identifier you used and the entry you expected."
-        }
-      ],
-      "layout": "points"
-    },
-    {
-      "id": "mla-9",
-      "title": "MLA 9 citation generator",
-      "body": "For an MLA assignment, pick MLA 9 in the style menu of the tool at the top of this page: this free MLA citation generator returns one works-cited line in the MLA 9 order — author, title of source, container, other contributors, version, number, publisher, date, and location. The subsections below walk through what that line is made of, how the matching MLA in text citation sits in a sentence, and where MLA differs from APA and Harvard, so the entry this MLA 9 citation generator returns is one you can defend."
-    },
-    {
-      "id": "mla-works-cited",
-      "title": "What an MLA 9 works-cited line is made of",
-      "body": "An MLA works cited generator earns its keep on the works-cited line, so it helps to know what the line asks for. MLA 9 puts the author first, then the title of the source, then the container that holds it, and finishes with the publication details and the location. For the NumPy paper behind the tool's sample, the finished works-cited line reads: Harris, Charles R., et al. “Array Programming with NumPy.” Nature, vol. 585, 2020, pp. 357–362, https://doi.org/10.1038/s41586-020-2649-2.",
-      "table": {
-        "head": ["MLA 9 element", "In that line"],
-        "rows": [
-          ["Author", "Harris, Charles R., et al. — three or more authors take the first one plus et al."],
-          ["Title of source", "“Array Programming with NumPy.” — in quotation marks"],
-          ["Container", "Nature — italicised in your document, followed by a comma"],
-          ["Version, number, date", "vol. 585, 2020 — this journal has no issue number, so the volume stands alone"],
-          ["Location", "pp. 357–362, then the DOI as the stable link"]
-        ]
-      }
-    },
-    {
-      "id": "mla-in-text",
-      "title": "In-text citation: author in prose or in brackets",
-      "body": "The works-cited line is only half of an MLA format citation; every sentence that draws on the source also carries an MLA in text citation. MLA 9 puts the author either in your prose or all inside brackets, with the page number last and no comma between the name and the page. No year appears in an MLA in-text citation — the year lives on the works-cited line — and a source without page numbers cites without one.",
-      "table": {
-        "head": ["Where the author sits", "The sentence then reads"],
-        "rows": [
-          ["In your prose", "Harris et al. present NumPy as the array-programming foundation (357)."],
-          ["In brackets", "NumPy is presented as the array-programming foundation (Harris et al. 357)."]
-        ]
-      }
-    },
-    {
-      "id": "mla-two-authors",
-      "title": "Two authors, no author, and anonymous works",
-      "body": "MLA 9 changes the author slot by count. One author is reversed: Sipser, Michael. Two authors are both reversed and joined by and: Dickinson, Emma, and Thomas H. Johnson. Three or more take the first author plus et al., which is why the NumPy line above reads Harris, Charles R., et al. With no author given, the title of the source moves into the author slot and the entry is alphabetised by its first word — “Array Programming with NumPy.” opens the line instead of a name. An anonymous work is cited by title the same way; Anonymous is never written in the author slot."
-    },
-    {
-      "id": "mla-vs-apa-harvard",
-      "title": "How MLA differs from APA and Harvard on the same source",
-      "body": "The same NumPy paper does not read the same in every style, and these are the differences that matter when you switch the style menu:",
-      "table": {
-        "head": ["", "MLA 9", "APA 7", "Harvard"],
-        "rows": [
-          ["The date", "Near the end, inside the container details", "Straight after the author", "Straight after the author"],
-          ["The title", "In quotation marks, headline case", "Sentence case, no quotation marks", "Quotation marks on many department sheets"],
-          ["In text", "Author and page: (Harris et al. 357)", "Author and year: (Harris et al., 2020)", "Author and year: (Harris et al., 2020)"],
-          ["The list is called", "Works cited", "References", "References, or a bibliography on some sheets"]
-        ]
-      }
-    },
-    {
-      "id": "mla-mistakes",
-      "title": "Common MLA mistakes: containers, punctuation, hanging indent",
-      "items": [
-        {
-          "title": "Dropping the container",
-          "body": "A journal article lives inside its journal and a chapter inside its book. The container — Nature in the line above — is part of the entry even when the DOI record surfaces it only as the source field."
-        },
-        {
-          "title": "Punctuation between elements",
-          "body": "Elements separate in a fixed order with commas and periods: a comma after the container, vol. before the volume, pp. before a page range, and the DOI or URL last, with no period after it."
-        },
-        {
-          "title": "The hanging indent",
-          "body": "The tool returns plain text. The half-inch hanging indent MLA 9 asks for is a paragraph setting you apply in your word processor — select the entry and set the indent there, because the copied line does not carry it."
-        }
-      ],
-      "layout": "points"
-    },
-    {
-      "id": "mla-try-it",
-      "title": "Try it: paste a DOI, ISBN, or title, pick MLA 9",
-      "body": "The [tool at the top of this page](#tool) is the same box this section describes. Paste a DOI, an ISBN, or a title, switch the style menu to MLA 9, and press Format reference: the entry appears under the button at once, and any field the public record did not carry sits in square brackets until you type the value in and format again. Copy reference puts the finished line on your clipboard and Download .bib saves it for a reference manager."
-    },
-    {
-      "id": "mla-faq",
-      "title": "MLA FAQ",
-      "items": [
-        {
-          "title": "Does MLA 9 want the URL?",
-          "body": "A DOI or a stable URL goes at the end when the source has one, as the line above does with its doi.org address. A search-results link is not a stable URL and stays off the entry."
-        },
-        {
-          "title": "What is a container?",
-          "body": "The larger whole that holds the source: a journal, a book, a website. When one container sits inside another — a chapter read on an ebook platform — the second container follows the first in the line."
-        },
-        {
-          "title": "Which titles get italics?",
-          "body": "The container is italicised in your document — Nature — while the source title keeps its quotation marks. The tool returns plain text, so apply the italics when you paste."
-        },
-        {
-          "title": "How do I cite a book by its ISBN in MLA 9?",
-          "body": "Paste the ISBN, switch to MLA 9, and format. The [cite a book page](/cite-a-book/) walks through checking the edition the record returned, in all four styles."
-        }
-      ],
-      "layout": "points"
-    },
-    {
-      "id": "chicago-footnotes",
-      "title": "Chicago footnote format in practice",
-      "body": "This site's Chicago choice is the notes form, so a chicago citation generator entry here is written to be dropped into a footnote. The first note spells the source out in full; a note that cites it again is shortened. The first footnote for the NumPy paper reads: 1. Charles R. Harris et al., “Array Programming with NumPy,” Nature 585 (2020): 357–62, https://doi.org/10.1038/s41586-020-2649-2.",
-      "items": [
-        {
-          "title": "The shortened note",
-          "body": "Cite the same paper again and the note becomes: Harris et al., “Array Programming,” 359."
-        },
-        {
-          "title": "The bibliography entry",
-          "body": "Chicago also asks for a bibliography line at the end: Harris, Charles R., Kevin J. Millman, Stéfan J. van der Walt, et al. “Array Programming with NumPy.” Nature 585 (2020): 357–362. Paste the full author list into the Author field to build it."
-        },
-        {
-          "title": "What the tool returns",
-          "body": "The full first note, not the author-date form. If your department wants Chicago author-date, its line is built like Harvard's."
-        }
-      ],
-      "layout": "points"
-    },
-    {
-      "id": "isbn-book",
-      "title": "Cite a book with an ISBN: paste and format",
-      "body": "An isbn to citation lookup is the fastest path for a book: the thirteen-digit number on the copyright page names one exact edition, so the record it returns already has the edition your page numbers belong to. Paste it into the box at the top of this page and press Format reference. The full walk-through — including checking an edition the record did not return — lives on the [cite a book page](/cite-a-book/)."
-    },
-    {
-      "id": "doi-article",
-      "title": "Cite a journal article with a DOI: paste and format",
-      "body": "A doi citation is the reliable path for a journal article: the DOI is the article's permanent address, so the public record behind it carries the journal, volume, year, and page range the entry needs. Paste 10.1038/s41586-020-2649-2 into the box at the top of this page and the tool builds the entry — in MLA 9 as the works-cited line in the MLA section above. A bare web address is not a DOI and is never fetched; strip a publisher page down to its doi.org address to keep the record path."
-    },
-    {
-      "id": "no-ads-difference",
-      "title": "No ads, no sign-up, no mid-way charge: how this differs from Citation Machine and EasyBib",
-      "body": "The big free citation generator names — Citation Machine, EasyBib, BibMe — surround their box with advertising, ask for an account before the useful exports, and show a subscription charge part-way through a paper. This page keeps the parts those sites charge for on the free side of the line.",
-      "items": [
-        {
-          "title": "No ads",
-          "body": "Nothing on this page is an ad slot, so nothing moves while you type an identifier."
-        },
-        {
-          "title": "No sign-up",
-          "body": "Format reference runs with no account, and the work you build stays in this browser."
-        },
-        {
-          "title": "No mid-way charge",
-          "body": "Copy reference, Download .bib and Download .rtf work here; paid plans exist for saved libraries and bulk fetches, and they are marked Coming soon rather than teased."
-        },
-        {
-          "title": "Independence",
-          "body": "Citation Generator is not affiliated with Citation Machine, EasyBib, BibMe, or any style manual named on this page."
-        }
-      ],
-      "layout": "cards"
-    },
-    {
-      "id": "faq-pitfalls",
-      "title": "FAQ: wrong style chosen, missing fields",
-      "body": "The two mistakes a citation page sees most, answered where they happen.",
-      "items": [
-        {
-          "title": "I picked the wrong style — how do I start over?",
-          "body": "Choose the right style in the menu and press Format reference again; the entry is rebuilt in that style and nothing else on the page moves."
-        },
-        {
-          "title": "Why are there square brackets in my entry?",
-          "body": "A bracket such as [missing year] marks a field the DOI or ISBN record did not include. Type the value into the field below the entry and format again; the bracket is replaced."
-        },
-        {
-          "title": "The record found a different edition or author",
-          "body": "Any value you type in Author, Year, Title, or Source overrides the looked-up record, so correct one field without redoing the rest."
-        },
-        {
-          "title": "Who do I tell when the entry looks wrong?",
-          "body": "Use the form on the contact page with the identifier you pasted and the line you expected."
         }
       ],
       "layout": "points"
@@ -322,6 +170,22 @@
     {
       "question": "Can I make a DOI citation without the other fields?",
       "answer": "Yes. Paste the DOI and press Format reference. When the public record answers, the entry is built from it. If it does not, add Author, Year, Title, and Source and format again. A plain web address is not fetched."
+    },
+    {
+      "question": "I picked the wrong style — how do I start over?",
+      "answer": "Choose the right style in the menu and press Format reference again; the entry is rebuilt in that style and nothing else on the page moves."
+    },
+    {
+      "question": "Why are there square brackets in my entry?",
+      "answer": "A bracket such as [missing year] marks a field the DOI or ISBN record did not include. Type the value into the field below the entry and format again; the bracket is replaced."
+    },
+    {
+      "question": "The record found a different edition or author",
+      "answer": "Any value you type in Author, Year, Title, or Source overrides the looked-up record, so correct one field without redoing the rest."
+    },
+    {
+      "question": "Who do I tell when the entry looks wrong?",
+      "answer": "Use the form on the contact page with the identifier you pasted and the line you expected."
     }
   ],
   "schema": {

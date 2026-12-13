@@ -49,12 +49,6 @@
     {
       "body": "Formatting runs in this tab after you press Format reference. A progress bar labelled Formatting the reference fills while the entry is built.",
       "id": "how-it-works",
-      "media": {
-        "alt": "An open journal on a library desk under a lamp",
-        "caption": "A journal left open on a reading-room desk.",
-        "credit": "Denis Tuev via Pexels",
-        "src": "/images/reading-room.png"
-      },
       "steps": [
         {
           "body": "A DOI (10.1038/s41586-020-2649-2), an ISBN, or a title goes in the first field; the button waits until it has text.",
@@ -76,7 +70,7 @@
       "title": "How a citation is built"
     },
     {
-      "body": "The MLA citation generator is the same tool: choose MLA 9 and the entry is rebuilt in MLA 9 order — author, title, container, and location. A journal article's container is the journal name; a book's is nothing extra. DOI and ISBN lookups fill these fields from the public record, and a field the record left out stays in square brackets until you type it in.",
+      "body": "Choose MLA 9 in the style menu and the same entry is rebuilt in MLA 9 order — author, title, container, and location — with anything the record left out left in square brackets until you type it.",
       "id": "mla-chicago",
       "title": "MLA 9 entries, step by step"
     },
@@ -141,14 +135,6 @@
         {
           "body": "The tool returns plain text: the hanging indent APA 7 and MLA 9 ask for is applied in your word processor, not carried in the copied text.",
           "title": "A hanging indent"
-        },
-        {
-          "body": "A DOI or ISBN lookup asks the public record. If it cannot be read, the page says so and you fill Author, Year, Title, and Source yourself.",
-          "title": "Publisher records"
-        },
-        {
-          "body": "Citation Generator is an independent site run by its owner, not affiliated with the style manuals or the tools named on this page.",
-          "title": "Independent, not official"
         },
         {
           "body": "If a field looks wrong, use the form on the contact page with the identifier you used and the entry you expected.",

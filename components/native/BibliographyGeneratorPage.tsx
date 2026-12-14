@@ -30,6 +30,32 @@ export function BibliographyGeneratorPage() {
             {toolSection?.title ? <h2>{toolSection.title}</h2> : null}
             {toolSection?.body ? <p className="tool-note">{toolSection.body}</p> : null}
             <CitationTool t={t} />
+            {toolSection?.table ? (
+              <div className="ss-scroll">
+                <table className="copy-table">
+                  <thead>
+                    <tr>
+                      {toolSection.table.head?.map((head) => (
+                        <th key={head} scope="col">{head}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {toolSection.table.rows?.map((row) => (
+                      <tr key={row[0]}>
+                        {row.map((cell, i) =>
+                          i === 0 ? (
+                            <th key={i} scope="row">{renderCopy(cell)}</th>
+                          ) : (
+                            <td key={i}>{renderCopy(cell)}</td>
+                          ),
+                        )}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : null}
             {toolSection?.items?.length ? (
               <ul className="points">
                 {toolSection.items.map((item: SectionItem) => (

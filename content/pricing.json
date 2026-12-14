@@ -71,7 +71,14 @@
       "id": "refunds",
       "render": "text",
       "title": "One line on refunds and cancellation",
-    "body": "The plans above carry the charge and cancellation line once. Two facts sit around it. Where a charge you did not expect goes: the [contact page](/contact/), then the payment provider’s own dispute process — no refund beyond that process is promised. And no review, user count, or refund statistic is claimed anywhere on this page, because none of those numbers is measured yet; the only figure shown beside the prices is this week’s real count from the site’s own event log."
+    "body": "The plans above carry the charge and cancellation line once. Two facts sit around it:",
+      "table": {
+        "head": ["Fact", "What this page promises"],
+        "rows": [
+          ["A charge you did not expect", "It goes to the [contact page](/contact/), then the payment provider's own dispute process — no refund beyond that process is promised."],
+          ["Statistics beside the prices", "No review, user count, or refund statistic is claimed anywhere on this page, because none of those numbers is measured yet. The only figure shown beside the prices is this week's real count from the site's own event log."]
+        ]
+      }
     },
     {
       "id": "faq",

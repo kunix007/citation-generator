@@ -155,7 +155,8 @@ export function CitationTool({ t, id = "tool", defaultStyle = "apa7" }: Props) {
   }
 
   return (
-    <section id={id} className="tool-card capability-actions" data-capability="citation-entry" data-operation="tool-spec" data-tool="citation-entry" data-state={state}>
+    <>
+      <section id={id} className="tool-card capability-actions" data-capability="citation-entry" data-operation="tool-spec" data-tool="citation-entry" data-state={state}>
       <header className="tool-head">
         <p className="tool-style-name" style={{ color: "#14241e" }}>{STYLES.find((s) => s.value === style)?.label}</p>
       </header>
@@ -181,26 +182,6 @@ export function CitationTool({ t, id = "tool", defaultStyle = "apa7" }: Props) {
           autoComplete="off"
         />
       </label>
-      <button
-        type="button"
-        className="text-link example-link"
-        data-shipsite-example=""
-        onClick={() => {
-          setEntry("10.1038/s41586-020-2649-2");
-          setAuthor("");
-          setYear("");
-          setTitle("");
-          setSource("");
-          setError("");
-          setState("idle");
-        }}
-      >
-        {t.tryExample}
-      </button>
-      <p className="hint" data-shipsite-example-credit="">
-        {t.exampleCredit}
-      </p>
-      
       <details className="more-options">
         <summary>{t.moreOptions}</summary>
         <div className="extra-fields">
@@ -264,5 +245,27 @@ export function CitationTool({ t, id = "tool", defaultStyle = "apa7" }: Props) {
         </div>
       ) : null}
     </section>
+      <div className="tool-demo">
+        <button
+          type="button"
+          className="text-link example-link"
+          data-shipsite-example=""
+          onClick={() => {
+            setEntry("10.1038/s41586-020-2649-2");
+            setAuthor("");
+            setYear("");
+            setTitle("");
+            setSource("");
+            setError("");
+            setState("idle");
+          }}
+        >
+          {t.tryExample}
+        </button>
+        <p className="hint" data-shipsite-example-credit="">
+          {t.exampleCredit}
+        </p>
+      </div>
+    </>
   );
 }

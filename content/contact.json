@@ -15,24 +15,15 @@
       "id": "what-to-include",
       "title": "What to include",
       "body": "This form keeps each message for the owner. There is no promised reply time.",
-      "items": [
-        {
-          "title": "A wrong reference",
-          "body": "Paste the DOI, ISBN, title, or the fields you typed, plus the reference you expected. That pair is what a correction needs."
-        },
-        {
-          "title": "A missing result",
-          "body": "Name the source and the style you asked for, and paste the reference the page returned, if any. A blank line is enough to show the gap."
-        },
-        {
-          "title": "A plan or a charge",
-          "body": "Name Pro or Studio, monthly or yearly, and the date of the charge. See [plan limits](/pricing/) and [refund rules](/refund/) for those questions."
-        },
-        {
-          "title": "Privacy or deletion",
-          "body": "Say whether you want a copy of what was kept or deletion of a saved project, and name the account. Handling is in [the privacy policy](/privacy/)."
-        }
-      ]
+      "table": {
+        "head": ["If your message is about", "Include"],
+        "rows": [
+          ["A wrong reference", "Paste the DOI, ISBN, title, or the fields you typed, plus the reference you expected. That pair is what a correction needs."],
+          ["A missing result", "Name the source and the style you asked for, and paste the reference the page returned, if any. A blank line is enough to show the gap."],
+          ["A plan or a charge", "Name Pro or Studio, monthly or yearly, and the date of the charge. See [plan limits](/pricing/) and [refund rules](/refund/) for those questions."],
+          ["Privacy or deletion", "Say whether you want a copy of what was kept or deletion of a saved project, and name the account. Handling is in [the privacy policy](/privacy/)."]
+        ]
+      }
     },
     {
       "id": "outside-this-form",

@@ -23,26 +23,30 @@
     {
       "id": "format-basics",
       "title": "How Harvard referencing works",
-      "body": "Harvard is an author–date system: you cite in the text as (Author, Year) and list every cited source at the end under the heading 'Reference list'. If your brief mentions APA instead, the two are close cousins with small differences that markers notice — the [APA citation generator](/apa-citation-generator/) handles that style if it's the one you need. Where Harvard differs from APA 7:\n\n- The list is headed 'Reference list', not 'References'\n- The place of publication appears before the publisher in book entries\n- Editions are marked 'edn.' ('2nd edn.') rather than a numbered ordinal\n- A DOI appears in a shorter form, such as 'doi: 10.xxxx/xxxxx', and isn't required to be a full https://doi.org/ link\n- There is no single official Harvard manual — your institution's guide is the authority (see the next section)"
+      "body": "Harvard is an author–date system: you cite in the text as (Author, Year) and list every cited source at the end under the heading 'Reference list'. If your brief mentions APA instead, the two are close cousins with small differences that markers notice — the [APA citation generator](/apa-citation-generator/) handles that style if it's the one you need. Where Harvard differs from APA 7:",
+      "table": {
+        "head": ["Difference", "Harvard's form"],
+        "rows": [
+          ["The list heading", "'Reference list', not 'References'"],
+          ["Place of publication", "Appears before the publisher in book entries"],
+          ["Editions", "Marked 'edn.' ('2nd edn.') rather than a numbered ordinal"],
+          ["DOIs", "A shorter form, such as 'doi: 10.xxxx/xxxxx', and not required to be a full https://doi.org/ link"],
+          ["The manual", "No single official Harvard manual — your institution's guide is the authority (see the next section)"]
+        ]
+      }
     },
     {
       "id": "examples",
       "title": "Harvard examples: reference list and in-text",
       "body": "Real entries in standard Harvard form, with the matching in-text citation beside each. Parenthetical citations that quote directly add a page number; copy the shape, not the content.",
-      "items": [
-        {
-          "title": "Book",
-          "body": "Kahneman, D. (2011) *Thinking, fast and slow.* New York: Farrar, Straus and Giroux.\n\nIn-text: (Kahneman, 2011)\nQuoting a page: (Kahneman, 2011, p. 29)"
-        },
-        {
-          "title": "Journal article",
-          "body": "Open Science Collaboration (2015) 'Estimating the reproducibility of psychological science', *Science*, 349(6251), pp. 943–953. doi: 10.1126/science.aac4716\n\nIn-text: (Open Science Collaboration, 2015)"
-        },
-        {
-          "title": "Website",
-          "body": "Baker, R. (2025) 'Reading a seed catalogue before spring', *The Back Plot*. Available at: the page's own address, pasted whole from your browser's address bar (Accessed: 12 May 2025).\n\nIn-text: (Baker, 2025)"
-        }
-      ]
+      "table": {
+        "head": ["Source", "Reference list entry", "In-text"],
+        "rows": [
+          ["Book", "Kahneman, D. (2011) *Thinking, fast and slow.* New York: Farrar, Straus and Giroux.", "(Kahneman, 2011); quoting a page: (Kahneman, 2011, p. 29)"],
+          ["Journal article", "Open Science Collaboration (2015) 'Estimating the reproducibility of psychological science', *Science*, 349(6251), pp. 943–953. doi: 10.1126/science.aac4716", "(Open Science Collaboration, 2015)"],
+          ["Website", "Baker, R. (2025) 'Reading a seed catalogue before spring', *The Back Plot*. Available at: the page's own address, pasted whole from your browser's address bar (Accessed: 12 May 2025).", "(Baker, 2025)"]
+        ]
+      }
     },
     {
       "id": "which-harvard",
@@ -53,24 +57,15 @@
       "id": "in-text-rules",
       "title": "In-text citation and reference list rules",
       "body": "The rules that cover nearly every entry you'll write.",
-      "items": [
-        {
-          "title": "Quoting",
-          "body": "Direct quotations carry a page number in the citation: (Kahneman, 2011, p. 29). Paraphrases need only the author and year."
-        },
-        {
-          "title": "Two authors",
-          "body": "Join both names with 'and' in the citation: (Smith and Jones, 2020). Both appear in the reference entry in the order given by the source."
-        },
-        {
-          "title": "No author or no date",
-          "body": "No author: begin the entry with the title and cite by it. No date: write (n.d.) where the year would go — a copyright or last-updated date on the page is a better substitute than nothing."
-        },
-        {
-          "title": "Order and indent",
-          "body": "Sort the list alphabetically by first author's surname, and give every entry a hanging indent: first line flush left, the rest indented. Sorting a long list by hand is slow, so the [bibliography generator](/bibliography-generator/) assembles the full page in order for you."
-        }
-      ]
+      "table": {
+        "head": ["Rule", "What it asks of the entry"],
+        "rows": [
+          ["Quoting", "Direct quotations carry a page number in the citation: (Kahneman, 2011, p. 29). Paraphrases need only the author and year."],
+          ["Two authors", "Join both names with 'and' in the citation: (Smith and Jones, 2020). Both appear in the reference entry in the order given by the source."],
+          ["No author or no date", "No author: begin the entry with the title and cite by it. No date: write (n.d.) where the year would go — a copyright or last-updated date on the page is a better substitute than nothing."],
+          ["Order and indent", "Sort the list alphabetically by first author's surname, and give every entry a hanging indent: first line flush left, the rest indented. Sorting a long list by hand is slow, so the [bibliography generator](/bibliography-generator/) assembles the full page in order for you."]
+        ]
+      }
     },
     {
       "id": "mistakes",

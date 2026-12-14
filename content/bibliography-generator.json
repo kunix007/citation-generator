@@ -19,20 +19,14 @@
       "id": "tool",
       "title": "The builder, ready on this page",
       "body": "The generator below is the site's citation tool set to bibliography mode. Work through your sources one at a time — paste a URL, DOI or ISBN, or type the title if that's all you have — and each finished entry joins the list on the spot. The list assembles, sorts and de-duplicates itself as it grows, entirely inside this browser tab: nothing to install, nothing running anywhere but this page.",
-      "items": [
-        {
-          "title": "Book",
-          "body": "The ISBN on the copyright page pulls the title, authors, year and publisher; the edition is worth checking against your copy."
-        },
-        {
-          "title": "Journal article",
-          "body": "The DOI is the strongest identifier you can paste — it usually brings nearly every field the entry needs."
-        },
-        {
-          "title": "Website",
-          "body": "Paste the page's URL and the title and site name come with it; the author and date often need you."
-        }
-      ]
+      "table": {
+        "head": ["Source", "What to paste"],
+        "rows": [
+          ["Book", "The ISBN on the copyright page pulls the title, authors, year and publisher; the edition is worth checking against your copy."],
+          ["Journal article", "The DOI is the strongest identifier you can paste — it usually brings nearly every field the entry needs."],
+          ["Website", "Paste the page's URL and the title and site name come with it; the author and date often need you."]
+        ]
+      }
     },
     {
       "id": "free",
@@ -47,12 +41,30 @@
     {
       "id": "sorting",
       "title": "The list keeps its own order",
-      "body": "Entries sort alphabetically by the first author's surname, and a source added later slots into its proper place rather than joining the bottom of the page. Paste a source that's already in the list and the tool recognises it, merging the two into one entry instead of printing a duplicate — the fuller fields survive the merge, and the merge is flagged so you can check it wasn't a false match. Formatting follows the list too: every entry carries a hanging indent, first line flush left and the rest indented, which all four styles the site speaks require of a bibliography. Authorless sources sort by the first word of their title, skipping A, An and The, matching what each style's own guidance asks for. You never sort or de-duplicate by hand."
+      "body": "You never sort or de-duplicate by hand — the list does both as it grows:",
+      "table": {
+        "head": ["What the list does", "How"],
+        "rows": [
+          ["Sorts itself", "Entries order alphabetically by the first author's surname, and a source added later slots into its proper place rather than joining the bottom of the page."],
+          ["Handles authorless sources", "They sort by the first word of their title, skipping A, An and The, matching what each style's own guidance asks for."],
+          ["Merges duplicates", "Paste a source that's already in the list and the tool recognises it, merging the two into one entry instead of printing a duplicate — the fuller fields survive the merge, and the merge is flagged so you can check it wasn't a false match."],
+          ["Sets the hanging indent", "Every entry carries one — first line flush left and the rest indented — which all four styles the site speaks require of a bibliography."]
+        ]
+      }
     },
     {
       "id": "exports",
       "title": "Copy the finished bibliography into Word or Google Docs",
-      "body": "When the list is finished, copy it out in one action and paste it straight into Word or Google Docs. Rich-text copy carries the formatting with it — italics and the indent arrive intact in your document — while plain-text copy strips the formatting for tools that don't want it. The BibTeX and RIS forms copy as text as well, for reference managers that import from a pasted block, and every copy path on this page is free. The paid plans add true file downloads — Word, Docs, BibTeX and RIS as files — described on the [pricing](/pricing/) page; if you're weighing a subscription, the [refunds](/refund/) page explains when a payment can be reversed."
+      "body": "When the list is finished, copy it out in one action and paste it straight into Word or Google Docs, and every copy path on this page is free. The paid plans add true file downloads — Word, Docs, BibTeX and RIS as files — described on the [pricing](/pricing/) page; if you're weighing a subscription, the [refunds](/refund/) page explains when a payment can be reversed.",
+      "table": {
+        "head": ["Copy as", "What arrives in your document", "Best for"],
+        "rows": [
+          ["Rich text", "Italics and the hanging indent arrive intact", "Word and Google Docs"],
+          ["Plain text", "Formatting stripped, the text only", "Tools that don't want formatting"],
+          ["BibTeX", "The entries as a pasted text block", "Reference managers that import from a pasted block"],
+          ["RIS", "The entries as a pasted text block", "Reference managers that import from a pasted block"]
+        ]
+      }
     },
     {
       "id": "failures",

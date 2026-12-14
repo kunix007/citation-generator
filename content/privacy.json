@@ -49,33 +49,37 @@
       },
       "items": [
         {
-          "title": "What to name",
-          "body": "On the contact form, say whether to delete one project, all projects, your messages, or the account. The data you name is what gets deleted."
-        },
-        {
           "title": "Related pages",
           "body": "Cookies are described in the [cookie policy](/cookies/). Rules for using the site are in the [terms](/terms/)."
         }
       ]
     },
     {
+      "id": "what-to-name",
+      "title": "What to name",
+      "body": "On the contact form, say what to delete. The data you name is what gets deleted:",
+      "table": {
+        "head": ["You ask for", "What is deleted"],
+        "rows": [
+          ["One project", "The project you name is deleted from the account's saved list."],
+          ["All projects", "Every saved project on the account is deleted."],
+          ["Your messages", "The messages sent through the contact form are deleted."],
+          ["The account", "The account, its projects and its messages are all deleted."]
+        ]
+      }
+    },
+    {
       "id": "your-files",
       "title": "Your Files",
       "body": "Files processed in the cloud are uploaded to the operator's own storage. Processing that runs on your device uploads no file.",
-      "items": [
-        {
-          "title": "Cloud processing keeps a file at most 7 days",
-          "body": "The switch beside the upload control is on by default. While it is on, a file is kept for at most 7 days, used only to test and improve this tool's quality, and shared with no one else. It is then deleted automatically, with the deletion checked."
-        },
-        {
-          "title": "Switch it off and the file goes at once",
-          "body": "With the switch off, the file is deleted as soon as the job finishes."
-        },
-        {
-          "title": "Only an anonymous summary is recorded",
-          "body": "The site records an anonymous summary of each job — such as its length, format and whether it succeeded — never a file's content or name."
-        }
-      ]
+      "table": {
+        "head": ["Switch state", "What happens to your file"],
+        "rows": [
+          ["Switch on (default)", "The file is kept for at most 7 days, used only to test and improve this tool's quality, and shared with no one else. It is then deleted automatically, with the deletion checked."],
+          ["Switch off", "The file is deleted as soon as the job finishes."],
+          ["Every job", "Only an anonymous summary is recorded — its length, format and whether it succeeded — never a file's content or name."]
+        ]
+      }
     }
   ],
   "faq": [

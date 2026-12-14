@@ -28,11 +28,26 @@ export function CiteABookPage() {
           </div>
           <section id="tool" className="tool-section">
             <CitationTool t={t} />
-            {/* P19: the lede and short answer sit under the tool, not above it */}
-            {toolSection?.title ? <h2 className="tool-after-title">{toolSection.title}</h2> : null}
-            {toolSection?.body ? <p className="tool-note">{renderCopy(toolSection.body)}</p> : null}
           </section>
         </div>
+        {/* P19: the short answer still sits under the tool, just outside the
+            tool region so the first screen stays the tool itself. */}
+        {toolSection?.title || toolSection?.body || toolSection?.items?.length ? (
+          <section className="page-section tool-answer">
+            {toolSection?.title ? <h2 className="tool-after-title">{toolSection.title}</h2> : null}
+            {toolSection?.body ? <p className="tool-note">{renderCopy(toolSection.body)}</p> : null}
+            {toolSection?.items?.length ? (
+              <ul className="points">
+                {toolSection.items.map((item) => (
+                  <li key={item.title}>
+                    <strong>{item.title}</strong>
+                    <span>{renderCopy(item.body || "")}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+          </section>
+        ) : null}
         {sections.map(renderSection)}
         {copy.faq && copy.faq.length ? (
           <section className="page-section" id="faq">

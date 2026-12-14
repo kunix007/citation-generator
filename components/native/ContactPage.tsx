@@ -14,7 +14,7 @@ export function ContactPage() {
   const copy = contact as {
     h1: string;
     heroText?: string;
-    sections?: { id: string; title?: string; body?: string; items?: { title: string; body: string }[] }[];
+    sections?: { id: string; title?: string; body?: string; items?: { title: string; body: string }[]; table?: { head?: string[]; rows?: string[][] } }[];
   };
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
@@ -47,7 +47,7 @@ export function ContactPage() {
       <SiteHeader config={siteConfig as SiteConfig} />
       <main id="main" className="price-wrap">
         <h1>{copy.h1}</h1>
-        {copy.heroText ? <p>{renderCopy(copy.heroText)}</p> : null}
+        {copy.heroText ? <p className="lede">{renderCopy(copy.heroText)}</p> : null}
         <form className="contact-form" data-shipsite-contact onSubmit={onSubmit}>
           <label className="field" htmlFor="contact-name">
             <span>{t.contactName}</span>
@@ -73,6 +73,34 @@ export function ContactPage() {
           <section key={section.id} id={section.id}>
             {section.title ? <h2>{section.title}</h2> : null}
             {section.body ? <p>{renderCopy(section.body)}</p> : null}
+            {section.table ? (
+              <div className="ss-scroll">
+                <table className="copy-table">
+                  {section.table.head ? (
+                    <thead>
+                      <tr>
+                        {section.table.head.map((head) => (
+                          <th key={head} scope="col">{head}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                  ) : null}
+                  <tbody>
+                    {section.table.rows?.map((row) => (
+                      <tr key={row[0]}>
+                        {row.map((cell, i) =>
+                          i === 0 ? (
+                            <th key={i} scope="row">{renderCopy(cell)}</th>
+                          ) : (
+                            <td key={i}>{renderCopy(cell)}</td>
+                          ),
+                        )}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : null}
             {(section.items ?? []).map((item) => (
               <div key={item.title} className="legal-item">
                 <h3>{item.title}</h3>

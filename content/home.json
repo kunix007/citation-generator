@@ -24,25 +24,15 @@
     },
     {
       "id": "guides",
-      "items": [
-        {
-          "body": "[Cite a book](/cite-a-book/) walks a full book entry: paste the ISBN, check the edition, format.",
-          "title": "Cite a book by ISBN"
-        },
-        {
-          "body": "[APA citation generator](/apa-citation-generator/) shows journal, book and web examples.",
-          "title": "APA 7 entries"
-        },
-        {
-          "body": "[Harvard referencing generator](/harvard-referencing-generator/) covers the version this site follows.",
-          "title": "Harvard referencing"
-        },
-        {
-          "body": "[Bibliography generator](/bibliography-generator/) formats every entry in a list at once.",
-          "title": "The whole list"
-        }
-      ],
-      "layout": "cards",
+      "table": {
+        "head": ["Guide", "What the page walks through"],
+        "rows": [
+          ["Cite a book by ISBN", "[Cite a book](/cite-a-book/) walks a full book entry: paste the ISBN, check the edition, format."],
+          ["APA 7 entries", "[APA citation generator](/apa-citation-generator/) shows journal, book and web examples."],
+          ["Harvard referencing", "[Harvard referencing generator](/harvard-referencing-generator/) covers the version this site follows."],
+          ["The whole list", "[Bibliography generator](/bibliography-generator/) formats every entry in a list at once."]
+        ]
+      },
       "title": "Walked examples, one page each",
       "body": "This page stays a decision page:"
     },
@@ -120,21 +110,14 @@
     {
       "body": "One formatted entry, Copy reference, and Download .bib stay on this page with no sign-up. Closing the tab does not keep a list.",
       "id": "whats-free",
-      "items": [
-        {
-          "body": "Start over clears the fields so the next identifier can go in.",
-          "title": "As many single citations as the paper needs"
-        },
-        {
-          "body": "Copy reference copies the hanging line; Download .bib and Download .rtf save the same work as small files.",
-          "title": "Copy and export on this page"
-        },
-        {
-          "body": "A saved library that follows you between devices and file downloads that open elsewhere are what pricing sells. This page does not sell them yet.",
-          "title": "Paid plans add a library"
-        }
-      ],
-      "layout": "points",
+      "table": {
+        "head": ["Stays free on this page", "What that means"],
+        "rows": [
+          ["As many single citations as the paper needs", "Start over clears the fields so the next identifier can go in."],
+          ["Copy and export on this page", "Copy reference copies the hanging line; Download .bib and Download .rtf save the same work as small files."],
+          ["Paid plans add a library", "A saved library that follows you between devices and file downloads that open elsewhere are what pricing sells. This page does not sell them yet."]
+        ]
+      },
       "title": "What stays free"
     },
     {

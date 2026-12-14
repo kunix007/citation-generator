@@ -27,6 +27,7 @@ const primary = {
   downloadRtf: "Download .rtf",
   startOver: "Start over",
   tryExample: "Try a sample reference",
+  moreOptions: "More options",
     exampleCredit: "Sample: Harris et al., Array programming with NumPy, Nature, 2020. Public bibliographic record.",
     showExtra: "Add author, year, title, source",
   hideExtra: "Hide extra fields",

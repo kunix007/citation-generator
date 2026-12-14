@@ -2,6 +2,7 @@
   "title": "Citation Generator: Refunds",
   "description": "Cancel a Citation Generator plan anytime. The paid period stays open until it ends, the next renewal is not charged, and an undelivered plan is refunded.",
   "h1": "Refunds",
+  "lastUpdated": "2026-12-14",
   "heroText": "You can cancel anytime. The period you already paid for stays open until it ends, and the next renewal is not charged. Prices are on the [pricing page](/pricing/). Citation Generator is an independent site run by its owner.",
   "ctas": [
     {
@@ -34,20 +35,14 @@
       "id": "when-we-refund",
       "title": "When a charge is refunded",
       "body": "A charge is refunded when the paid plan was not provided, or when the charge itself was a mistake. A period that was provided is the product you received.\n\nNot sure a paid plan is worth it? The [APA citation generator](/apa-citation-generator/), the [bibliography generator](/bibliography-generator/) and the homepage tool are free, with no account needed.",
-      "items": [
-        {
-          "title": "Plan never appeared",
-          "body": "If checkout succeeded and the plan never appeared on the account, ask for that charge to be returned."
-        },
-        {
-          "title": "A duplicate charge",
-          "body": "A second charge for the same plan and period is a mistake. Name both charge dates so the extra one can be returned."
-        },
-        {
-          "title": "Introductory month",
-          "body": "An introductory first month, when the pricing page shows one, is a paid period. It is not a free trial."
-        }
-      ]
+      "table": {
+        "head": ["Refund case", "The rule"],
+        "rows": [
+          ["Plan never appeared", "If checkout succeeded and the plan never appeared on the account, ask for that charge to be returned."],
+          ["A duplicate charge", "A second charge for the same plan and period is a mistake. Name both charge dates so the extra one can be returned."],
+          ["Introductory month", "An introductory first month, when the pricing page shows one, is a paid period. It is not a free trial."]
+        ]
+      }
     }
   ],
   "faq": [
@@ -68,6 +63,7 @@
         "@id": "https://site.example/refund/",
         "url": "https://site.example/refund/",
         "name": "Citation Generator: Refunds",
+        "dateModified": "2026-12-14",
         "description": "Cancel a Citation Generator plan anytime. The paid period stays open until it ends, the next renewal is not charged, and an undelivered plan is refunded.",
         "isPartOf": {
           "@id": "https://site.example/#website"

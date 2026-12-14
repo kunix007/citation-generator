@@ -201,7 +201,9 @@ export function CitationTool({ t, id = "tool", defaultStyle = "apa7" }: Props) {
         {t.exampleCredit}
       </p>
       
-      <div className="extra-fields">
+      <details className="more-options">
+        <summary>{t.moreOptions}</summary>
+        <div className="extra-fields">
           <label className="field" htmlFor="cg-author">
             <span>{t.authorLabel}</span>
             <input id="cg-author" data-tool-input="cg-author" data-input="cg-author" value={author} placeholder={t.authorPlaceholder} onChange={(e) => setAuthor(e.target.value)} />
@@ -219,6 +221,7 @@ export function CitationTool({ t, id = "tool", defaultStyle = "apa7" }: Props) {
             <input id="cg-source" data-tool-input="cg-source" data-input="cg-source" value={source} placeholder={t.sourcePlaceholder} onChange={(e) => setSource(e.target.value)} />
           </label>
         </div>
+      </details>
       {error ? (
         <p className="tool-error" role="alert">
           {error}

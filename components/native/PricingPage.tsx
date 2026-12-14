@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
-import { renderSection, type PageSection } from "@/components/native/SectionBlocks";
+import { renderSection, type PageSection, type SectionTable } from "@/components/native/SectionBlocks";
 import { renderCopy } from "@/lib/render-copy";
 import { ResultsCount } from "@/components/site/ResultsCount";
 import pricing from "@/content/pricing.json";
@@ -24,6 +24,7 @@ type PricingSection = {
   render?: "plans" | "limits" | "faq" | "text";
   refundNote?: string;
   items?: PlanInfo[];
+  table?: SectionTable;
 };
 
 const PLAN_ORDER: PlanId[] = ["free", "pro", "studio"];
@@ -146,7 +147,7 @@ export function PricingPage() {
               </section>
             );
           }
-          return renderSection({ id: section.id, title: section.title, body: section.body });
+          return renderSection({ id: section.id, title: section.title, body: section.body, items: section.items, table: section.table });
         })}
       </main>
       <SiteFooter config={siteConfig as SiteConfig} />

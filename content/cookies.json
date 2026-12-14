@@ -40,20 +40,14 @@
       "id": "your-choices",
       "title": "Your choices",
       "body": "You can block or delete cookies in your browser. The generator can still return a reference when cookies are blocked.",
-      "items": [
-        {
-          "title": "Browser settings",
-          "body": "Use your browser's settings for this site to delete or block cookies. The clicks differ by browser, so follow that browser's own help."
-        },
-        {
-          "title": "Sign in again",
-          "body": "If the session cookie is blocked, sign in from the sign-in page each time you want a saved project."
-        },
-        {
-          "title": "A question",
-          "body": "A question about a cookie goes through the [contact form](/contact/). Name the browser and what you expected to stay signed in."
-        }
-      ]
+      "table": {
+        "head": ["Your choice", "How to make it"],
+        "rows": [
+          ["Browser settings", "Use your browser's settings for this site to delete or block cookies. The clicks differ by browser, so follow that browser's own help."],
+          ["Sign in again", "If the session cookie is blocked, sign in from the sign-in page each time you want a saved project."],
+          ["A question", "A question about a cookie goes through the [contact form](/contact/). Name the browser and what you expected to stay signed in."]
+        ]
+      }
     }
   ],
   "faq": [

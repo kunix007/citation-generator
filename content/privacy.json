@@ -40,18 +40,17 @@
       "id": "deletion-and-processors",
       "title": "Deletion and processors",
       "body": "Deletion is a request you send. It does not happen when you close the browser.",
+      "table": {
+        "head": ["Processor", "What this site keeps there"],
+        "rows": [
+          ["Google", "Google confirms sign-in. This site keeps the account identifier that attaches projects, not a password."],
+          ["Stripe", "Stripe processes the card charge at checkout. The card number is not stored in your projects."]
+        ]
+      },
       "items": [
         {
           "title": "What to name",
           "body": "On the contact form, say whether to delete one project, all projects, your messages, or the account. The data you name is what gets deleted."
-        },
-        {
-          "title": "Google",
-          "body": "Google confirms sign-in. This site keeps the account identifier that attaches projects, not a password."
-        },
-        {
-          "title": "Stripe",
-          "body": "Stripe processes the card charge at checkout. The card number is not stored in your projects."
         },
         {
           "title": "Related pages",

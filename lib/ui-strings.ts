@@ -17,6 +17,9 @@ const primary = {
   sourcePlaceholder: "Journal, publisher, or site",
   startNeedEntry: "Paste a DOI, ISBN, or title",
   startFormat: "Format reference",
+  // The page's closing line names what the tool does, in the tool's own words,
+  // so the closing action reads as the same action as the tool's own button.
+  closingLine: "Back to the tool: paste a DOI, ISBN, or title, choose APA 7, MLA 9, Chicago, or Harvard, and format the reference.",
   formatting: "Formatting the reference",
   progressLabel: "Formatting progress",
   referenceLabel: "Reference",

@@ -1,0 +1,63 @@
+import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+import { CitationTool } from "@/components/native/CitationTool";
+import { renderSection, type PageSection } from "@/components/native/SectionBlocks";
+import { renderCopy } from "@/lib/render-copy";
+import { uiStringsFor } from "@/lib/ui-strings";
+import siteConfig from "@/lib/site-config.json";
+import type { SiteConfig } from "@/lib/site-config";
+import page from "@/content/cite-a-journal-article.json";
+
+type PageCta = { label: string; href: string; primary?: boolean };
+
+export function CiteAJournalArticlePage() {
+  const t = uiStringsFor(siteConfig.language);
+  const copy = page as {
+    h1: string;
+    heroText?: string;
+    ctas?: PageCta[];
+    sections: PageSection[];
+    faq?: { question: string; answer: string }[];
+  };
+  const cta = copy.ctas?.[0];
+  return (
+    <>
+      <SiteHeader config={siteConfig as SiteConfig} />
+      <main id="main">
+        <div className="first">
+          <div className="lede-col">
+            <h1>{copy.h1}</h1>
+            {copy.heroText ? <p className="lede">{copy.heroText}</p> : null}
+            {cta ? (
+              <p className="closing">
+                <a className="primary" href={cta.href}>
+                  {cta.label}
+                </a>
+              </p>
+            ) : null}
+          </div>
+          {/* The site's citation engine, this page's own tool anchor. */}
+          <section id="tool" className="tool-section">
+            <CitationTool t={t} />
+          </section>
+        </div>
+        {copy.sections.map(renderSection)}
+        {copy.faq && copy.faq.length ? (
+          <section className="page-section" id="faq">
+            <h2>Questions</h2>
+            {copy.faq.map((item) => (
+              // Rendered open: frozen copy is only counted when it is visible.
+              <details key={item.question} open>
+                <summary>{item.question}</summary>
+                <p>{renderCopy(item.answer)}</p>
+              </details>
+            ))}
+          </section>
+        ) : null}
+        <p className="closing">
+          <a href="#tool">{t.startFormat}</a>
+        </p>
+      </main>
+      <SiteFooter config={siteConfig as SiteConfig} />
+    </>
+  );
+}

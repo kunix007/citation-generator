@@ -284,6 +284,17 @@
       "navLabel": "Cite a book",
       "lastModified": "2026-12-12",
       "canonical": "/cite-a-book/"
+    },
+    {
+      "path": "/cite-a-journal-article/",
+      "contentKey": "cite-a-journal-article",
+      "role": "tool_adjacent",
+      "title": "How to Cite a Journal Article (APA, MLA, Chicago)",
+      "description": "Cite a journal article in APA 7, MLA 9, Chicago and Harvard with real worked examples, common-mistake fixes, and a free DOI-to-citation tool. No sign-up, no ads.",
+      "index": true,
+      "navLabel": "Cite a journal article",
+      "lastModified": "2026-12-14",
+      "canonical": "/cite-a-journal-article/"
     }
   ],
   "nav": [
@@ -306,6 +317,10 @@
     {
       "label": "Cite a book",
       "href": "/cite-a-book/"
+    },
+    {
+      "label": "Cite a journal article",
+      "href": "/cite-a-journal-article/"
     },
     {
       "label": "Pricing",
@@ -1124,6 +1139,10 @@
         {
           "label": "Cite a book",
           "href": "/cite-a-book/"
+        },
+        {
+          "label": "Cite a journal article",
+          "href": "/cite-a-journal-article/"
         },
         {
           "label": "Pricing",

@@ -1,0 +1,139 @@
+{
+  "title": "How to Cite a Journal Article (APA, MLA, Chicago)",
+  "description": "Cite a journal article in APA 7, MLA 9, Chicago and Harvard with real worked examples, common-mistake fixes, and a free DOI-to-citation tool. No sign-up, no ads.",
+  "h1": "How to Cite a Journal Article (APA, MLA, Chicago & Harvard)",
+  "heroText": "A journal-article citation has the same bones in every style — authors, year, article title, journal, volume, issue, pages, DOI — the order and punctuation change. Below are the reference-list entry and the in-text form for APA 7, MLA 9, Chicago and Harvard, each checked against a real article with a DOI, plus the mistakes that cost marks. If you already have the DOI, paste it into the tool at the top of the page and copy the finished entry.",
+  "ctas": [
+    {
+      "label": "Generate a journal-article citation",
+      "href": "/cite-a-journal-article/#tool",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "apa-7",
+      "title": "APA 7: reference list and in-text",
+      "body": "In APA 7 the article title sits in sentence case and the journal name keeps its Title Case and italics. The DOI is written as a full https://doi.org/ link, and the entry ends with a full stop after it.",
+      "items": [
+        {
+          "title": "Reference-list entry",
+          "body": "Author, A. A., & Author, B. B. (Year). Title of the article in sentence case. Journal Name in Title Case, Volume(Issue), page range. https://doi.org/xxxxx"
+        },
+        {
+          "title": "In-text citation",
+          "body": "Parenthetical: (Author, Year). Narrative: Author (Year). Use “&” inside the parentheses and “and” in the running text."
+        },
+        {
+          "title": "Worked example",
+          "body": "Kaplan, A. M., & Haenlein, M. (2010). Users of the world, unite! The challenges and opportunities of Social Media. Business Horizons, 53(1), 59–68. https://doi.org/10.1016/j.bushor.2009.09.003 — cited in text as (Kaplan & Haenlein, 2010)."
+        }
+      ]
+    },
+    {
+      "id": "mla-9",
+      "title": "MLA 9: works-cited entry and in-text",
+      "body": "MLA 9 puts the article title in quotation marks and the journal name in italics, and leads with volume and issue instead of the year. The year moves to the middle of the entry, before the page range.",
+      "items": [
+        {
+          "title": "Works-cited entry",
+          "body": "Author, A. A. “Title of the Article.” Journal Name, vol. #, no. #, Year, pp. ##–##. Add the DOI as https://doi.org/xxxxx when the article has one."
+        },
+        {
+          "title": "In-text citation",
+          "body": "(Author page), for example (Kaplan and Haenlein 61). MLA cites the specific page in the text and keeps the full range in the entry."
+        },
+        {
+          "title": "Worked example",
+          "body": "Kaplan, Amy M., and Michael Haenlein. “Users of the World, Unite! The Challenges and Opportunities of Social Media.” Business Horizons, vol. 53, no. 1, 2010, pp. 59–68."
+        }
+      ]
+    },
+    {
+      "id": "chicago",
+      "title": "Chicago: bibliography entry and note",
+      "body": "Chicago’s notes-bibliography system cites journal articles in footnotes, not parentheses. The bibliography entry looks close to APA but uses commas between elements and full punctuation of its own.",
+      "items": [
+        {
+          "title": "Bibliography entry",
+          "body": "Author, A. A., and B. B. Author. “Title of the Article.” Journal Name Volume, no. # (Year): page range. https://doi.org/xxxxx"
+        },
+        {
+          "title": "Footnote",
+          "body": "The note runs the author names in normal order, not last-name first: Amy M. Kaplan and Michael Haenlein, “Users of the World, Unite!,” Business Horizons 53, no. 1 (2010): 59–68. A shortened note after the first one keeps only the last name, a short title, and the page."
+        },
+        {
+          "title": "Worked example",
+          "body": "Kaplan, Amy M., and Michael Haenlein. “Users of the World, Unite! The Challenges and Opportunities of Social Media.” Business Horizons 53, no. 1 (2010): 59–68. https://doi.org/10.1016/j.bushor.2009.09.003."
+        }
+      ]
+    },
+    {
+      "id": "harvard",
+      "title": "Harvard: reference list and in-text",
+      "body": "Harvard leads with the author and year like APA, then switches to single quotation marks around the article title. Departments differ on small details — some want the issue in parentheses, some want “Vol.” spelled out — so match your department’s sheet where it disagrees with the pattern here.",
+      "items": [
+        {
+          "title": "Reference-list entry",
+          "body": "Author, A.A. and Author, B.B. (Year) ‘Title of the article’, Journal Name, Volume(Issue), pp. ##–##."
+        },
+        {
+          "title": "In-text citation",
+          "body": "(Author and Author, Year) — no comma between the authors, a comma before the year. Harvard uses “and”, never “&”, in both the entry and the text."
+        },
+        {
+          "title": "Worked example",
+          "body": "Kaplan, A.M. and Haenlein, M. (2010) ‘Users of the world, unite! The challenges and opportunities of Social Media’, Business Horizons, 53(1), pp. 59–68."
+        }
+      ]
+    },
+    {
+      "id": "common-mistakes",
+      "title": "Three mistakes journals catch out",
+      "body": "The same three problems turn up on marked reference lists for journal articles. Each has a quick fix.",
+      "items": [
+        {
+          "title": "The missing DOI",
+          "body": "Most articles published this century have a DOI, and APA 7 expects it in the entry whenever it exists — leaving it off is the single most common journal-article error. It sits on the article’s landing page next to the citation information, and it always starts 10."
+        },
+        {
+          "title": "Page ranges done wrong",
+          "body": "The reference entry carries the article’s full page range; the in-text citation carries only the page you are actually quoting, and only in MLA and Chicago notes. APA and Harvard entries write the range bare — “59–68”, never “pp.” in APA — and an en dash joins the numbers."
+        },
+        {
+          "title": "Multiple authors mishandled",
+          "body": "APA 7 lists every author up to twenty in the entry. MLA 9 lists two authors in full but switches to the first author plus “et al.” from three. Chicago and Harvard keep both authors in the examples above; if your Harvard sheet says otherwise for three or more, the sheet wins."
+        }
+      ]
+    },
+    {
+      "id": "how-the-generator-fills-fields",
+      "title": "How the generator fills the journal fields",
+      "body": "Paste a DOI and the engine reads the article’s published bibliographic record — authors, article title, journal name, year, volume, issue and page range arrive already placed, and the DOI rides along into all four styles. Paste the title instead and the engine matches it against public bibliographic data; when several articles share a similar title, it is worth a glance that the record picked is yours. Three fields still deserve a human eye: the article title’s casing, because APA wants sentence case and the record often stores the publisher’s version; the issue number, which some records omit; and the page range, which modern records sometimes replace with an article number."
+    },
+    {
+      "id": "free-tool",
+      "title": "Free, with nothing in the way",
+      "body": "The tool at the top of this page turns a DOI or a title into a copy-ready journal-article citation in all four styles: no sign-up, no ads, no limits on how many articles you cite. When the rest of your reference list is monographs, [cite a book](/cite-a-book/) on its own page; when your whole assignment is APA-only, the [APA citation generator](/apa-citation-generator/) keeps one style on screen."
+    },
+    {
+      "id": "back-to-tool",
+      "title": "Generate your journal-article citation",
+      "body": "You have the patterns and the worked examples — the rest is paste and copy. [Generate a journal-article citation](/cite-a-journal-article/#tool) from your DOI or title at the top of this page."
+    }
+  ],
+  "faq": [
+    {
+      "question": "My article genuinely has no DOI — is the citation still valid?",
+      "answer": "Yes. A DOI is included when it exists, not invented when it does not; older and some regional journals simply lack one. Leave the DOI field empty and the generator builds the entry from the rest of the record, flagging what is missing rather than filling it with guesses."
+    },
+    {
+      "question": "The article I need sits behind a paywall. Can I still cite it?",
+      "answer": "The paywall guards the full text, not the citation data. The lookup reads the article’s public bibliographic record, so a paywalled article generates a complete entry exactly as an open one does."
+    },
+    {
+      "question": "Does the tool keep the articles I look up?",
+      "answer": "Within this page, the tool keeps your generated citations in this browser so you can keep adding to the list — no account is created to do it."
+    }
+  ]
+}

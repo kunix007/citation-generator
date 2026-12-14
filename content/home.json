@@ -55,8 +55,8 @@
           "title": "You give the identifier"
         },
         {
-          "body": "Author, Year, Title, and Source sit under the entry field, ready for a detail the record is missing.",
-          "title": "Optional fields sit below"
+          "body": "Author, Year, Title, and Source sit behind “More options” in the tool, ready for a detail the record is missing.",
+          "title": "Optional fields fold away"
         },
         {
           "body": "All four styles are applied in this tab — the line is never sent away to be styled.",
@@ -72,6 +72,15 @@
     {
       "body": "Choose MLA 9 in the style menu and the same entry is rebuilt in MLA 9 order — author, title, container, and location — with anything the record left out left in square brackets until you type it.",
       "id": "mla-chicago",
+      "table": {
+        "head": ["In the MLA 9 order", "What goes there"],
+        "rows": [
+          ["Author", "Harris, Charles R., et al."],
+          ["Title", "“Array programming with NumPy.”"],
+          ["Container", "Nature,"],
+          ["Location", "vol. 585, 2020, pp. 357–362."]
+        ]
+      },
       "title": "MLA 9 entries, step by step"
     },
     {
@@ -131,17 +140,13 @@
     {
       "body": "The tool formats what you give it. It does not fetch a bare web page, keep an account, or claim to be the style guide; it formats to the [APA](https://apastyle.apa.org/), [MLA](https://style.mla.org/) and [Chicago Manual of Style](https://www.chicagomanualofstyle.org/) guides and is not affiliated with any of them.",
       "id": "limits",
-      "items": [
-        {
-          "body": "The tool returns plain text: the hanging indent APA 7 and MLA 9 ask for is applied in your word processor, not carried in the copied text.",
-          "title": "A hanging indent"
-        },
-        {
-          "body": "If a field looks wrong, use the form on the contact page with the identifier you used and the entry you expected.",
-          "title": "A wrong entry"
-        }
-      ],
-      "layout": "points",
+      "table": {
+        "head": ["The limit", "What it means for you"],
+        "rows": [
+          ["A hanging indent", "The tool returns plain text: the hanging indent APA 7 and MLA 9 ask for is applied in your word processor, not carried in the copied text."],
+          ["A wrong entry", "If a field looks wrong, use the form on the contact page with the identifier you used and the entry you expected."]
+        ]
+      },
       "title": "What this page will not do"
     }
   ],

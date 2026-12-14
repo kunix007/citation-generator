@@ -20,39 +20,27 @@
       "id": "confirm-the-charge",
       "title": "What you confirm",
       "body": "You confirm the plan name, the amount on the form, and whether the charge renews monthly or yearly. The amount on the form is the amount billed today.",
-      "items": [
-        {
-          "title": "Plan on the form",
-          "body": "The form names Pro or Studio, and it names a yearly plan when that is the billing period you selected."
-        },
-        {
-          "title": "Introductory month",
-          "body": "If the form shows an introductory first month, that figure is today's charge. The later renewal is the price printed next to it."
-        },
-        {
-          "title": "Stopping renewal",
-          "body": "How a renewal stops is set out on the [refunds page](/refund/). Checkout itself only takes the charge you confirm."
-        }
-      ]
+      "table": {
+        "head": ["You confirm", "Where to see it on the form"],
+        "rows": [
+          ["Plan on the form", "The form names Pro or Studio, and it names a yearly plan when that is the billing period you selected."],
+          ["Introductory month", "If the form shows an introductory first month, that figure is today's charge. The later renewal is the price printed next to it."],
+          ["Stopping renewal", "How a renewal stops is set out on the [refunds page](/refund/). Checkout itself only takes the charge you confirm."]
+        ]
+      }
     },
     {
       "id": "after-you-pay",
       "title": "After you pay",
       "body": "The paid plan is available on your account as soon as the charge succeeds. If the charge fails, no plan is added.",
-      "items": [
-        {
-          "title": "See the plan",
-          "body": "After a successful charge the plan attaches to the sign-in you paid with; the [pricing page](/pricing/) lists what each plan includes."
-        },
-        {
-          "title": "Plan missing",
-          "body": "If the charge succeeded and the plan never appears, use the [contact form](/contact/). Include the plan name and the date, not the card number."
-        },
-        {
-          "title": "Generator still there",
-          "body": "You can still [generate a reference](/) in the browser. Checkout attaches a plan; it does not replace that generator."
-        }
-      ]
+      "table": {
+        "head": ["After you pay", "What happens"],
+        "rows": [
+          ["See the plan", "After a successful charge the plan attaches to the sign-in you paid with; the [pricing page](/pricing/) lists what each plan includes."],
+          ["Plan missing", "If the charge succeeded and the plan never appears, use the [contact form](/contact/). Include the plan name and the date, not the card number."],
+          ["Generator still there", "You can still [generate a reference](/) in the browser. Checkout attaches a plan; it does not replace that generator."]
+        ]
+      }
     }
   ],
   "faq": [

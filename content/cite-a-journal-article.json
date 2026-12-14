@@ -23,10 +23,6 @@
         {
           "title": "In-text citation",
           "body": "Parenthetical: (Author, Year). Narrative: Author (Year). Use “&” inside the parentheses and “and” in the running text."
-        },
-        {
-          "title": "Worked example",
-          "body": "Kaplan, A. M., & Haenlein, M. (2010). Users of the world, unite! The challenges and opportunities of Social Media. Business Horizons, 53(1), 59–68. https://doi.org/10.1016/j.bushor.2009.09.003 — cited in text as (Kaplan & Haenlein, 2010)."
         }
       ]
     },
@@ -42,10 +38,6 @@
         {
           "title": "In-text citation",
           "body": "(Author page), for example (Kaplan and Haenlein 61). MLA cites the specific page in the text and keeps the full range in the entry."
-        },
-        {
-          "title": "Worked example",
-          "body": "Kaplan, Amy M., and Michael Haenlein. “Users of the World, Unite! The Challenges and Opportunities of Social Media.” Business Horizons, vol. 53, no. 1, 2010, pp. 59–68."
         }
       ]
     },
@@ -60,11 +52,7 @@
         },
         {
           "title": "Footnote",
-          "body": "The note runs the author names in normal order, not last-name first: Amy M. Kaplan and Michael Haenlein, “Users of the World, Unite!,” Business Horizons 53, no. 1 (2010): 59–68. A shortened note after the first one keeps only the last name, a short title, and the page."
-        },
-        {
-          "title": "Worked example",
-          "body": "Kaplan, Amy M., and Michael Haenlein. “Users of the World, Unite! The Challenges and Opportunities of Social Media.” Business Horizons 53, no. 1 (2010): 59–68. https://doi.org/10.1016/j.bushor.2009.09.003."
+          "body": "The note runs the author names in normal order, not last-name first — the Chicago row in the table below shows the full first note. A shortened note after the first one keeps only the last name, a short title, and the page."
         }
       ]
     },
@@ -80,12 +68,22 @@
         {
           "title": "In-text citation",
           "body": "(Author and Author, Year) — no comma between the authors, a comma before the year. Harvard uses “and”, never “&”, in both the entry and the text."
-        },
-        {
-          "title": "Worked example",
-          "body": "Kaplan, A.M. and Haenlein, M. (2010) ‘Users of the world, unite! The challenges and opportunities of Social Media’, Business Horizons, 53(1), pp. 59–68."
         }
       ]
+    },
+    {
+      "id": "one-article-four-styles",
+      "title": "One article, four styles",
+      "body": "The entries across the styles above all cite the same real article — Kaplan and Haenlein’s 2010 study of social media in *Business Horizons* — so the only thing that changes from row to row is the style’s order and punctuation. Find your style and copy the row.",
+      "table": {
+        "head": ["Style", "Reference-list entry", "Cited in text as"],
+        "rows": [
+          ["APA 7", "Kaplan, A. M., & Haenlein, M. (2010). Users of the world, unite! The challenges and opportunities of Social Media. Business Horizons, 53(1), 59–68. https://doi.org/10.1016/j.bushor.2009.09.003", "(Kaplan & Haenlein, 2010)"],
+          ["MLA 9", "Kaplan, Amy M., and Michael Haenlein. “Users of the World, Unite! The Challenges and Opportunities of Social Media.” Business Horizons, vol. 53, no. 1, 2010, pp. 59–68.", "(Kaplan and Haenlein 61)"],
+          ["Chicago", "Kaplan, Amy M., and Michael Haenlein. “Users of the World, Unite! The Challenges and Opportunities of Social Media.” Business Horizons 53, no. 1 (2010): 59–68. https://doi.org/10.1016/j.bushor.2009.09.003.", "Footnote: author's name inverted, then the quoted title and page — see the Chicago section above"],
+          ["Harvard", "Kaplan, A.M. and Haenlein, M. (2010) ‘Users of the world, unite! The challenges and opportunities of Social Media’, Business Horizons, 53(1), pp. 59–68.", "(Kaplan and Haenlein, 2010)"]
+        ]
+      }
     },
     {
       "id": "common-mistakes",

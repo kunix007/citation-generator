@@ -11,7 +11,7 @@ type Copy = {
   heroText?: string;
   lastUpdated?: string;
   ctas?: { label: string; href: string; primary?: boolean }[];
-  sections?: { id: string; title?: string; body?: string; items?: { title: string; body: string }[] }[];
+  sections?: { id: string; title?: string; body?: string; items?: { title: string; body: string }[]; table?: { head?: string[]; rows?: string[][] } }[];
   faq?: { question: string; answer: string }[];
 };
 
@@ -63,6 +63,38 @@ export function LegalPage({ path, copy, related }: Props) {
           <section key={section.id} id={section.id}>
             {section.title ? <h2>{section.title}</h2> : null}
             {section.body ? paragraphs(section.body) : null}
+            {section.table ? (
+              <div className="ss-scroll">
+                <table className="copy-table">
+                  {section.table.head ? (
+                    <thead>
+                      <tr>
+                        {section.table.head.map((head) => (
+                          <th key={head} scope="col">
+                            {head}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                  ) : null}
+                  <tbody>
+                    {section.table.rows?.map((row) => (
+                      <tr key={row[0]}>
+                        {row.map((cell, i) =>
+                          i === 0 ? (
+                            <th key={i} scope="row">
+                              {renderCopy(cell)}
+                            </th>
+                          ) : (
+                            <td key={i}>{renderCopy(cell)}</td>
+                          ),
+                        )}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : null}
             {(section.items ?? []).map((item) => (
               <div key={item.title} className="legal-item">
                 <h3>{item.title}</h3>

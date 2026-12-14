@@ -40,20 +40,14 @@
       "id": "accounts-and-payment",
       "title": "Accounts and payment",
       "body": "An account holds the projects you save. A paid plan is billed at the price on the pricing page until you cancel.",
-      "items": [
-        {
-          "title": "Where the figures live",
-          "body": "Plan names, prices, and allowances are on the [pricing page](/pricing/). Checkout charges those figures, not a different set."
-        },
-        {
-          "title": "Cancellation",
-          "body": "Cancellation and refunds are set out on the [refunds page](/refund/). This page does not restate those rules."
-        },
-        {
-          "title": "A billing dispute",
-          "body": "Write through the [contact form](/contact/). Include the plan name and the date of the charge, not the card number."
-        }
-      ]
+      "table": {
+        "head": ["If you", "Where it is set out"],
+        "rows": [
+          ["Where the figures live", "Plan names, prices, and allowances are on the [pricing page](/pricing/). Checkout charges those figures, not a different set."],
+          ["Cancellation", "Cancellation and refunds are set out on the [refunds page](/refund/). This page does not restate those rules."],
+          ["A billing dispute", "Write through the [contact form](/contact/). Include the plan name and the date of the charge, not the card number."]
+        ]
+      }
     }
   ],
   "faq": [

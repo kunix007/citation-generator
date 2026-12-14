@@ -60,7 +60,7 @@ a { color: inherit; }
   align-items: start;
 }
 .first .lede-col { text-align: center; }
-.lede { margin: 0 auto; max-width: 62ch; font-size: 1.15rem; text-wrap: pretty; }
+.lede { margin: 0 auto; max-width: calc(75ch / 1.15); font-size: 1.15rem; text-wrap: pretty; }
 h1 {
   font-family: var(--display);
   font-weight: 560;
@@ -167,6 +167,8 @@ button.quiet {
 .site-footer a { text-decoration: none; }
 .foot-note { font-size: 0.9rem; opacity: 0.85; }
 .extra-fields { display: grid; gap: 10px; margin: 8px 0 12px; }
+.more-options { margin: 2px 0 12px; }
+.more-options summary { cursor: pointer; color: var(--ink); opacity: 0.85; width: fit-content; text-decoration: underline; text-underline-offset: 3px; }
 .price-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
 .price-card .amount { font-family: var(--display); font-size: 2.4rem; margin: 8px 0; }
 .contact-form { display: flex; flex-direction: column; gap: 12px; max-width: 640px; }
@@ -209,7 +211,7 @@ button.quiet {
 .section-media { margin: 18px 0 10px; }
 .section-media img { display: block; width: min(100%, 340px); height: auto; border-radius: var(--radius); }
 .section-media figcaption { font-size: 0.9rem; opacity: 0.85; margin-top: 6px; max-width: 60ch; }
-.page-section p, .page-section li, .legal p, .legal li, .price-wrap p, .price-wrap li, .closing p { max-width: 75ch; text-wrap: pretty; }
+.page-section p, .page-section li, .legal p, .legal li, .price-wrap p, .price-wrap li, .closing p { max-width: 75ch; margin-inline: auto; text-wrap: pretty; }
 /* One left edge for every block on a .price-wrap page: the wrapper's own 20px
    inline inset already puts its children at the page's shared edge, so a
    nested .page-section's own 20px doubled it (x=200 against x=180) and
@@ -257,8 +259,17 @@ button.quiet {
 .section-media { margin: 18px 0 8px; max-width: 75ch; }
 .section-media img { display: block; width: min(100%, 340px); height: auto; border-radius: var(--radius); }
 .section-media figcaption { font-size: 0.9rem; opacity: 0.85; margin-top: 6px; max-width: 60ch; }
-.page-section p, .page-section li, .legal p, .legal li, .price-wrap p, .closing p { max-width: 75ch; text-wrap: pretty; }
+.page-section p, .page-section li, .legal p, .legal li, .price-wrap p, .closing p { max-width: 75ch; margin-inline: auto; text-wrap: pretty; }
 .page-section h2, .page-section h3, .closing h2, .price-wrap h2 { text-wrap: balance; }
+/* One reading measure for text and headings alike, centred in the container
+   when nothing sits beside it. Headings share the body's measure as a pixel
+   value: ch scales with the element's own font, so a display-size h2 capped
+   at 75ch ran the full 1080px container and the right edges jumped. */
+.page-section h2, .page-section h3, .legal h1, .legal h2, .legal h3, .price-wrap h1, .price-wrap h2, .closing h2 {
+  max-width: 680px;
+  margin-inline: auto;
+}
+h1 { max-width: 680px; }
 
 /* A legal page's frozen intro calls to action, and the home page's last-updated marker. */
 .legal-ctas a { margin-right: 16px; }

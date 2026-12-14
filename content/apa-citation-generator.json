@@ -49,20 +49,14 @@
       "id": "examples",
       "title": "APA 7 examples: reference list and in-text",
       "body": "These are real entries in APA 7th edition form, with the hanging indent your list needs — first line flush left, the rest indented — and the matching in-text citation beside each. Copy the shape, not the content. Working from one book on your desk? The [cite a book page](/cite-a-book/) is this generator set for books: paste an ISBN or a title and get the entry in all four styles at once.",
-      "items": [
-        {
-          "title": "Book",
-          "body": "Kahneman, D. (2011). *Thinking, fast and slow.* Farrar, Straus and Giroux.\n\nIn-text: (Kahneman, 2011)"
-        },
-        {
-          "title": "Journal article",
-          "body": "Open Science Collaboration. (2015). Estimating the reproducibility of psychological science. *Science, 349*(6251), aac4716. https://doi.org/10.1126/science.aac4716\n\nIn-text: (Open Science Collaboration, 2015)"
-        },
-        {
-          "title": "Website",
-          "body": "Baker, R. (2025, March 4). Reading a seed catalogue before spring. *The Back Plot.* The website entry ends with the page's own address, copied whole from your browser's address bar — paste the page you actually read there.\n\nIn-text: (Baker, 2025)"
-        }
-      ]
+      "table": {
+        "head": ["Source", "The entry", "In-text"],
+        "rows": [
+          ["Book", "Kahneman, D. (2011). *Thinking, fast and slow.* Farrar, Straus and Giroux.", "(Kahneman, 2011)"],
+          ["Journal article", "Open Science Collaboration. (2015). Estimating the reproducibility of psychological science. *Science, 349*(6251), aac4716. https://doi.org/10.1126/science.aac4716", "(Open Science Collaboration, 2015)"],
+          ["Website", "Baker, R. (2025, March 4). Reading a seed catalogue before spring. *The Back Plot.* The website entry ends with the page's own address, copied whole from your browser's address bar — paste the page you actually read there.", "(Baker, 2025)"]
+        ]
+      }
     },
     {
       "id": "fields",
@@ -97,25 +91,15 @@
       "id": "mistakes",
       "title": "APA 7 mistakes that cost marks",
       "body": "The errors markers flag most, as fixes. The [APA Style](https://apastyle.apa.org/) site publishes the guidance behind each one.",
-      "items": [
-        {
-          "title": "Citing in APA 6 form",
-          "body": "Drop \"Retrieved from\" before URLs and the publisher's city — APA 7 removed both; keeping them signals an old template."
-        },
-        {
-          "title": "Leaving out the DOI",
-          "body": "A DOI goes in as a full https://doi.org/ link; a database or journal homepage link is not a substitute."
-        },
-        {
-          "title": "Author-date slips",
-          "body": "Use \"&\" inside parentheses and \"and\" in the sentence; any work with three or more authors takes \"et al.\" from the first citation."
-        },
-        {
-          "title": "A list without order or indent",
-          "body": "Sort alphabetically by first author surname and give every entry a hanging indent."
-        }
-      ],
-      "layout": "points"
+      "table": {
+        "head": ["The mistake", "The fix"],
+        "rows": [
+          ["Citing in APA 6 form", "Drop \"Retrieved from\" before URLs and the publisher's city — APA 7 removed both; keeping them signals an old template."],
+          ["Leaving out the DOI", "A DOI goes in as a full https://doi.org/ link; a database or journal homepage link is not a substitute."],
+          ["Author-date slips", "Use \"&\" inside parentheses and \"and\" in the sentence; any work with three or more authors takes \"et al.\" from the first citation."],
+          ["A list without order or indent", "Sort alphabetically by first author surname and give every entry a hanging indent."]
+        ]
+      }
     },
     {
       "id": "export",

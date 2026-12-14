@@ -63,7 +63,7 @@ export function CiteABookPage() {
         <div className="closing">
           <p>{t.closingLine}</p>
           <p>
-            <a href="#tool">{t.startFormat}</a>
+            <a href="#tool">{t.closingAction}</a>
           </p>
         </div>
       </main>

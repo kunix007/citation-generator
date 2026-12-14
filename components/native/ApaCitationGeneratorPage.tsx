@@ -49,9 +49,12 @@ export function ApaCitationGeneratorPage() {
             ))}
           </section>
         ) : null}
-        <p className="closing">
-          <a href="#tool">{t.startFormat}</a>
-        </p>
+        <div className="closing">
+          <p>{t.closingLine}</p>
+          <p>
+            <a href="#tool">{t.startFormat}</a>
+          </p>
+        </div>
       </main>
       <SiteFooter config={siteConfig as SiteConfig} />
     </>

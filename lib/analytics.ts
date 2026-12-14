@@ -16,7 +16,8 @@
 export type AnalyticsMode = "aggregate" | "session";
 
 export type AnalyticsTags = {
-  gtm?: { id?: string } | null;
+  ga4?: string | null;
+  gtm?: string | { id?: string } | null;
   plausible?: { src?: string; domain?: string } | null;
   cloudflare?: { token?: string } | null;
   clarity?: { id?: string } | null;
@@ -102,7 +103,7 @@ export function trackEvent(name: SiteEventName, props?: Record<string, unknown>)
       clarity?: (...args: unknown[]) => void;
     };
     const payload = props ?? {};
-    if (tags?.gtm?.id && typeof w.gtag === "function") w.gtag("event", name, payload);
+    if ((tags?.ga4 || tags?.gtm) && typeof w.gtag === "function") w.gtag("event", name, payload);
     if (tags?.plausible && typeof w.plausible === "function") w.plausible(name, { props: payload });
     if (tags?.clarity && typeof w.clarity === "function") {
       w.clarity("event", name);

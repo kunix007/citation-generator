@@ -1196,7 +1196,11 @@
     ]
   },
   "analyticsTags": {
-    "ga4": "G-LME8GZWVPW"
+    "ga4": "G-LME8GZWVPW",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "getcite.org"
+    }
   },
   "googleSiteVerification": "NP1_vJ2RnB1EUxMzxu7sg2ynEGaJBvg-jHcO17IKlyo"
 }

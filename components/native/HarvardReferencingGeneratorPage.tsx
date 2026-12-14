@@ -34,7 +34,7 @@ export function HarvardReferencingGeneratorPage() {
         </div>
         {sections.map(renderSection)}
         {copy.faq && copy.faq.length ? (
-          <section className="page-section" id="faq">
+          <section className="page-section faq" id="faq">
             <h2>Questions</h2>
             {copy.faq.map((item) => (
               <details key={item.question}>

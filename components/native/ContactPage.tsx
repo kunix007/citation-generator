@@ -14,6 +14,7 @@ export function ContactPage() {
   const copy = contact as {
     h1: string;
     heroText?: string;
+    lastUpdated?: string;
     sections?: { id: string; title?: string; body?: string; items?: { title: string; body: string }[]; table?: { head?: string[]; rows?: string[][] } }[];
   };
   const [status, setStatus] = useState("");
@@ -48,6 +49,18 @@ export function ContactPage() {
       <main id="main" className="price-wrap">
         <h1>{copy.h1}</h1>
         {copy.heroText ? <p className="lede">{renderCopy(copy.heroText)}</p> : null}
+        {copy.lastUpdated ? (
+          <p className="updated">
+            Last updated:{" "}
+            <time dateTime={copy.lastUpdated}>
+              {new Date(`${copy.lastUpdated}T00:00:00`).toLocaleDateString("en-GB", {
+                day: "numeric",
+                month: "long",
+                year: "numeric",
+              })}
+            </time>
+          </p>
+        ) : null}
         <form className="contact-form" data-shipsite-contact onSubmit={onSubmit}>
           <label className="field" htmlFor="contact-name">
             <span>{t.contactName}</span>

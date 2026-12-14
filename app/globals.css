@@ -173,7 +173,7 @@ button.quiet {
 .price-card .amount { font-family: var(--display); font-size: 2.4rem; margin: 8px 0; }
 .contact-form { display: flex; flex-direction: column; gap: 12px; max-width: 640px; }
 .contact-form textarea { min-height: 140px; font: inherit; }
-.faq { padding-left: 0; margin-left: 0; }
+ul.faq { padding-left: 0; }
 .faq details { margin: 0 0 12px; padding: 0; }
 .faq summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; padding-left: 0; margin-left: 0; list-style: none; }
 .faq summary::-webkit-details-marker { display: none; }
@@ -269,7 +269,7 @@ button.quiet {
   max-width: 680px;
   margin-inline: auto;
 }
-h1 { max-width: 680px; }
+h1 { max-width: 680px; margin-inline: auto; }
 
 /* A legal page's frozen intro calls to action, and the home page's last-updated marker. */
 .legal-ctas a { margin-right: 16px; }
@@ -284,6 +284,11 @@ h1 { max-width: 680px; }
   max-width: 680px;
   text-wrap: balance;
 }
+
+/* p.closing's text starts on the same edge as the tool card's content (the
+   card's 18px inline inset on top of the container's 20px), the edge the
+   page's other blocks share — not 18px outside it. */
+.closing { padding-inline: 38px; }
 
 h1 {
   text-wrap: balance;

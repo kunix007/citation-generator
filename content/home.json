@@ -135,48 +135,30 @@
     {
       "body": "The works-cited entry is the long line; the short form sits inside your sentence. The MLA citation generator at the top of this page builds the entry from one paste — it presets APA 7, MLA 9, Chicago and Harvard, and reads the DOI or ISBN record — but the in-text form is yours to write. An MLA in-text citation generator can supply that entry; it cannot write your sentence. In MLA 9 the short form is the surname and the page, no comma and no year: (Sandoval 46).",
       "id": "mla-in-text",
-      "items": [
-        {
-          "body": "Your sentence reads: Digitised collections changed how local historians work (Sandoval 46). The entry supplies the page; the sentence carries only the surname and that number.",
-          "title": "One author, page known"
-        },
-        {
-          "body": "Two authors share the parentheses: (Okafor and Lindqvist 214). Three or more take the first surname plus et al.: (Petrov et al. 12).",
-          "title": "Two or three authors"
-        },
-        {
-          "body": "If the sentence names them, the parentheses keep the page only: Okafor and Lindqvist measured the gain across 214 pages (214).",
-          "title": "The author named in the sentence"
-        },
-        {
-          "body": "Shorten the title to its first few words and quote it: (“Reading Habits” 205). The full title stands in the works-cited entry, alphabetised under R.",
-          "title": "No author in the record"
-        },
-        {
-          "body": "A web page has no page to give, so the short form is the surname alone: (Devereux). Two works by one author add a shortened title: (Morrison, “A Second Reading” 3).",
-          "title": "No page numbers"
-        }
-      ],
-      "layout": "points",
+      "table": {
+        "head": ["The case", "The in-text form", "The rule"],
+        "rows": [
+          ["One author, page known", "(Sandoval 46)", "Digitised collections changed how local historians work (Sandoval 46). The entry supplies the page; the sentence carries only the surname and that number."],
+          ["Two authors", "(Okafor and Lindqvist 214)", "Two authors share the parentheses."],
+          ["Three or more", "(Petrov et al. 12)", "The first surname plus et al. covers the rest."],
+          ["The author named in the sentence", "(214)", "If the sentence names them, the parentheses keep the page only: Okafor and Lindqvist measured the gain across 214 pages (214)."],
+          ["No author in the record", "(“Reading Habits” 205)", "Shorten the title to its first few words and quote it. The full title stands in the works-cited entry, alphabetised under R."],
+          ["No page numbers", "(Devereux) · (Morrison, “A Second Reading” 3)", "A web page has no page to give, so the short form is the surname alone. Two works by one author add a shortened title."]
+        ]
+      },
       "title": "MLA 9 in-text citations, worked"
     },
     {
       "body": "Build each entry with the tool at the top of this page — an MLA works cited generator, one line at a time — then assemble the list around three rules: the heading Works Cited sits centred on its own line, every entry follows the next double-spaced, and the whole list is alphabetical by the first element of each entry.",
       "id": "works-cited-list",
-      "steps": [
-        {
-          "body": "Surname first; a source with no author files under its title, ignoring a leading A, An or The. A number in a title is alphabetised as if spelled out, so 8 files under E.",
-          "title": "Order by the first element"
-        },
-        {
-          "body": "Keep those works alphabetical by title, and MLA 9 lets you replace each repeated name after the first with three hyphens: ———.",
-          "title": "Same author, several works"
-        },
-        {
-          "body": "In Word: Home → Paragraph → Indentation → Special → Hanging, 0.5 in. In Google Docs: Format → Lines & paragraph spacing → Indentation options → Hanging, 0.5 in. The tool returns plain text, so the indent is set here, not carried in the copy.",
-          "title": "Give every line a hanging indent"
-        }
-      ],
+      "table2": {
+        "head": ["The rule", "How it is applied"],
+        "rows": [
+          ["Order by the first element", "Surname first; a source with no author files under its title, ignoring a leading A, An or The. A number in a title is alphabetised as if spelled out, so 8 files under E."],
+          ["Same author, several works", "Keep those works alphabetical by title, and MLA 9 lets you replace each repeated name after the first with three hyphens: ———."],
+          ["Give every line a hanging indent", "In Word: Home → Paragraph → Indentation → Special → Hanging, 0.5 in. In Google Docs: Format → Lines & paragraph spacing → Indentation options → Hanging, 0.5 in. The tool returns plain text, so the indent is set here, not carried in the copy."]
+        ]
+      },
       "table": {
         "head": ["The list reads in this order", "Why"],
         "rows": [
@@ -207,33 +189,17 @@
     {
       "body": "No MLA format generator reads the sentence around the entry or the page it lands on, so the last check is yours. These are the slips graders flag first — build the line in the tool above, then run the list against your draft before you hand it in.",
       "id": "mla-mistakes",
-      "items": [
-        {
-          "body": "A quotation from anything with stable page numbers needs one in the parentheses: (Sandoval 46), never (Sandoval).",
-          "title": "Quoting without a page"
-        },
-        {
-          "body": "An article found through a database still cites the journal it appeared in, not the database that served it.",
-          "title": "The container left out"
-        },
-        {
-          "body": "Karen Abbott files under A for Abbott, not K for Karen — the surname is the alphabet.",
-          "title": "Alphabetised by first name"
-        },
-        {
-          "body": "Copied text arrives flush left; the indent is set in your word processor, with the steps above.",
-          "title": "The hanging indent lost on paste"
-        },
-        {
-          "body": "An APA habit — Sandoval, 2018 — puts the year where MLA 9 wants the title to come after the name.",
-          "title": "The year promoted to second element"
-        },
-        {
-          "body": "MLA 9 asks you to drop the https:// from web addresses: style.mla.org, not https://style.mla.org.",
-          "title": "The https:// left in the link"
-        }
-      ],
-      "layout": "points",
+      "table": {
+        "head": ["The slip graders flag", "The line that gets flagged"],
+        "rows": [
+          ["Quoting without a page", "A quotation from anything with stable page numbers needs one in the parentheses: (Sandoval 46), never (Sandoval)."],
+          ["The container left out", "An article found through a database still cites the journal it appeared in, not the database that served it."],
+          ["Alphabetised by first name", "Karen Abbott files under A for Abbott, not K for Karen — the surname is the alphabet."],
+          ["The hanging indent lost on paste", "Copied text arrives flush left; the indent is set in your word processor, with the steps above."],
+          ["The year promoted to second element", "An APA habit — Sandoval, 2018 — puts the year where MLA 9 wants the title to come after the name."],
+          ["The https:// left in the link", "MLA 9 asks you to drop the https:// from web addresses: style.mla.org, not https://style.mla.org."]
+        ]
+      },
       "title": "MLA 9 mistakes that cost marks"
     }
   ],

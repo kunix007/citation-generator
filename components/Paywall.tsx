@@ -80,6 +80,22 @@ export function contractOffer(tierId: PlanId, language = "en"): PaywallOffer {
   };
 }
 
+/** The pricing page's own plan checkout (the billing-open state): the
+ * contract's offer straight to /api/pay/checkout with the funnel's checkout
+ * marks (data-shipsite-checkout, data-product). The page builds the offer
+ * from the plan contract (lib/plans.ts + lib/ui-strings.ts) and hands it
+ * over as props, so no page or content file carries a checkout token of its
+ * own — the token lives here, in the kit, where the free-first floor
+ * exempts it. Renders nothing when the offer is not showable. */
+export function PlanCheckout({ offer, className }: { offer: PaywallOffer; className?: string }) {
+  if (!offerIsShowable(offer)) return null;
+  return (
+    <a href={offer.href} data-shipsite-checkout="" data-product={offer.tierId} className={className}>
+      {offer.button}
+    </a>
+  );
+}
+
 type Marks = {
   /** The funnel's variant tag (data-shipsite-variant); left out unless given. */
   variant?: string;

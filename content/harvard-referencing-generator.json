@@ -18,7 +18,7 @@
     {
       "id": "tool",
       "title": "The generator, set to Harvard",
-      "body": "Paste a URL, DOI, ISBN or the title of a book, journal article or website into the box, and this Harvard referencing generator looks up the bibliographic data where it can and hands you the formatted reference-list entry, ready to copy. Fields it can't verify are left visibly empty rather than guessed quietly, and the style is preset to Harvard, so nothing to switch. It runs in your browser: no sign-up, no ads, and as many references as your assignment needs."
+      "body": "This Harvard referencing generator looks up the bibliographic data where it can and hands you the formatted reference-list entry, ready to copy. Fields it can't verify are left visibly empty rather than guessed quietly, and the style is preset to Harvard, so nothing to switch. It runs in your browser: no sign-up, no ads, and as many references as your assignment needs."
     },
     {
       "id": "format-basics",
@@ -93,7 +93,7 @@
     {
       "id": "get-started",
       "title": "Generate your Harvard reference",
-      "body": "Scroll back to the tool at the top of the page, paste your source, and generate your Harvard reference. Saved libraries that follow you between devices and file exports are part of the paid plans, described on the [pricing](/pricing/) page — everything on this page works free, in your browser, right now."
+      "body": "Scroll back to the tool at the top of the page and generate your Harvard reference. Saved libraries that follow you between devices and file exports are part of the paid plans, described on the [pricing](/pricing/) page — everything on this page works free, in your browser, right now."
     }
   ],
   "faq": [

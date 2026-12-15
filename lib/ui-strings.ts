@@ -20,9 +20,10 @@ const primary = {
   // The page's closing line names what the tool does, in the tool's own words,
   // so the closing action reads as the same action as the tool's own button.
   closingLine: "One tool for every style: come back here for the next reference.",
-  // The closing link itself carries the tool's own verb ("paste … and format"),
-  // so it reads as the same action as the tool's button, not a new offer.
-  closingAction: "Paste a DOI, ISBN, or title and format the reference",
+  // The closing link carries the tool's own verb ("format the reference"),
+  // so it reads as the same action as the tool's button, not a new offer;
+  // the paste-what claim itself is said once, in the page's hero (A15).
+  closingAction: "Back to the tool and format the reference",
   formatting: "Formatting the reference",
   progressLabel: "Formatting progress",
   referenceLabel: "Reference",

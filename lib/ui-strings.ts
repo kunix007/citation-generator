@@ -19,7 +19,7 @@ const primary = {
   startFormat: "Format reference",
   // The page's closing line names what the tool does, in the tool's own words,
   // so the closing action reads as the same action as the tool's own button.
-  closingLine: "Back to the tool: paste a DOI, ISBN, or title, choose APA 7, MLA 9, Chicago, or Harvard, and format the reference.",
+  closingLine: "One tool for every style: come back here for the next reference.",
   // The closing link itself carries the tool's own verb ("paste … and format"),
   // so it reads as the same action as the tool's button, not a new offer.
   closingAction: "Paste a DOI, ISBN, or title and format the reference",

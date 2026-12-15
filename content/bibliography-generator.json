@@ -18,7 +18,7 @@
     {
       "id": "tool",
       "title": "The builder, ready on this page",
-      "body": "The generator below is the site's citation tool set to bibliography mode. Work through your sources one at a time — paste a URL, DOI or ISBN, or type the title if that's all you have — and each finished entry joins the list on the spot. The list assembles, sorts and de-duplicates itself as it grows, entirely inside this browser tab: nothing to install, nothing running anywhere but this page.",
+      "body": "The generator below is the site's citation tool set to bibliography mode. Work through your sources one at a time — paste a URL, DOI or ISBN, or type the title if that's all you have — and each finished entry joins the list on the spot. Everything happens entirely inside this browser tab: nothing to install, nothing running anywhere but this page.",
       "table": {
         "head": ["Source", "What to paste"],
         "rows": [

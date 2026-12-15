@@ -12,6 +12,7 @@ export function ApaCitationGeneratorPage() {
   const copy = page as {
     h1: string;
     heroText?: string;
+    lastUpdated?: string;
     sections: PageSection[];
     faq?: { question: string; answer: string }[];
   };
@@ -35,6 +36,18 @@ export function ApaCitationGeneratorPage() {
           </section>
           <div className="lede-col">
             {copy.heroText ? <p className="lede">{copy.heroText}</p> : null}
+            {copy.lastUpdated ? (
+              <p className="updated">
+                Last updated:{" "}
+                <time dateTime={copy.lastUpdated}>
+                  {new Date(`${copy.lastUpdated}T00:00:00`).toLocaleDateString("en-GB", {
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric",
+                  })}
+                </time>
+              </p>
+            ) : null}
           </div>
         </div>
         {sections.map(renderSection)}

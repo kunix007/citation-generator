@@ -3,6 +3,7 @@
   "description": "Generate APA 7th edition citations for books, journal articles and websites. Auto-fill by DOI, ISBN or URL, copy formatted references — free, no sign-in.",
   "h1": "APA Citation Generator (7th Edition)",
   "heroText": "Paste a DOI, ISBN or URL and get a finished APA 7 entry — no sign-in, no ads. The generator below is already set to APA 7th edition.",
+  "lastUpdated": "2026-12-11",
   "ctas": [
     {
       "label": "Generate your APA citation",
@@ -109,7 +110,22 @@
     {
       "id": "other-styles",
       "title": "If your brief names another style",
-      "body": "APA 7 is one of four styles the tool speaks — MLA 9, Chicago and Harvard are handled by the same generator on the [homepage](/), and an entry you've already pasted re-formats to the new style without retyping. For this page's job, generate your APA citation in the tool above and paste it into your list. If the rest of your paper is cited in Harvard, the [Harvard referencing generator](/harvard-referencing-generator/) is the same tool preset to that style, with Harvard's rules and examples. Working from a journal article instead? The [journal article guide](/cite-a-journal-article/) shows the entry in all four styles, built from the article's DOI."
+      "body": "APA 7 is one of four styles the tool speaks. This page's job is the APA entry: generate it in the tool above and paste it into your reference list.",
+      "layout": "points",
+      "items": [
+        {
+          "title": "The other three styles",
+          "body": "MLA 9, Chicago and Harvard are handled by the same generator on the [homepage](/), and an entry you've already pasted re-formats to the new style without retyping."
+        },
+        {
+          "title": "If the rest of your paper is cited in Harvard",
+          "body": "The [Harvard referencing generator](/harvard-referencing-generator/) is the same tool preset to that style, with Harvard's rules and examples."
+        },
+        {
+          "title": "Working from a journal article",
+          "body": "The [journal article guide](/cite-a-journal-article/) shows the entry in all four styles, built from the article's DOI."
+        }
+      ]
     }
   ],
   "faq": [

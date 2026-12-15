@@ -167,6 +167,7 @@ button.quiet {
 .site-footer a { text-decoration: none; }
 .foot-note { font-size: 0.9rem; opacity: 0.85; }
 .extra-fields { display: grid; gap: 10px; margin: 8px 0 12px; background: var(--surface); color: var(--ink); border-radius: var(--radius); padding: 2px; }
+.extra-fields label.field > span { color: var(--ink); background: var(--surface); }
 .more-options { margin: 2px 0 12px; }
 .more-options summary { cursor: pointer; color: var(--ink); opacity: 0.85; width: fit-content; text-decoration: underline; text-underline-offset: 3px; }
 .price-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }

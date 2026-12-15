@@ -1,6 +1,7 @@
 {
   "title": "Free Bibliography Generator — APA 7, MLA 9, Chicago, Harvard",
   "description": "Build a complete bibliography from books, journal articles and websites in APA 7, MLA 9, Chicago or Harvard. Free, no sign-up, copy or export the finished list.",
+  "lastUpdated": "2026-12-14",
   "h1": "Free Bibliography Generator",
   "heroText": "Add sources one by one — paste a URL, DOI, ISBN or the title — and the full bibliography assembles, sorts and de-duplicates itself in this browser tab, in APA 7, MLA 9, Chicago or Harvard.",
   "ctas": [
@@ -74,7 +75,29 @@
     {
       "id": "bibliography-vs-works-cited",
       "title": "Bibliography, works cited or reference list?",
-      "body": "The three names don't all mean the same page. A bibliography lists everything you consulted — sources that shaped your thinking even if you never cited them in the text. A works-cited list, MLA's term, and a reference list, APA's, list only the sources your citations actually point to. Chicago's notes-bibliography system expects a bibliography; MLA papers end with Works Cited; APA papers with a reference list. Your assignment's wording decides: when a brief says \"bibliography\", it normally means the wider list — everything consulted. If a single APA reference list is all you need, the [APA citation generator](/apa-citation-generator/) formats that page on its own. Whichever list your paper ends with, build it in the tool above — add your sources and copy the finished page. If your brief asks for Harvard referencing instead, the [Harvard referencing generator](/harvard-referencing-generator/) builds the same list in that style. Citing a single book by its ISBN or title? The [cite a book page](/cite-a-book/) formats that one entry in all four styles at once."
+      "body": "The three names don't all mean the same page. Your assignment's wording decides: when a brief says \"bibliography\", it normally means the wider list — everything consulted. Whichever list your paper ends with, build it in the tool above — add your sources and copy the finished page.",
+      "table": {
+        "head": ["Name", "What it lists"],
+        "rows": [
+          ["Bibliography", "Everything you consulted — sources that shaped your thinking even if you never cited them in the text. Chicago's notes-bibliography system expects one."],
+          ["Works cited (MLA)", "Only the sources your citations actually point to; MLA papers end with Works Cited."],
+          ["Reference list (APA)", "Only the sources your citations actually point to; APA papers end with a reference list."]
+        ]
+      },
+      "items": [
+        {
+          "title": "Only a single APA reference list?",
+          "body": "The [APA citation generator](/apa-citation-generator/) formats that page on its own."
+        },
+        {
+          "title": "Your brief asks for Harvard referencing instead?",
+          "body": "The [Harvard referencing generator](/harvard-referencing-generator/) builds the same list in that style."
+        },
+        {
+          "title": "Citing a single book by its ISBN or title?",
+          "body": "The [cite a book page](/cite-a-book/) formats that one entry in all four styles at once."
+        }
+      ]
     }
   ],
   "faq": [

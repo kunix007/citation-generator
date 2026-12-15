@@ -111,21 +111,14 @@
       "id": "other-styles",
       "title": "If your brief names another style",
       "body": "APA 7 is one of four styles the tool speaks. This page's job is the APA entry: generate it in the tool above and paste it into your reference list.",
-      "layout": "points",
-      "items": [
-        {
-          "title": "The other three styles",
-          "body": "MLA 9, Chicago and Harvard are handled by the same generator on the [homepage](/), and an entry you've already pasted re-formats to the new style without retyping."
-        },
-        {
-          "title": "If the rest of your paper is cited in Harvard",
-          "body": "The [Harvard referencing generator](/harvard-referencing-generator/) is the same tool preset to that style, with Harvard's rules and examples."
-        },
-        {
-          "title": "Working from a journal article",
-          "body": "The [journal article guide](/cite-a-journal-article/) shows the entry in all four styles, built from the article's DOI."
-        }
-      ]
+      "table": {
+        "head": ["Your situation", "Where to go"],
+        "rows": [
+          ["The other three styles", "MLA 9, Chicago and Harvard are handled by the same generator on the [homepage](/), and an entry you've already pasted re-formats to the new style without retyping."],
+          ["The rest of your paper is cited in Harvard", "The [Harvard referencing generator](/harvard-referencing-generator/) is the same tool preset to that style, with Harvard's rules and examples."],
+          ["Working from a journal article", "The [journal article guide](/cite-a-journal-article/) shows the entry in all four styles, built from the article's DOI."]
+        ]
+      }
     }
   ],
   "faq": [

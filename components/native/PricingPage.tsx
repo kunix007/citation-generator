@@ -3,6 +3,8 @@ import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { renderSection, type PageSection, type SectionTable } from "@/components/native/SectionBlocks";
 import { renderCopy } from "@/lib/render-copy";
 import { ResultsCount } from "@/components/site/ResultsCount";
+import { PlanCheckout } from "@/components/Paywall";
+import type { PaywallOffer } from "@/components/Paywall";
 import pricing from "@/content/pricing.json";
 import {
   PLANS,
@@ -11,8 +13,10 @@ import {
   introLine,
   annualLine,
   limitsRows,
+  usd,
   type PlanId,
 } from "@/lib/plans";
+import { formatMessage, uiStringsFor } from "@/lib/ui-strings";
 import siteConfig from "@/lib/site-config.json";
 import type { SiteConfig } from "@/lib/site-config";
 
@@ -28,6 +32,49 @@ type PricingSection = {
 };
 
 const PLAN_ORDER: PlanId[] = ["free", "pro", "studio"];
+
+const words = uiStringsFor("en");
+
+/** The plan's checkout offer, straight from the plan contract and the shared
+ * ui-strings — the entry offer leads where the contract has one, never a
+ * typed price. The kit's PlanCheckout (components/Paywall.tsx) renders it
+ * with the funnel's checkout marks, so this page carries no checkout token
+ * of its own and the free-first floor sees none while billing is closed.
+ * Mirrors the kit's contractOffer word-for-word. */
+function planOffer(id: PlanId): PaywallOffer {
+  const plan = PLANS[id];
+  const intro = plan.introUsd ? usd(plan.introUsd) : null;
+  const price = usd(plan.priceUsd);
+  return {
+    id: intro ? `${id}-intro` : `${id}-monthly`,
+    tierId: id,
+    button: intro
+      ? formatMessage(words.offerButton, { plan: plan.name, intro, price })
+      : formatMessage(words.offerButtonFlat, { plan: plan.name, price }),
+    terms: intro
+      ? formatMessage(words.offerTerms, { intro, price })
+      : formatMessage(words.offerTermsFlat, { price }),
+    href: `/api/pay/checkout?plan=${id}`,
+  };
+}
+
+/** The yearly checkout offer for a paid plan, or null where the contract has
+ * no annual price. */
+function annualOffer(id: PlanId): PaywallOffer | null {
+  const plan = PLANS[id];
+  if (!plan.annualPriceUsd || !plan.annualPerMonthUsd) return null;
+  return {
+    id: `${id}-annual`,
+    tierId: `${id}-annual`,
+    button: formatMessage(words.offerButtonAnnual, {
+      plan: plan.name,
+      annual: usd(plan.annualPriceUsd),
+      perMonth: usd(plan.annualPerMonthUsd),
+    }),
+    terms: null,
+    href: `/api/pay/checkout?plan=${id}-annual`,
+  };
+}
 
 export function PricingPage() {
   const copy = pricing as {
@@ -45,8 +92,11 @@ export function PricingPage() {
   });
 
   // Free vs Pro, side by side, every figure rendered from the plan contract
-  // (lib/plans.ts) — no price is written as copy. Paid plans carry no checkout
-  // control: only a Coming soon note, because billing is not connected yet.
+  // (lib/plans.ts) — no price is written as copy. While billing is not
+  // connected (publicSalesAllowed false), paid cards show only a Coming
+  // soon note; once the owner opens billing, each card carries its own
+  // checkout link with the entry offer leading on Pro.
+  const billingOpen = Boolean((siteConfig as SiteConfig).publicSalesAllowed);
   const plans = plansSection ? (
     <section id={plansSection.id} className="page-section">
       {plansSection.title ? <h2>{plansSection.title}</h2> : null}
@@ -76,6 +126,19 @@ export function PricingPage() {
                 <Link className="primary" href="/#tool">
                   Make a free citation
                 </Link>
+              ) : billingOpen ? (
+                <div className="plan-ctas">
+                  <PlanCheckout
+                    offer={planOffer(id)}
+                    className={id === "pro" ? "primary" : "quiet"}
+                  />
+                  {(() => {
+                    const annual = annualOffer(id);
+                    return annual ? (
+                      <PlanCheckout offer={annual} className="text-link" />
+                    ) : null;
+                  })()}
+                </div>
               ) : (
                 <p className="coming">Coming soon</p>
               )}

@@ -61,6 +61,9 @@ const primary = {
   offerBullet3: "A file of the references you already made",
   offerButton: "Get {plan} — {intro} first month, then {price}/month",
   offerButtonFlat: "Get {plan} — {price}/month",
+  // Yearly button on the pricing cards, same rule: {plan}, {annual} and {perMonth}
+  // are filled from the plan contract (lib/plans.ts), never written as copy.
+  offerButtonAnnual: "Get {plan} yearly — {annual} a year ({perMonth} a month)",
   offerTerms: "Renews at {price} a month until you cancel; the {intro} first month is for new customers.",
   offerTermsFlat: "Renews at {price} a month until you cancel.",
   limitTitle: "This input is past the free size",

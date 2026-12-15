@@ -11,6 +11,7 @@
   --font: "Source Sans 3", "Segoe UI", sans-serif;
   --display: "Fraunces", Georgia, serif;
   --radius: 10px;
+  --space-section: 44px;
 }
 
 * { box-sizing: border-box; }
@@ -196,7 +197,7 @@ ul.faq { padding-left: 0; }
   background-repeat: no-repeat;
   background-size: 12px 8px;
 }
-.page-section, .closing, .legal, .price-wrap { padding: 44px 20px 40px; }
+.page-section, .closing, .legal, .price-wrap { padding: var(--space-section) 20px 40px; }
 .cards li strong, .steps li strong, .points li strong { display: block; margin-bottom: 4px; }
 .points { list-style: none; margin: 0; padding: 0; }
 .points li { padding: 10px 0; border-bottom: 1px solid var(--line); }
@@ -247,7 +248,7 @@ ul.faq { padding-left: 0; }
   background-repeat: no-repeat;
   background-size: 12px 8px;
 }
-.page-section, .closing, .legal, .price-wrap { padding: 44px 20px; }
+.page-section, .closing, .legal, .price-wrap { padding: var(--space-section) 20px; }
 .cards li strong, .steps li strong, .points li strong { display: block; margin-bottom: 4px; }
 .points { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .points li { padding: 10px 0; border-bottom: 1px solid var(--line, rgba(255, 255, 255, 0.25)); }
@@ -302,14 +303,18 @@ h1 {
 }
 
 .tool-note {
-  max-width: 680px;
+  max-width: 65ch;
   margin-inline: auto;
   text-wrap: pretty;
 }
 
 .tool-demo {
   max-width: 680px;
-  margin: 8px auto 0;
+  margin: 0 auto;
+  /* Same section rhythm as the .page-section blocks around it: the boundary
+     above and below is one --space-section from each neighbour, not this
+     block's own one-sided margin (44px against their 88px). */
+  padding: var(--space-section) 0;
   display: flex;
   flex-direction: column;
   align-items: center;

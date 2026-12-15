@@ -114,7 +114,7 @@ export function PricingPage() {
             h1 shares their left edge. */}
         <header className="price-head">
           <h1>{copy.h1}</h1>
-          {copy.heroText ? <p>{renderCopy(copy.heroText)}</p> : null}
+          {copy.heroText ? <p className="lede">{renderCopy(copy.heroText)}</p> : null}
           {copy.lastUpdated ? (
             <p className="updated">
               Last updated:{" "}

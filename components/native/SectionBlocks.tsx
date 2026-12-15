@@ -10,9 +10,45 @@ export type PageSection = {
   items?: SectionItem[];
   steps?: SectionItem[];
   table?: SectionTable;
+  table2?: SectionTable;
   layout?: "cards" | "points";
   media?: SectionMedia;
 };
+
+function renderTable(table: SectionTable) {
+  return (
+    <div className="ss-scroll">
+      <table className="copy-table">
+        {table.head ? (
+          <thead>
+            <tr>
+              {table.head.map((head) => (
+                <th key={head} scope="col">
+                  {head}
+                </th>
+              ))}
+            </tr>
+          </thead>
+        ) : null}
+        <tbody>
+          {table.rows?.map((row) => (
+            <tr key={row[0]}>
+              {row.map((cell, i) =>
+                i === 0 ? (
+                  <th key={i} scope="row">
+                    {renderCopy(cell)}
+                  </th>
+                ) : (
+                  <td key={i}>{renderCopy(cell)}</td>
+                ),
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
 
 // Shared renderer for the content sections both native pages serve: body, an
 // optional figure, the how-it-works steps, a scannable table, and items as
@@ -41,38 +77,8 @@ export function renderSection(section: PageSection) {
           ))}
         </ol>
       ) : null}
-      {section.table ? (
-        <div className="ss-scroll">
-          <table className="copy-table">
-            {section.table.head ? (
-              <thead>
-                <tr>
-                  {section.table.head.map((head) => (
-                    <th key={head} scope="col">
-                      {head}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-            ) : null}
-            <tbody>
-              {section.table.rows?.map((row) => (
-                <tr key={row[0]}>
-                  {row.map((cell, i) =>
-                    i === 0 ? (
-                      <th key={i} scope="row">
-                        {renderCopy(cell)}
-                      </th>
-                    ) : (
-                      <td key={i}>{renderCopy(cell)}</td>
-                    ),
-                  )}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      ) : null}
+      {section.table ? renderTable(section.table) : null}
+      {section.table2 ? renderTable(section.table2) : null}
       {section.items?.length ? (
         section.layout === "points" ? (
           <ul className="points">

@@ -54,10 +54,10 @@ a { color: inherit; }
 .first {
   max-width: var(--container);
   margin: 0 auto;
-  padding: 40px 20px 36px;
+  padding: 16px 20px 36px;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 24px;
+  gap: 16px;
   align-items: start;
 }
 .first .lede-col { text-align: center; }

@@ -49,7 +49,7 @@
     {
       "id": "examples",
       "title": "APA 7 examples: reference list and in-text",
-      "body": "These are real entries in APA 7th edition form, with the hanging indent your list needs — first line flush left, the rest indented — and the matching in-text citation beside each. Copy the shape, not the content. Working from one book on your desk? The [cite a book page](/cite-a-book/) is this generator set for books: paste an ISBN or a title and get the entry in all four styles at once.",
+      "body": "These are real entries in APA 7th edition form, with the hanging indent your list needs — first line flush left, the rest indented — and the matching in-text citation beside each. Copy the shape, not the content. Working from one book on your desk? The [cite a book page](/cite-a-book/) is this generator set for books: paste an ISBN or a title and get the entry in all four styles at once. Working from a webpage? The [cite a website page](/cite-a-website/) is this generator set for webpages: paste the URL and get the APA 7 reference with its in-text citation.",
       "table": {
         "head": ["Source", "The entry", "In-text"],
         "rows": [

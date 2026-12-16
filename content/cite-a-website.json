@@ -1,0 +1,81 @@
+{
+  "title": "How to Cite a Website APA — Free URL Generator",
+  "description": "Paste a URL to get an APA 7 website reference and in-text citation free, no sign-up, with clear flags when the author or date is missing.",
+  "h1": "Cite a Website in APA 7",
+  "heroText": "Paste the URL of the page you actually read and get its APA 7 reference plus the matching in-text citation — no sign-in, no ads. Whatever the fetch can't find, the tool flags for you to check rather than guessing.",
+  "ctas": [
+    {
+      "label": "Cite your webpage",
+      "href": "/cite-a-website/#tool",
+      "primary": true
+    },
+    {
+      "label": "Other source types: the full APA generator",
+      "href": "/apa-citation-generator/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Paste the URL, get the entry",
+      "body": "The generator below is set to APA 7 with the source type already on webpage, so the only thing it asks of you is the page's address. Paste the URL and the page is fetched: the reference entry and its author–date in-text citation are built here in your browser and ready to copy. If the fetch can't find the author, the date, or the title, that field is flagged visibly instead of being filled with a guess — you decide what belongs there."
+    },
+    {
+      "id": "examples",
+      "title": "What a finished webpage entry looks like",
+      "body": "A real webpage, in full APA 7 form — the reference entry with the hanging indent your list needs, and the in-text citation that goes beside the sentence you're supporting. Check the shape against your own result."
+    },
+    {
+      "id": "no-author",
+      "title": "When the author is missing",
+      "body": "APA 7's fix is to move the title into the author position, followed by the site name. The in-text citation then uses a shortened version of the title in quotation marks. Before accepting that the page really has no author, scroll to the bottom for a copyright line or an \"about us\" link — many pages name an organisation as author, and that organisation is the author."
+    },
+    {
+      "id": "no-date",
+      "title": "When the date is missing",
+      "body": "APA 7 writes (n.d.) — no date — in the reference and again in the in-text citation. Check the page itself before settling for it: many pages carry a \"last updated\" line or a copyright year that the page's metadata hides, and a date found there goes in the entry where (n.d.) would have been."
+    },
+    {
+      "id": "page-or-site",
+      "title": "A webpage or a whole website?",
+      "body": "In most cases APA 7 cites the specific page you read, not the site as a whole — a whole website is usually too broad to stand behind one claim. Cite the site's landing page instead only when the site itself is the thing you're discussing, as when you refer to a project or organisation through its homepage. The entry then changes shape: the site's name moves into the title position where a page title would be, and no separate site name follows it. The URL you paste tells the tool which of the two you have, so paste the address of the page that actually carries your evidence."
+    },
+    {
+      "id": "checklist",
+      "title": "Five fields to check before you copy",
+      "body": "The fetch fills what the page's data carries; the rest is yours, because only you can see the page as its authors wrote it."
+    },
+    {
+      "id": "mistakes",
+      "title": "Website citation mistakes the tool catches",
+      "body": "These are the errors that turn a webpage entry wrong in ways markers notice. Each is a case the generator is built to flag before the entry reaches your reference list."
+    },
+    {
+      "id": "cite-yours",
+      "title": "Now cite the page you read",
+      "body": "You've seen the formats, the two missing-field cases and the mistakes worth avoiding — the rest is one paste. Scroll to the generator at the top of the page, paste your URL, and cite your webpage: the reference and in-text citation appear in this browser, with any gap flagged for your eye. Working through a whole reference list? Books and journal articles are the same generator set to their sources on the [cite a book page](/cite-a-book/) and the [journal article guide](/cite-a-journal-article/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What if the page has no author and no date?",
+      "answer": "Both fixes stack: the title moves into the author position, (n.d.) takes the date slot, and the in-text citation combines them — for the example above, (\"Why Pollinators Matter,\" n.d.). It reads oddly but it's the correct form, and the tool produces it with both gaps flagged."
+    },
+    {
+      "question": "When is a retrieval date actually required?",
+      "answer": "Only for content built to change over time and not designed to be archived — a live feed, a continuously updating dashboard, a profile whose contents shift. Then the entry reads: Retrieved [Month Day, Year], from [URL]. For a normal article or report page, skip it; the URL alone is the APA 7 form."
+    },
+    {
+      "question": "How is my URL fetched, and what does the tool see?",
+      "answer": "The generator fetches the public page at the address you pasted to read its title, author and date data, then builds the entry in your browser. It doesn't fetch pages behind a log-in or paywall, and you don't sign in to anything here — what you format stays in this tab until you copy it out."
+    },
+    {
+      "question": "How do I cite a direct quote from a webpage, which has no page numbers?",
+      "answer": "Point to where the quote sits instead: a paragraph or section heading. (Fletcher, 2024, para. 3) for an unnumbered page, or (Fletcher, 2024, \"Why Pollinators Matter,\" para. 3) when you want to name the section heading."
+    },
+    {
+      "question": "Does APA 7 still use \"Retrieved from\" before the URL?",
+      "answer": "No — the 7th edition dropped it. The URL now ends the entry plainly, as in the examples above. An entry that says \"Retrieved from\" was built on an older template and should be re-formatted."
+    }
+  ]
+}

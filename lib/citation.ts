@@ -265,3 +265,56 @@ export async function lookupIsbn(isbn: string): Promise<Work> {
     type: "book",
   };
 }
+
+/** The parenthetical in-text form. APA 7, MLA 9 and Harvard author–date;
+ * Chicago notes–bibliography cites in notes, so the caller omits it there. */
+function shortTitle(title: string): string {
+  return title.split(/\s+/).slice(0, 4).join(" ").replace(/[,.;:!?]+$/, "") || GAP.title;
+}
+
+export function formatInText(style: StyleId, work: Work): string {
+  const year = work.year || "n.d.";
+  const title = work.title || GAP.title;
+  const family = (name: string) => familyGiven(name).family;
+  if (!work.authors.length) {
+    // APA 7 and MLA 9 move the title into the author slot when the page names no author.
+    if (style === "mla9") return `("${shortTitle(title)}")`;
+    return `("${shortTitle(title)}," ${year})`;
+  }
+  const first = family(work.authors[0]);
+  if (style === "mla9") return `(${first})`;
+  if (style === "apa7") {
+    if (work.authors.length > 2) return `(${first} et al., ${year})`;
+    const second = work.authors.length === 2 ? ` & ${family(work.authors[1])}` : "";
+    return `(${first}${second}, ${year})`;
+  }
+  if (style === "harvard") {
+    if (work.authors.length > 3) return `(${first} et al., ${year})`;
+    const second = work.authors.length === 2 ? ` and ${family(work.authors[1])}` : "";
+    return `(${first}${second}, ${year})`;
+  }
+  // Chicago author–date form, for lists kept in the author–date variant.
+  if (work.authors.length > 2) return `(${first} et al. ${year})`;
+  const second = work.authors.length === 2 ? ` and ${family(work.authors[1])}` : "";
+  return `(${first}${second} ${year})`;
+}
+
+type WebpageMeta = { authors?: string[]; year?: string; title?: string; siteName?: string; url?: string };
+
+/** A bare web address: the site's own /api/cite/webpage lookup fills what
+ * the page's <meta> tags carry; the rest stays flagged, never invented. */
+export async function lookupWebpage(url: string): Promise<Work> {
+  const res = await fetch(`/api/cite/webpage?url=${encodeURIComponent(url)}`);
+  if (!res.ok) throw new Error("webpage");
+  const data = (await res.json()) as { ok?: boolean; work?: WebpageMeta };
+  if (!data.ok || !data.work) throw new Error("webpage");
+  return {
+    ...emptyWork(),
+    authors: data.work.authors || [],
+    year: data.work.year || "",
+    title: data.work.title || "",
+    source: data.work.siteName || "",
+    url: data.work.url || url,
+    type: "web",
+  };
+}

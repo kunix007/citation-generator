@@ -38,6 +38,10 @@ export function CiteAJournalArticlePage() {
           {/* The site's citation engine, this page's own tool anchor. */}
           <section id="tool" className="tool-section">
             <CitationTool t={t} />
+            <p className="tool-note">
+              Citing a webpage instead of a journal article? Use the{" "}
+              <a href="/cite-a-website/">Cite a website in APA 7</a> preset — paste the URL.
+            </p>
           </section>
         </div>
         {copy.sections.map(renderSection)}

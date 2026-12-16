@@ -33,6 +33,11 @@ export function ApaCitationGeneratorPage() {
               <h2 className="tool-after-title">{toolSection.title}</h2>
             ) : null}
             {toolSection?.body ? <p className="tool-note">{renderCopy(toolSection.body)}</p> : null}
+            <p className="tool-note">
+              Citing one webpage in particular? Use the{" "}
+              <a href="/cite-a-website/">Cite a website in APA 7</a> preset: paste the URL and get
+              the reference plus its in-text citation.
+            </p>
           </section>
           <div className="lede-col">
             {copy.heroText ? <p className="lede">{copy.heroText}</p> : null}

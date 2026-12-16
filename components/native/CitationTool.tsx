@@ -6,12 +6,14 @@ import {
   type StyleId,
   type Work,
   emptyWork,
+  formatInText,
   formatReference,
   looksLikeDoi,
   looksLikeIsbn,
   looksLikeUrl,
   lookupDoi,
   lookupIsbn,
+  lookupWebpage,
   mergeManual,
   toBibTeX,
 } from "@/lib/citation";
@@ -24,9 +26,26 @@ const STYLES: { value: StyleId; label: string }[] = [
   { value: "harvard", label: "Harvard" },
 ];
 
-type Props = { t: UiStrings; id?: string; defaultStyle?: StyleId };
+type Props = {
+  t: UiStrings;
+  id?: string;
+  defaultStyle?: StyleId;
+  /** Page preset: what the entry field asks for, and the sample it offers. */
+  entryLabel?: string;
+  entryPlaceholder?: string;
+  sample?: string;
+  sampleCredit?: string;
+};
 
-export function CitationTool({ t, id = "tool", defaultStyle = "apa7" }: Props) {
+export function CitationTool({
+  t,
+  id = "tool",
+  defaultStyle = "apa7",
+  entryLabel,
+  entryPlaceholder,
+  sample,
+  sampleCredit,
+}: Props) {
   const [style, setStyle] = useState<StyleId>(defaultStyle);
   const [entry, setEntry] = useState("");
   const [author, setAuthor] = useState("");
@@ -69,30 +88,28 @@ export function CitationTool({ t, id = "tool", defaultStyle = "apa7" }: Props) {
     const timer = window.setInterval(() => setProgress((p) => Math.min(90, p + 8)), 120);
     try {
       let base = emptyWork();
+      let lookup = "manual";
       const doi = looksLikeDoi(entry);
       const isbn = looksLikeIsbn(entry);
       if (doi) {
         base = await lookupDoi(doi);
         base.doi = doi;
+        lookup = "doi";
       } else if (isbn && !/[a-zA-Z]{3,}/.test(entry)) {
         base = await lookupIsbn(isbn);
+        lookup = "isbn";
       } else {
-        // Measurement (owner-accounts.md "Events"): the free plan's URL
-        // autofetch allowance is 0 (free-first launch), so a bare web
-        // address cannot be fetched and falls through to the manual
-        // fallback. Record the limit hit with its reason — this is the
-        // moment a paid plan would offer the upgrade.
         const url = looksLikeUrl(entry);
         if (url) {
-          trackEvent("url_fetch_limit", {
-            tool: "citation-entry",
-            plan: "free",
-            reason: "free_plan_url_fetches_exhausted",
-            lookup: "url",
-          });
+          // A bare web address: the site's own public-metadata lookup fills
+          // what the page's <meta> tags carry; the rest stays flagged (GAP),
+          // never invented. Free-first: no plan gate on this route.
+          base = await lookupWebpage(url);
+          lookup = "url";
+        } else {
+          base.title = title.trim() || entry.trim();
+          base.type = "unknown";
         }
-        base.title = title.trim() || entry.trim();
-        base.type = "unknown";
       }
       const merged = mergeManual(base, manual);
       if (!merged.title) merged.title = entry.trim();
@@ -100,7 +117,7 @@ export function CitationTool({ t, id = "tool", defaultStyle = "apa7" }: Props) {
       setWork(merged);
       setReference(text);
       setProgress(100);
-      trackEvent("task_complete", { tool: "citation-entry", style, lookup: doi ? "doi" : isbn ? "isbn" : "manual" });
+      trackEvent("task_complete", { tool: "citation-entry", style, lookup });
       setState("success");
     } catch {
       const merged = mergeManual(emptyWork(), {
@@ -171,13 +188,13 @@ export function CitationTool({ t, id = "tool", defaultStyle = "apa7" }: Props) {
         </select>
       </label>
       <label className="field" htmlFor="cg-entry">
-        <span>{t.entryLabel}</span>
+        <span>{entryLabel ?? t.entryLabel}</span>
         <input
           id="cg-entry"
           data-tool-input="cg-entry"
           data-input="cg-entry"
           value={entry}
-          placeholder={t.entryPlaceholder}
+          placeholder={entryPlaceholder ?? t.entryPlaceholder}
           onChange={(e) => setEntry(e.target.value)}
           autoComplete="off"
         />
@@ -227,6 +244,14 @@ export function CitationTool({ t, id = "tool", defaultStyle = "apa7" }: Props) {
       {state === "success" && reference ? (
         <div className="result" data-tool-output data-state="success">
           <p className="hanging">{reference}</p>
+          {style !== "chicago" && work ? (
+            <>
+              <p className="hint">{t.inTextLabel}</p>
+              <p className="hanging" data-in-text>
+                {formatInText(style, work)}
+              </p>
+            </>
+          ) : null}
           <p className="hint">{t.missingMarked}</p>
           <div className="result-actions">
             <button type="button" className="quiet" onClick={() => void copy()} data-action="copy">
@@ -251,7 +276,7 @@ export function CitationTool({ t, id = "tool", defaultStyle = "apa7" }: Props) {
           className="text-link example-link"
           data-shipsite-example=""
           onClick={() => {
-            setEntry("10.1038/s41586-020-2649-2");
+            setEntry(sample ?? "10.1038/s41586-020-2649-2");
             setAuthor("");
             setYear("");
             setTitle("");
@@ -263,7 +288,7 @@ export function CitationTool({ t, id = "tool", defaultStyle = "apa7" }: Props) {
           {t.tryExample}
         </button>
         <p className="hint" data-shipsite-example-credit="">
-          {t.exampleCredit}
+          {sampleCredit ?? t.exampleCredit}
         </p>
       </div>
     </>

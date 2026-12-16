@@ -295,6 +295,17 @@
       "navLabel": "Cite a journal article",
       "lastModified": "2026-12-14",
       "canonical": "/cite-a-journal-article/"
+    },
+    {
+      "path": "/cite-a-website/",
+      "contentKey": "cite-a-website",
+      "role": "tool_variant",
+      "title": "How to Cite a Website APA — Free URL Generator",
+      "description": "Paste a URL to get an APA 7 website reference and in-text citation free, no sign-up, with clear flags when the author or date is missing.",
+      "index": true,
+      "navLabel": "Cite a website",
+      "lastModified": "2026-12-16",
+      "canonical": "/cite-a-website/"
     }
   ],
   "nav": [
@@ -321,6 +332,10 @@
     {
       "label": "Cite a journal article",
       "href": "/cite-a-journal-article/"
+    },
+    {
+      "label": "Cite a website",
+      "href": "/cite-a-website/"
     },
     {
       "label": "Pricing",

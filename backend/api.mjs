@@ -227,6 +227,94 @@ async function handleStats(env) {
   }
 }
 
+// ---------------------------------------------------------------
+// Public webpage metadata for the citation tool's URL preset (GET
+// /api/cite/webpage?url=...). Reads the page's own <meta> tags into
+// citation fields; nothing is stored. Free-first launch: no account
+// or plan check sits in front of it. Only public http(s) hosts — the
+// lookup must never be pointed at private or local addresses.
+// One alternation: a bare regex literal is always truthy, so OR-ing regexes
+// here would have kept only the first pattern and let 127.0.0.1-style hosts
+// through.
+const PRIVATE_HOST =
+  /(^|\.)(localhost|local|internal|localdomain)$|^(127\.|10\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.|0\.0\.0\.0$)/;
+const ENTITIES = {
+  "&amp;": "&",
+  "&lt;": "<",
+  "&gt;": ">",
+  "&quot;": '"',
+  "&#39;": "'",
+  "&apos;": "'",
+  "&nbsp;": " ",
+};
+function decodeEntities(s) {
+  return s.replace(/&(?:amp|lt|gt|quot|#39|apos|nbsp);/g, (m) => ENTITIES[m]);
+}
+function webpageMeta(html, targetUrl) {
+  const tags = html.match(/<meta\b[^>]*>/gi) || [];
+  const byName = (name) => {
+    const re = new RegExp(`(?:property|name|itemprop)\\s*=\\s*["']${name}["']`, "i");
+    for (const tag of tags) {
+      if (!re.test(tag)) continue;
+      const m = tag.match(/content\s*=\s*(?:"([^"]*)"|'([^']*)')/i);
+      if (m) return decodeEntities((m[1] || m[2] || "").trim());
+    }
+    return "";
+  };
+  const titleTag = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+  const title =
+    byName("og:title") ||
+    byName("twitter:title") ||
+    decodeEntities((titleTag ? titleTag[1] : "").trim());
+  const authors = [byName("citation_author"), byName("author"), byName("article:author")]
+    .map((a) => a.replace(/https?:\/\/\S+/, "").replace(/\s+/g, " ").trim())
+    .filter((a) => a && a.length <= 80);
+  const published =
+    byName("article:published_time") ||
+    byName("citation_publication_date") ||
+    byName("citation_date") ||
+    byName("date") ||
+    byName("parsely-pub-date") ||
+    "";
+  const year = (published.match(/\d{4}/) || [""])[0];
+  const siteName = byName("og:site_name") || new URL(targetUrl).hostname.replace(/^www\./, "");
+  return { authors: [...new Set(authors)], year, title, siteName, url: targetUrl };
+}
+async function handleCiteWebpage(request) {
+  const raw = new URL(request.url).searchParams.get("url") || "";
+  let target;
+  try {
+    target = new URL(/^https?:\/\//i.test(raw) ? raw : `https://${raw}`);
+  } catch {
+    return json({ ok: false, error: "bad_url" }, 400);
+  }
+  if (
+    !/^https?:$/.test(target.protocol) ||
+    target.hostname.includes(":") ||
+    PRIVATE_HOST.test(target.hostname)
+  ) {
+    return json({ ok: false, error: "bad_url" }, 400);
+  }
+  let res;
+  try {
+    res = await fetch(target, {
+      redirect: "follow",
+      headers: {
+        "user-agent": "Mozilla/5.0 (compatible; GetCiteReferenceBot/1.0)",
+        accept: "text/html,application/xhtml+xml",
+      },
+      signal: AbortSignal.timeout(10000),
+    });
+  } catch {
+    return json({ ok: false, error: "fetch_failed" }, 502);
+  }
+  if (!res.ok) return json({ ok: false, error: "fetch_failed", status: res.status }, 502);
+  const type = res.headers.get("content-type") || "";
+  if (!/text\/html|application\/xhtml/i.test(type)) return json({ ok: false, error: "not_html" }, 415);
+  const html = (await res.text()).slice(0, 400000);
+  return json({ ok: true, work: webpageMeta(html, target.href) });
+}
+
 async function handleMeta() {
   if (!sessionUser()) return json({ error: "sign_in_required" }, 401);
   return json({ error: "api_key_missing" }, 503);
@@ -265,6 +353,7 @@ export async function handleApi(request, env) {
     }
     return json({ error: "checkout_not_configured" }, 501);
   }
+  if (path === "/api/cite/webpage" && request.method === "GET") return handleCiteWebpage(request);
   if (path === "/api/health" && request.method === "GET") return json({ ok: true });
   if (path === "/api/contact" && request.method === "POST") return handleContact(request, env);
   if (path === "/api/_site/events" && request.method === "POST") return handleEvents(request, env);

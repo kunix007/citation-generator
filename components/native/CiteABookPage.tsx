@@ -46,6 +46,10 @@ export function CiteABookPage() {
                 ))}
               </ul>
             ) : null}
+            <p className="tool-note">
+              Citing a webpage rather than a book? Use the{" "}
+              <a href="/cite-a-website/">Cite a website in APA 7</a> preset — paste the URL.
+            </p>
           </section>
         ) : null}
         {sections.map(renderSection)}

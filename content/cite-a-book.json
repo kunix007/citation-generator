@@ -18,7 +18,21 @@
     {
       "id": "tool",
       "title": "The generator, set for books",
-      "body": "Type or paste an ISBN or a book title into the tool on this page. It looks the book up in public bibliographic data, fills the entry, and shows the result in all four styles at once — APA 7, MLA 9, Chicago and Harvard — so you copy the one your brief asks for. There is no sign-up and no ad between you and the result. If the lookup can't find the publisher or the publication year, the tool leaves that field visibly marked instead of inventing a value; the section further down shows you how to fill it."
+      "body": "Type or paste an ISBN or a book title into the tool on this page.",
+      "items": [
+        {
+          "title": "Public bibliographic lookup",
+          "body": "It looks the book up in public bibliographic data, fills the entry, and shows the result in all four styles at once — APA 7, MLA 9, Chicago and Harvard — so you copy the one your brief asks for."
+        },
+        {
+          "title": "No sign-up or ad",
+          "body": "There is no sign-up and no ad between you and the result."
+        },
+        {
+          "title": "Missing fields stay visible",
+          "body": "If the lookup can't find the publisher or the publication year, the tool leaves that field visibly marked instead of inventing a value; the section further down shows you how to fill it."
+        }
+      ]
     },
     {
       "id": "cite-by-isbn-or-title",

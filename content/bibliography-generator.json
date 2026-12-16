@@ -70,7 +70,26 @@
     {
       "id": "failures",
       "title": "When a source can't be identified",
-      "body": "The tool says so rather than inventing an entry that looks finished. It returns what it found with the unresolved fields left visibly empty and names which ones are missing — with websites that is most often the author and the publication date. You fill them in by clicking the entry and typing over the gaps. Anything inferred rather than read from the source itself, such as an edition guessed from an ISBN, is labelled as inferred, so a guess never presents itself as confirmed data. An entry joins your bibliography only once you've checked it; nothing is added to the list silently."
+      "body": "The tool says so rather than inventing an entry that looks finished.",
+      "layout": "points",
+      "items": [
+        {
+          "title": "Missing fields stay visible",
+          "body": "It returns what it found with the unresolved fields left visibly empty and names which ones are missing — with websites that is most often the author and the publication date."
+        },
+        {
+          "title": "Fill them in yourself",
+          "body": "You fill them in by clicking the entry and typing over the gaps."
+        },
+        {
+          "title": "Guesses are labelled as inferred",
+          "body": "Anything inferred rather than read from the source itself, such as an edition guessed from an ISBN, is labelled as inferred, so a guess never presents itself as confirmed data."
+        },
+        {
+          "title": "You confirm before it joins",
+          "body": "An entry joins your bibliography only once you've checked it; nothing is added to the list silently."
+        }
+      ]
     },
     {
       "id": "bibliography-vs-works-cited",

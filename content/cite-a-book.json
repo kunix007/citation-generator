@@ -45,7 +45,21 @@
     {
       "id": "cite-by-isbn-or-title",
       "title": "Cite a book by ISBN or by title",
-      "body": "An ISBN is the fastest route: it pins down one edition exactly, so the lookup usually brings back the authors, title, year and publisher in one go. A title works too — paste the title as it appears on the cover, and if several books share it, pick yours from what the lookup returns. Either way, the fields arrive editable: check them against the copyright page of the copy in front of you, correct anything that differs — a spelling in the author's name, a later printing year — and only then copy the entry into your reference list."
+      "layout": "points",
+      "items": [
+        {
+          "title": "An ISBN is the fastest route",
+          "body": "It pins down one edition exactly, so the lookup usually brings back the authors, title, year and publisher in one go."
+        },
+        {
+          "title": "A title works too",
+          "body": "Paste the title as it appears on the cover, and if several books share it, pick yours from what the lookup returns."
+        },
+        {
+          "title": "Check against the copyright page, then copy",
+          "body": "Either way, the fields arrive editable: check them against the copyright page of the copy in front of you, correct anything that differs — a spelling in the author's name, a later printing year — and only then copy the entry into your reference list."
+        }
+      ]
     },
     {
       "id": "apa-book-citation",

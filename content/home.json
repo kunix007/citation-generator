@@ -39,6 +39,12 @@
     {
       "body": "Formatting runs in this tab after you press Format reference. A progress bar labelled Formatting the reference fills while the entry is built.",
       "id": "how-it-works",
+      "media": {
+        "src": "/images/reading-room.png",
+        "alt": "An open journal on a library desk under a lamp",
+        "caption": "A journal left open on a reading-room desk.",
+        "credit": "Denis Tuev via Pexels"
+      },
       "steps": [
         {
           "body": "A DOI (10.1038/s41586-020-2649-2), an ISBN, or a title goes in the first field; the button waits until it has text.",

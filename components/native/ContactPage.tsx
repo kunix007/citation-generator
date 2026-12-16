@@ -83,7 +83,7 @@ export function ContactPage() {
         </form>
         <CitationTool t={t} id="tool" />
         {(copy.sections ?? []).map((section) => (
-          <section key={section.id} id={section.id}>
+          <section key={section.id} id={section.id} className="page-section">
             {section.title ? <h2>{section.title}</h2> : null}
             {section.body ? <p>{renderCopy(section.body)}</p> : null}
             {section.table ? (

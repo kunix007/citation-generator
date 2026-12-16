@@ -327,3 +327,14 @@ h1 {
    need the light-ground inks, not the tool card's dark-on-light ones. */
 .tool-demo .text-link { color: var(--gold); }
 .tool-demo .hint { color: var(--line); }
+
+/* One section rhythm across the site: every section already spaces itself
+   with padding: var(--space-section) 20px; the browser's default margins on
+   the section's first and last child (h2 ~22px top, p/ul ~20px bottom)
+   stacked on top of that and made the room above each page's first section
+   and between sections differ page by page (44px on /contact/, 66px on /).
+   Zero them at the shared rule so the token alone sets the rhythm. */
+main > .page-section > :first-child,
+main > .closing > :first-child { margin-top: 0; }
+main > .page-section > :last-child,
+main > .closing > :last-child { margin-bottom: 0; }

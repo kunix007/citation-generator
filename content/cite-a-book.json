@@ -22,7 +22,11 @@
       "items": [
         {
           "title": "Public bibliographic lookup",
-          "body": "It looks the book up in public bibliographic data, fills the entry, and shows the result in all four styles at once — APA 7, MLA 9, Chicago and Harvard — so you copy the one your brief asks for."
+          "body": "It looks the book up in public bibliographic data and fills the entry."
+        },
+        {
+          "title": "All four styles at once",
+          "body": "APA 7, MLA 9, Chicago and Harvard render together, so you copy the one your brief asks for."
         },
         {
           "title": "No sign-up or ad",
@@ -30,7 +34,11 @@
         },
         {
           "title": "Missing fields stay visible",
-          "body": "If the lookup can't find the publisher or the publication year, the tool leaves that field visibly marked instead of inventing a value; the section further down shows you how to fill it."
+          "body": "If the lookup can't find the publisher or the publication year, the tool leaves that field visibly marked instead of inventing a value."
+        },
+        {
+          "title": "How to fill a gap",
+          "body": "The section further down shows you how to fill a marked field."
         }
       ]
     },
@@ -134,7 +142,17 @@
     {
       "id": "missing-fields",
       "title": "When the publisher or year is missing",
-      "body": "Some ISBN lookups come back thin — older printings, small presses and translated editions are the usual offenders. When a field can't be found, the tool marks it explicitly as missing rather than returning an entry that only looks complete, so a gap never reaches your reference list unnoticed. To fill it by hand, turn to the copyright page: the verso of the title page carries the publisher's name and the year of the edition you're holding, and the year of the edition you actually read is the one the entry needs. Fill the marked field, then copy."
+      "body": "Some ISBN lookups come back thin — older printings, small presses and translated editions are the usual offenders. When a field can't be found, the tool marks it explicitly as missing rather than returning an entry that only looks complete, so a gap never reaches your reference list unnoticed. Fill the marked field, then copy.",
+      "items": [
+        {
+          "title": "Find it on the copyright page",
+          "body": "The verso of the title page carries the publisher's name and the year of the edition you're holding."
+        },
+        {
+          "title": "Cite the edition you actually read",
+          "body": "The year of the edition you actually read is the one the entry needs."
+        }
+      ]
     },
     {
       "id": "cite-your-book",

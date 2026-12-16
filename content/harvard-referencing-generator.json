@@ -71,6 +71,7 @@
       "id": "mistakes",
       "title": "Harvard mistakes that cost marks",
       "body": "The errors markers flag most, as fixes.",
+      "layout": "points",
       "items": [
         {
           "title": "Wrong punctuation between elements",

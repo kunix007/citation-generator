@@ -19,7 +19,7 @@
     {
       "id": "tool",
       "title": "The generator, set to APA 7",
-      "body": "Paste a DOI, ISBN or URL into the box and this APA citation generator looks up the bibliographic data where it can, filling the entry for you — authors, year, title, and whatever else the identifier carries. If a field can't be found, it's left visibly empty for you to fill rather than guessed quietly. The style is preset to APA 7th edition, so the result is ready to paste straight into your reference list."
+      "body": "The style is preset to APA 7th edition: paste what you have and the entry fills in; anything the lookup can't verify is left visibly empty for you to fill rather than guessed quietly."
     },
     {
       "id": "free",

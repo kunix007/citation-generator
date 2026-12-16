@@ -18,7 +18,7 @@
     {
       "id": "tool",
       "title": "The generator, set to Harvard",
-      "body": "This Harvard referencing generator looks up the bibliographic data where it can and hands you the formatted reference-list entry, ready to copy. Fields it can't verify are left visibly empty rather than guessed quietly, and the style is preset to Harvard, so nothing to switch. It runs in your browser: no sign-up, no ads, and as many references as your assignment needs."
+      "body": "The style is preset to Harvard, so nothing to switch: paste what you have and the reference-list entry fills in ready to copy; fields it can't verify stay visibly empty, and nothing leaves your browser."
     },
     {
       "id": "format-basics",

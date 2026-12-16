@@ -24,14 +24,16 @@ export function CiteABookPage() {
         <div className="first">
           <div className="lede-col">
             <h1>{copy.h1}</h1>
-            {copy.heroText ? <p className="lede">{copy.heroText}</p> : null}
           </div>
           <section id="tool" className="tool-section">
             <CitationTool t={t} />
           </section>
         </div>
-        {/* P19: the short answer still sits under the tool, just outside the
-            tool region so the first screen stays the tool itself. */}
+        {/* P19: the lede and the short answer sit under the tool, outside the
+            first-screen region so the first screen stays the tool itself. */}
+        <div className="lede-col">
+          {copy.heroText ? <p className="lede">{copy.heroText}</p> : null}
+        </div>
         {toolSection?.title || toolSection?.body || toolSection?.items?.length ? (
           <section className="page-section tool-answer">
             {toolSection?.title ? <h2 className="tool-after-title">{toolSection.title}</h2> : null}

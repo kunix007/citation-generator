@@ -47,21 +47,22 @@ export function CiteAWebsitePage() {
             ) : null}
             {toolSection?.body ? <p className="tool-note">{renderCopy(toolSection.body)}</p> : null}
           </section>
-          <div className="lede-col">
-            {copy.heroText ? <p className="lede">{copy.heroText}</p> : null}
-            {cta ? (
-              <p className="closing">
-                <a className="primary" href={cta.href}>
-                  {cta.label}
-                </a>
-              </p>
-            ) : null}
-            {cta2 ? (
-              <p className="closing">
-                <a href={cta2.href}>{cta2.label}</a>
-              </p>
-            ) : null}
-          </div>
+        </div>
+        {/* P19: the lede and actions sit under the tool, not above it. */}
+        <div className="lede-col">
+          {copy.heroText ? <p className="lede">{copy.heroText}</p> : null}
+          {cta ? (
+            <p className="closing">
+              <a className="primary" href={cta.href}>
+                {cta.label}
+              </a>
+            </p>
+          ) : null}
+          {cta2 ? (
+            <p className="closing">
+              <a href={cta2.href}>{cta2.label}</a>
+            </p>
+          ) : null}
         </div>
         {sections.map(renderSection)}
         {copy.faq && copy.faq.length ? (

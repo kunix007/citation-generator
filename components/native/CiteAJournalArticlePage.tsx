@@ -26,14 +26,6 @@ export function CiteAJournalArticlePage() {
         <div className="first">
           <div className="lede-col">
             <h1>{copy.h1}</h1>
-            {copy.heroText ? <p className="lede">{copy.heroText}</p> : null}
-            {cta ? (
-              <p className="closing">
-                <a className="primary" href={cta.href}>
-                  {cta.label}
-                </a>
-              </p>
-            ) : null}
           </div>
           {/* The site's citation engine, this page's own tool anchor. */}
           <section id="tool" className="tool-section">
@@ -43,6 +35,17 @@ export function CiteAJournalArticlePage() {
               <a href="/cite-a-website/">Cite a website in APA 7</a> preset — paste the URL.
             </p>
           </section>
+        </div>
+        {/* P19: the lede and call to action sit under the tool, not above it. */}
+        <div className="lede-col">
+          {copy.heroText ? <p className="lede">{copy.heroText}</p> : null}
+          {cta ? (
+            <p className="closing">
+              <a className="primary" href={cta.href}>
+                {cta.label}
+              </a>
+            </p>
+          ) : null}
         </div>
         {copy.sections.map(renderSection)}
         {copy.faq && copy.faq.length ? (

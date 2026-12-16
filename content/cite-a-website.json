@@ -18,7 +18,7 @@
     {
       "id": "tool",
       "title": "Paste the URL, get the entry",
-      "body": "The generator below is set to APA 7 with the source type already on webpage, so the only thing it asks of you is the page's address. Paste the URL and the page is fetched: the reference entry and its author–date in-text citation are built here in your browser and ready to copy. If the fetch can't find the author, the date, or the title, that field is flagged visibly instead of being filled with a guess — you decide what belongs there."
+      "body": "Set to APA 7 with the source type already on webpage: paste the page's address and the reference entry plus its in-text citation are built right here in your browser, ready to copy."
     },
     {
       "id": "examples",

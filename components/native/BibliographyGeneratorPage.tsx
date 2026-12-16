@@ -68,21 +68,22 @@ export function BibliographyGeneratorPage() {
               </ul>
             ) : null}
           </section>
-          <div className="lede-col">
-            {copy.heroText ? <p className="lede">{copy.heroText}</p> : null}
-            {copy.lastUpdated ? (
-              <p className="updated">
-                Last updated:{" "}
-                <time dateTime={copy.lastUpdated}>
-                  {new Date(`${copy.lastUpdated}T00:00:00`).toLocaleDateString("en-GB", {
-                    day: "numeric",
-                    month: "long",
-                    year: "numeric",
-                  })}
-                </time>
-              </p>
-            ) : null}
-          </div>
+        </div>
+        {/* P19: the lede and short answer sit under the tool, on the content line. */}
+        <div className="lede-col">
+          {copy.heroText ? <p className="lede">{copy.heroText}</p> : null}
+          {copy.lastUpdated ? (
+            <p className="updated">
+              Last updated:{" "}
+              <time dateTime={copy.lastUpdated}>
+                {new Date(`${copy.lastUpdated}T00:00:00`).toLocaleDateString("en-GB", {
+                  day: "numeric",
+                  month: "long",
+                  year: "numeric",
+                })}
+              </time>
+            </p>
+          ) : null}
         </div>
         {sections.map(renderSection)}
         {copy.faq && copy.faq.length ? (

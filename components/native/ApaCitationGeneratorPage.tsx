@@ -33,27 +33,27 @@ export function ApaCitationGeneratorPage() {
               <h2 className="tool-after-title">{toolSection.title}</h2>
             ) : null}
             {toolSection?.body ? <p className="tool-note">{renderCopy(toolSection.body)}</p> : null}
-            <p className="tool-note">
-              Citing one webpage in particular? Use the{" "}
-              <a href="/cite-a-website/">Cite a website in APA 7</a> preset: paste the URL and get
-              the reference plus its in-text citation.
-            </p>
           </section>
-          <div className="lede-col">
-            {copy.heroText ? <p className="lede">{copy.heroText}</p> : null}
-            {copy.lastUpdated ? (
-              <p className="updated">
-                Last updated:{" "}
-                <time dateTime={copy.lastUpdated}>
-                  {new Date(`${copy.lastUpdated}T00:00:00`).toLocaleDateString("en-GB", {
-                    day: "numeric",
-                    month: "long",
-                    year: "numeric",
-                  })}
-                </time>
-              </p>
-            ) : null}
-          </div>
+        </div>
+        {/* P19: the lede, short answer and preset cross-link sit under the tool. */}
+        <div className="lede-col">
+          {copy.heroText ? <p className="lede">{copy.heroText}</p> : null}
+          {copy.lastUpdated ? (
+            <p className="updated">
+              Last updated:{" "}
+              <time dateTime={copy.lastUpdated}>
+                {new Date(`${copy.lastUpdated}T00:00:00`).toLocaleDateString("en-GB", {
+                  day: "numeric",
+                  month: "long",
+                  year: "numeric",
+                })}
+              </time>
+            </p>
+          ) : null}
+          <p className="tool-note">
+            Citing one webpage in particular? Use the <a href="/cite-a-website/">Cite a website in
+            APA 7</a> preset: paste the URL and get the reference plus its in-text citation.
+          </p>
         </div>
         {sections.map(renderSection)}
         {copy.faq && copy.faq.length ? (

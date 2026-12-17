@@ -12,6 +12,7 @@ export function CiteABookPage() {
   const copy = page as {
     h1: string;
     heroText?: string;
+    lastUpdated?: string;
     sections: PageSection[];
     faq?: { question: string; answer: string }[];
   };
@@ -33,6 +34,18 @@ export function CiteABookPage() {
             first-screen region so the first screen stays the tool itself. */}
         <div className="lede-col">
           {copy.heroText ? <p className="lede">{copy.heroText}</p> : null}
+          {copy.lastUpdated ? (
+            <p className="updated">
+              Last updated:{" "}
+              <time dateTime={copy.lastUpdated}>
+                {new Date(`${copy.lastUpdated}T00:00:00`).toLocaleDateString("en-GB", {
+                  day: "numeric",
+                  month: "long",
+                  year: "numeric",
+                })}
+              </time>
+            </p>
+          ) : null}
         </div>
         {toolSection?.title || toolSection?.body || toolSection?.items?.length ? (
           <section className="page-section tool-answer">

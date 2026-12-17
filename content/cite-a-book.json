@@ -2,6 +2,7 @@
   "title": "Cite a Book — APA, MLA, Chicago & Harvard from ISBN",
   "description": "Paste an ISBN or a book title and get a ready-to-paste book citation in APA 7, MLA 9, Chicago and Harvard at once, with missing fields clearly flagged.",
   "h1": "Cite a Book",
+  "lastUpdated": "2026-12-14",
   "heroText": "Paste an ISBN or a book title and the tool below looks up the book's metadata and writes the citation in APA 7, MLA 9, Chicago and Harvard at once — no sign-up, no ads, and any missing field flagged rather than faked.",
   "ctas": [
     {
@@ -193,7 +194,7 @@
     },
     {
       "question": "Do I cite an ebook differently from a print book?",
-      "answer": "Structurally, no — author, year, title and publisher stay the same. If the ebook has a DOI or a stable URL, the entry ends with it where the style asks for one; cite the edition you actually read."
+      "answer": "Structurally, no — author, year, title and publisher stay the same. If the ebook has a DOI or a stable URL, the entry ends with it where the style asks for one; without one, the entry ends at the publisher, exactly like a print book."
     }
   ]
 }

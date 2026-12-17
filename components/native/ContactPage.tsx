@@ -49,6 +49,7 @@ export function ContactPage() {
       <main id="main" className="price-wrap">
         <h1>{copy.h1}</h1>
         {copy.heroText ? <p className="lede">{renderCopy(copy.heroText)}</p> : null}
+        {siteConfig.contactEmail ? <p className="updated">Contact: <a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a></p> : null}
         {copy.lastUpdated ? (
           <p className="updated">
             Last updated:{" "}

@@ -132,6 +132,22 @@ export function publicHostRedirect(request, env) {
   return url.href;
 }
 
+// workers.dev -> the site's own domain, production only. Once the owner's
+// domain serves, the canonical host comes from NEXT_PUBLIC_SITE_URL and the
+// Worker answers its workers.dev address with the same path and query there;
+// the preview (and any worker without a domain) keeps serving workers.dev.
+function workersDevRedirect(request, env) {
+  if (env.SHIPSITE_ENVIRONMENT !== "production") return null;
+  const url = new URL(request.url);
+  if (!/\.workers\.dev$/i.test(url.hostname)) return null;
+  let site;
+  try { site = new URL(env.NEXT_PUBLIC_SITE_URL); } catch { return null; }
+  if (site.hostname === url.hostname) return null;
+  const target = new URL(url.pathname + url.search, site);
+  target.protocol = "https:";
+  return target.toString();
+}
+
 // Exact-response cache for public hashed stylesheets, production only. A
 // 404 for a public hashed CSS path is answered with the same URL's cached
 // 200 (marker + text/css) when the runtime holds one — an old deployment's
@@ -167,6 +183,10 @@ export default {
   async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    // The production worker's workers.dev address moves to the owner's domain
+    // with the same path and query (301 for GET/HEAD, 308 otherwise).
+    const domainRedirect = workersDevRedirect(request, env);
+    if (domainRedirect) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: domainRedirect, "Cache-Control": "public, max-age=3600" } });
     const api = await handleApi(request, env);
     if (api) return api;
     // "Refunds" alias: the refunds trust page lives at /refund/ (the path the

@@ -14,10 +14,13 @@ export function HarvardReferencingGeneratorPage() {
     heroText?: string;
     lastUpdated?: string;
     sections: PageSection[];
+    ctas?: { label: string; href: string; primary?: boolean }[];
     faq?: { question: string; answer: string }[];
   };
   const toolSection = copy.sections.find((section) => section.id === "tool");
   const sections = copy.sections.filter((section) => section.id !== "tool");
+  const cta = copy.ctas?.[0];
+  const cta2 = copy.ctas?.[1];
   return (
     <>
       <SiteHeader config={siteConfig as SiteConfig} />
@@ -36,6 +39,18 @@ export function HarvardReferencingGeneratorPage() {
         {/* P19: the lede and short answer sit under the tool, not above it. */}
         <div className="lede-col">
           {copy.heroText ? <p className="lede">{copy.heroText}</p> : null}
+          {cta ? (
+            <p className="closing">
+              <a className="primary" href={cta.href}>
+                {cta.label}
+              </a>
+            </p>
+          ) : null}
+          {cta2 ? (
+            <p className="closing">
+              <a href={cta2.href}>{cta2.label}</a>
+            </p>
+          ) : null}
           {copy.lastUpdated ? (
             <p className="updated">
               Last updated:{" "}

@@ -148,7 +148,7 @@ function synchronizeFaqJsonLd(schema: unknown, entries: PageContent["faq"]) {
 
 function completeJsonLd(
   value: unknown,
-  ctx: { title: string; h1: string; url: string; date: string | null; author: string | null; homeUrl: string; pageType: "AboutPage" | "ContactPage" | "WebPage" | null },
+  ctx: { title: string; h1: string; url: string; date: string | null; author: string | null; contactEmail: string | null; homeUrl: string; pageType: "AboutPage" | "ContactPage" | "WebPage" | null },
 ): unknown {
   if (Array.isArray(value)) {
     // A HowTo beside the page's own Article describes the same page twice;
@@ -201,7 +201,8 @@ function completeJsonLd(
       return breadcrumbListItem(name, absolute, position);
     });
   }
-  const brandAuthor = ctx.author ? { "@type": "Organization", name: ctx.author, url: ctx.homeUrl } : null;
+  const brandAuthor = ctx.author ? { "@type": "Organization", name: ctx.author, url: ctx.homeUrl, ...(ctx.contactEmail ? { email: ctx.contactEmail } : {}) } : null;
+  if (types.includes("Organization") && ctx.contactEmail && sameName(node.name, ctx.author) && !node.email) node.email = ctx.contactEmail;
   if (types.includes("Article") || types.includes("NewsArticle") || types.includes("BlogPosting")) {
     if (!node.author && brandAuthor) node.author = brandAuthor;
     if (!node.datePublished && ctx.date) node.datePublished = ctx.date;
@@ -323,7 +324,11 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
     "@id": `${homeUrl}#organization`,
     name: config.brandName,
     url: homeUrl,
+    email: config.contactEmail,
     ...(config.brandLogo ? { logo: absoluteSiteUrl(config.brandLogo) } : {}),
+    ...(config.contactEmail ? {
+      contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: config.contactEmail },
+    } : {}),
   } : null;
   const websiteSchema = isHome ? {
     "@context": "https://schema.org",
@@ -347,6 +352,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
     url: canonical,
     date: lastChecked,
     author: config.brandName || null,
+    contactEmail: config.contactEmail || null,
     homeUrl,
     pageType: routePageType(route),
   };

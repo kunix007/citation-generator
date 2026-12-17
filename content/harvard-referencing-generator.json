@@ -18,8 +18,8 @@
   "sections": [
     {
       "id": "tool",
-      "title": "The generator, set to Harvard",
-      "body": "The style is preset to Harvard, so nothing to switch: paste what you have and the reference-list entry fills in ready to copy; fields it can't verify stay visibly empty, and nothing leaves your browser."
+      "title": "One paste, one Harvard author–date reference",
+      "body": "Harvard's author–date shape is built in: paste a URL, DOI, ISBN or title and the entry fills in with the place of publication before the publisher, an edition marked '2nd edn.', and, on web sources, 'Available at:' followed by the access date. Fields the lookup can't verify stay visibly empty, and nothing leaves your browser."
     },
     {
       "id": "format-basics",
@@ -38,8 +38,8 @@
     },
     {
       "id": "examples",
-      "title": "Harvard examples: reference list and in-text",
-      "body": "Real entries in standard Harvard form, with the matching in-text citation beside each. Parenthetical citations that quote directly add a page number; copy the shape, not the content.",
+      "title": "A book, a journal article and a webpage, in Harvard form",
+      "body": "Three real entries in Harvard form — a book, a journal article, a webpage — so the style's habits are visible: single quotation marks around an article title, the place of publication before the publisher, and a webpage ending 'Available at:' with the date you read it. Direct quotations add a page number to the in-text citation; copy the shape, not the content.",
       "table": {
         "head": ["Source", "Reference list entry", "In-text"],
         "rows": [
@@ -70,8 +70,8 @@
     },
     {
       "id": "mistakes",
-      "title": "Harvard mistakes that cost marks",
-      "body": "The errors markers flag most, as fixes.",
+      "title": "The Harvard details markers check first",
+      "body": "No single official Harvard manual exists, so a marker reads your list for internal consistency against one guide. These are the details that separate a careful Harvard list from one assembled out of mixed habits — each below is a fix, not a rule to memorise.",
       "layout": "points",
       "items": [
         {
@@ -94,8 +94,8 @@
     },
     {
       "id": "get-started",
-      "title": "Generate your Harvard reference",
-      "body": "Scroll back to the tool at the top of the page and generate your Harvard reference. Saved libraries that follow you between devices and file exports are part of the paid plans, described on the [pricing](/pricing/) page — everything on this page works free, in your browser, right now."
+      "title": "Build your Harvard reference list from here",
+      "body": "Scroll back to the tool and generate your Harvard reference — paste a URL, DOI, ISBN or title and copy the finished entry. When the whole list needs building rather than one entry, the [bibliography generator](/bibliography-generator/) formats, sorts and de-duplicates every Harvard entry at once. Saved libraries that follow you between devices and file exports are part of the paid plans, described on the [pricing](/pricing/) page — everything on this page works free, in your browser, right now."
     }
   ],
   "faq": [

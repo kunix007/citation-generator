@@ -1,6 +1,7 @@
 {
   "title": "How to Cite a Journal Article (APA, MLA, Chicago)",
   "description": "Cite a journal article in APA 7, MLA 9, Chicago and Harvard with real worked examples, common-mistake fixes, and a free DOI-to-citation tool. No sign-up, no ads.",
+  "lastUpdated": "2026-12-14",
   "h1": "How to Cite a Journal Article (APA, MLA, Chicago & Harvard)",
   "heroText": "A journal-article citation has the same bones in every style — authors, year, article title, journal, volume, issue, pages, DOI — the order and punctuation change. Below are the reference-list entry and the in-text form for APA 7, MLA 9, Chicago and Harvard, each checked against a real article with a DOI, plus the mistakes that cost marks. If you already have the DOI, paste it into the tool at the top of the page and copy the finished entry.",
   "ctas": [
@@ -106,13 +107,13 @@
     },
     {
       "id": "how-the-generator-fills-fields",
-      "title": "How the generator fills the journal fields",
-      "body": "Paste a DOI and the engine reads the article’s published bibliographic record — authors, article title, journal name, year, volume, issue and page range arrive already placed, and the DOI rides along into all four styles. Paste the title instead and the engine matches it against public bibliographic data; when several articles share a similar title, it is worth a glance that the record picked is yours. Three fields still deserve a human eye: the article title’s casing, because APA wants sentence case and the record often stores the publisher’s version; the issue number, which some records omit; and the page range, which modern records sometimes replace with an article number."
+      "title": "From a DOI to filled journal fields",
+      "body": "A DOI is a direct address to one article’s published record, so it fills a journal entry more completely than any other identifier: authors, article title, journal name, year, volume, issue and page range arrive already placed, and the DOI itself is carried into all four styles. A title search works too, but articles share near-identical titles more often than books do, so glance at the record it picked and confirm it is yours. Three fields still deserve a human eye: the article title’s casing, because APA wants sentence case and the record often stores the publisher’s version; the issue number, which some records omit; and the page range, which modern records sometimes replace with an article number."
     },
     {
       "id": "free-tool",
-      "title": "Free, with nothing in the way",
-      "body": "The tool at the top of this page turns a DOI or a title into a copy-ready journal-article citation in all four styles: no sign-up, no ads, no limits on how many articles you cite. When the rest of your reference list is monographs, [cite a book](/cite-a-book/) on its own page; when one of your sources is a webpage, [cite a website](/cite-a-website/) on its own page; when your whole assignment is APA-only, the [APA citation generator](/apa-citation-generator/) keeps one style on screen."
+      "title": "Four styles from one DOI, no paywall",
+      "body": "Paste one article's DOI and the tool returns the finished journal-article entry in all four styles at once, so the style your brief names is already on screen: no sign-up, no ads, no limit on how many articles you cite. When the rest of your reference list is monographs, [cite a book](/cite-a-book/) on its own page; when one of your sources is a webpage, [cite a website](/cite-a-website/) on its own page; when your whole assignment is APA-only, the [APA citation generator](/apa-citation-generator/) keeps one style on screen."
     },
     {
       "id": "back-to-tool",

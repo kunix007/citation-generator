@@ -31,13 +31,13 @@
     },
     {
       "id": "free",
-      "title": "Free, with the shape stated plainly",
-      "body": "Building a bibliography here is free: add as many sources as your paper needs, with no sign-up, no ads and no cap to count against. The builder never asks for an account before showing results. Paid plans exist for what surrounds the list — a library that follows you between devices, larger batches — not for the building itself; this page's job stays free."
+      "title": "Format the whole reference list at once — free",
+      "body": "This page is a bibliography generator for the whole list, not one entry: add each source as you read it, and the complete reference list formats, sorts and de-duplicates itself at once — free, with no sign-up, no ads and no cap to count against. The builder never asks for an account before showing results, and the finished list copies out in one action. The entries follow each style's own published guidance — the [MLA Style Center](https://style.mla.org/) on works-cited lists, [APA Style](https://apastyle.apa.org/) on reference lists — not a private approximation of it. Paid plans exist for what surrounds the list — a library that follows you between devices, larger batches — not for the formatting itself; this page's job stays free."
     },
     {
       "id": "styles-sources",
       "title": "Books, articles and websites — in whichever style your brief names",
-      "body": "Bibliographies are mostly built from three kinds of source, and the tool takes all three in a single list, sorted together. The style is yours to choose, and it isn't a commitment: switching styles re-formats every entry already in the list and re-sorts the whole page to the new style's ordering rules, without retyping a word."
+      "body": "Bibliographies are mostly built from three kinds of source, and the bibliography generator takes all three in a single list, sorted together. The style is yours to choose, and it isn't a commitment: switching styles re-formats every entry already in the list and re-sorts the whole page to the new style's ordering rules, without retyping a word."
     },
     {
       "id": "sorting",
@@ -70,7 +70,7 @@
     {
       "id": "failures",
       "title": "When a source can't be identified",
-      "body": "The tool says so rather than inventing an entry that looks finished.",
+      "body": "The bibliography generator says so rather than inventing an entry that looks finished.",
       "layout": "points",
       "items": [
         {
@@ -130,7 +130,7 @@
     },
     {
       "question": "Does this builder write the in-text citations as well?",
-      "answer": "No — it makes the list at the end of the paper. In-text citations follow each style's separate rules, which are what the site's style generator pages handle; the authors and years in your entries are the pieces they need."
+      "answer": "No — a bibliography generator makes the list at the end of the paper. In-text citations follow each style's separate rules, which are what the site's style generator pages handle; the authors and years in your entries are the pieces they need."
     },
     {
       "question": "What if my bibliography needs annotations?",

@@ -18,24 +18,24 @@
   "sections": [
     {
       "id": "tool",
-      "title": "The generator, set for books",
-      "body": "Type or paste an ISBN or a book title into the tool on this page.",
+      "title": "One ISBN, the book entry in four styles",
+      "body": "Paste the ISBN off your copy's copyright page, or the title from its cover, and the book entry fills in — each style's own element order, ready to copy.",
       "items": [
         {
-          "title": "Public bibliographic lookup",
-          "body": "It looks the book up in public bibliographic data and fills the entry."
+          "title": "The lookup reads the ISBN's own record",
+          "body": "Authors, edition and publisher arrive as the registration has them, so the entry matches the printing the ISBN names."
         },
         {
-          "title": "All four styles at once",
-          "body": "APA 7, MLA 9, Chicago and Harvard render together, so you copy the one your brief asks for."
+          "title": "Each style orders the same book its own way",
+          "body": "Chicago and Harvard keep the publisher's place, APA 7 drops it and MLA 9 moves the year to the end — all four render together, so you copy the one your brief asks for."
         },
         {
-          "title": "No sign-up or ad",
-          "body": "There is no sign-up and no ad between you and the result."
+          "title": "Edition statements are kept",
+          "body": "A '2nd edn.' or a translated edition the record omits is flagged for your eye rather than silently dropped from the entry."
         },
         {
           "title": "Missing fields stay visible",
-          "body": "If the lookup can't find the publisher or the publication year, the tool leaves that field visibly marked instead of inventing a value."
+          "body": "When the record lacks the publisher or the year of your printing, the field stays visibly marked instead of being invented."
         },
         {
           "title": "How to fill a gap",
@@ -45,7 +45,7 @@
     },
     {
       "id": "cite-by-isbn-or-title",
-      "title": "Cite a book by ISBN or by title",
+      "title": "ISBN or title: which finds your edition",
       "layout": "points",
       "items": [
         {
@@ -164,15 +164,15 @@
           "body": "The verso of the title page carries the publisher's name and the year of the edition you're holding."
         },
         {
-          "title": "Cite the edition you actually read",
-          "body": "The year of the edition you actually read is the one the entry needs."
+          "title": "Reprints carry their own year",
+          "body": "A later printing of the same edition keeps one year, but each new edition earns its own — cite the one your copy's page numbers and imprint belong to, not the work's first publication."
         }
       ]
     },
     {
       "id": "cite-your-book",
-      "title": "Cite your book now",
-      "body": "Scroll back to the tool at the top of this page and cite your book in all four styles at once. If you're assembling the whole reference list rather than a single entry, the [bibliography generator](/bibliography-generator/) gathers, sorts and deduplicates the full page. Citing a periodical instead? The [journal article guide](/cite-a-journal-article/) covers the DOI-based article forms this page leaves out. Citing a webpage instead? The [cite a website page](/cite-a-website/) turns a URL into the APA 7 reference and its in-text citation."
+      "title": "From one book entry to the rest of the list",
+      "body": "Scroll back to the tool at the top of this page and cite your book — paste the ISBN or the title, check the entry against the copy in front of you, and copy it in whichever of the four styles your brief names. If you're assembling the whole reference list rather than a single entry, the [bibliography generator](/bibliography-generator/) gathers, sorts and deduplicates the full page. Citing a periodical instead? The [journal article guide](/cite-a-journal-article/) covers the DOI-based article forms this page leaves out. Citing a webpage instead? The [cite a website page](/cite-a-website/) turns a URL into the APA 7 reference and its in-text citation."
     }
   ],
   "faq": [

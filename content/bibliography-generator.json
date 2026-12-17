@@ -70,26 +70,15 @@
     {
       "id": "failures",
       "title": "When a source can't be identified",
-      "body": "The bibliography generator says so rather than inventing an entry that looks finished.",
-      "layout": "points",
-      "items": [
-        {
-          "title": "Missing fields stay visible",
-          "body": "It returns what it found with the unresolved fields left visibly empty and names which ones are missing — with websites that is most often the author and the publication date."
-        },
-        {
-          "title": "Fill them in yourself",
-          "body": "You fill them in by clicking the entry and typing over the gaps."
-        },
-        {
-          "title": "Guesses are labelled as inferred",
-          "body": "Anything inferred rather than read from the source itself, such as an edition guessed from an ISBN, is labelled as inferred, so a guess never presents itself as confirmed data."
-        },
-        {
-          "title": "You confirm before it joins",
-          "body": "An entry joins your bibliography only once you've checked it; nothing is added to the list silently."
-        }
-      ]
+      "body": "The bibliography generator says so rather than inventing an entry that looks finished. What happens to a half-identified source, at each step:",
+      "table": {
+        "head": ["When", "What you see", "What you do"],
+        "rows": [
+          ["A field couldn't be read", "It stays visibly empty, and the missing ones are named — for websites usually the author and publication date", "Click the entry and type over the gaps"],
+          ["Something was inferred", "It carries an inferred label — an edition guessed from an ISBN, say — so a guess never presents itself as confirmed data", "Check it against the source and correct it"],
+          ["You're happy with the entry", "Nothing has joined your list yet — nothing is ever added silently", "Approve it, and it joins your bibliography"]
+        ]
+      }
     },
     {
       "id": "bibliography-vs-works-cited",

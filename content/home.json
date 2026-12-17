@@ -37,7 +37,7 @@
       "body": "This page stays a decision page:"
     },
     {
-      "body": "Formatting runs in this tab after you press Format reference. A progress bar labelled Formatting the reference fills while the entry is built.",
+      "body": "Formatting runs in this tab after you press Format reference. A progress bar labelled Formatting the reference fills while the entry is built. The citation generator finishes one entry in that single pass, so a corrected field re-formats instantly — edit the year and press the button again.",
       "id": "how-it-works",
       "media": {
         "src": "/images/reading-room.png",
@@ -114,7 +114,7 @@
       "title": "What each style asks for"
     },
     {
-      "body": "One formatted entry, Copy reference, and Download .bib stay on this page with no sign-up. Closing the tab does not keep a list.",
+      "body": "One formatted entry, Copy reference, and Download .bib stay on this page with no sign-up. Closing the tab does not keep a list. Free covers the citation generator itself, not a trial of it: there is no counter, no expiry date and no feature waiting behind a card.",
       "id": "whats-free",
       "table": {
         "head": ["Stays free on this page", "What that means"],
@@ -193,7 +193,7 @@
       "title": "What MLA 9 asks that APA 7 doesn't"
     },
     {
-      "body": "No MLA format generator reads the sentence around the entry or the page it lands on, so the last check is yours. These are the slips graders flag first — build the line in the tool above, then run the list against your draft before you hand it in.",
+      "body": "No MLA format generator reads the sentence around the entry or the page it lands on, so the last check is yours. These are the slips graders flag first — build the line in the tool above, then run the list against your draft before you hand it in. A citation generator formats faithfully whatever is in its fields, so a typo pasted in comes back formatted; the read-through is not optional.",
       "id": "mla-mistakes",
       "table": {
         "head": ["The slip graders flag", "The line that gets flagged"],

@@ -57,7 +57,7 @@
         },
         {
           "title": "Working from a webpage?",
-          "body": "The [cite a website page](/cite-a-website/) is this generator set for webpages: paste the URL and get the APA 7 reference with its in-text citation."
+          "body": "The [cite a website page](/cite-a-website/) works through the site-name and access-date habits webpages add on top of the reference, with the entry built from a live page rather than an address typed from memory."
         }
       ],
       "table": {
@@ -72,7 +72,7 @@
     {
       "id": "fields",
       "title": "What each source needs, and where each field comes from",
-      "body": "The tool labels every field it fills, so you know what came from real bibliographic data and what it inferred. Anything still empty is yours to supply.",
+      "body": "The tool labels every field it fills, so you know what came from real bibliographic data and what it inferred. Anything still empty is yours to supply. Where a field's rule is easy to get wrong, APA's own guidance is one click away: the [DOIs and URLs page](https://apastyle.apa.org/style-grammar-guidelines/references/dois-urls) shows the exact form the identifier in a reference entry should take.",
       "table": {
         "head": [
           "Source",

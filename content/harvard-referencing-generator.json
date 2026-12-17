@@ -52,7 +52,15 @@
     {
       "id": "which-harvard",
       "title": "Which Harvard? What to check in your brief",
-      "body": "\"Harvard\" names a family of variants rather than one fixed style — Cite Them Right, university library guides and department handbooks each adjust punctuation, italics and the order of elements slightly. Before you start, check your assignment brief or institution's guide for three things: whether an access date is required on web sources, how a DOI should be formatted, and whether the list is headed 'Reference list' or 'References'. This tool outputs a standard author–date Harvard form that sits within that family; where a field is variant-dependent, it is flagged so you know what to verify against your own guide before submitting."
+      "body": "\"Harvard\" names a family of variants rather than one fixed style — Cite Them Right, university library guides and department handbooks each adjust punctuation, italics and the order of elements slightly. This tool outputs a standard author–date Harvard form that sits within that family; where a field is variant-dependent, it is flagged so you know what to verify against your own guide before submitting. Before you start, check your assignment brief or institution's guide for the three things its variant decides:",
+      "table": {
+        "head": ["Check your guide for", "What it decides"],
+        "rows": [
+          ["Access dates on web sources", "Whether web entries end with '(Accessed: date)'"],
+          ["How a DOI is formatted", "The DOI form your entries close with"],
+          ["The list heading", "Whether the list is headed 'Reference list' or 'References'"]
+        ]
+      }
     },
     {
       "id": "in-text-rules",

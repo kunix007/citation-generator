@@ -17,6 +17,7 @@ export function CiteAWebsitePage() {
   const copy = page as {
     h1: string;
     heroText?: string;
+    lastUpdated?: string;
     ctas?: PageCta[];
     sections: PageSection[];
     faq?: { question: string; answer: string }[];
@@ -51,6 +52,18 @@ export function CiteAWebsitePage() {
         {/* P19: the lede and actions sit under the tool, not above it. */}
         <div className="lede-col">
           {copy.heroText ? <p className="lede">{copy.heroText}</p> : null}
+          {copy.lastUpdated ? (
+            <p className="updated">
+              Last updated:{" "}
+              <time dateTime={copy.lastUpdated}>
+                {new Date(`${copy.lastUpdated}T00:00:00`).toLocaleDateString("en-GB", {
+                  day: "numeric",
+                  month: "long",
+                  year: "numeric",
+                })}
+              </time>
+            </p>
+          ) : null}
           {cta ? (
             <p className="closing">
               <a className="primary" href={cta.href}>

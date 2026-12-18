@@ -67,7 +67,7 @@
     {
       "id": "apa-book-citation",
       "title": "APA 7 book citation",
-      "body": "An APA 7 reference-list entry for a book runs author, year in parentheses, title in italics, then publisher — no city, which APA 7 dropped. In the text you cite it by surname and year.",
+      "body": "An APA 7 reference-list entry for a book runs author, year in parentheses, title in italics, then publisher — no city, which APA 7 dropped. In the text you cite it by surname and year. To cite a book in translation, add the translator after the title — (T. Translator, Trans.) in APA 7, 'Translated by' in MLA 9 and Chicago — a detail lookup records rarely carry, so expect to type it in.",
       "table": {
         "head": [
           "Part of the citation",
@@ -159,7 +159,7 @@
     {
       "id": "missing-fields",
       "title": "When the publisher or year is missing",
-      "body": "Some ISBN lookups come back thin — older printings, small presses and translated editions are the usual offenders. When a field can't be found, the tool marks it explicitly as missing rather than returning an entry that only looks complete, so a gap never reaches your reference list unnoticed. Fill the marked field, then copy.",
+      "body": "Some ISBN lookups come back thin — older printings, small presses and translated editions are the usual offenders. When a field can't be found, the tool marks it explicitly as missing rather than returning an entry that only looks complete, so a gap never reaches your reference list unnoticed. Fill the marked field, then copy. Rarer but real: when you cite a book whose edition names no year at all, APA 7 takes (n.d.) where the year goes and the other styles drop the year rather than guess.",
       "items": [
         {
           "title": "Find it on the copyright page",

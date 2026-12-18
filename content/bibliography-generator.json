@@ -104,6 +104,10 @@
         {
           "title": "Citing a single book by its ISBN or title?",
           "body": "The [cite a book page](/cite-a-book/) formats that one entry in all four styles at once."
+        },
+        {
+          "title": "Working source by source instead?",
+          "body": "The [reference generator](/reference-generator/) turns one DOI, ISBN, URL or title into a single paste-ready entry, with its missing fields shown."
         }
       ]
     }

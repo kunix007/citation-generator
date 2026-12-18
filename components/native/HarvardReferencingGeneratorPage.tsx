@@ -34,6 +34,16 @@ export function HarvardReferencingGeneratorPage() {
             {/* P19: the lede and short answer sit under the tool, not above it */}
             {toolSection?.title ? <h2 className="tool-after-title">{toolSection.title}</h2> : null}
             {toolSection?.body ? <p className="tool-note">{renderCopy(toolSection.body)}</p> : null}
+            {toolSection?.items?.length ? (
+              <ul className="points">
+                {toolSection.items.map((item) => (
+                  <li key={item.title}>
+                    <strong>{item.title}</strong>
+                    <span>{renderCopy(item.body || "")}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
           </section>
         </div>
         {/* P19: the lede and short answer sit under the tool, not above it. */}

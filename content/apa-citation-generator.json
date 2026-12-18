@@ -120,7 +120,7 @@
     {
       "id": "other-styles",
       "title": "If your brief names another style",
-      "body": "APA 7 is one of four styles the tool speaks. This page's job is the APA entry: generate it in the tool above and paste it into your reference list.",
+      "body": "APA 7 is one of four styles the tool speaks. This page's job is the APA entry: generate it in the tool above and paste it into your reference list. If your next brief names a different style, the [citation maker](/) on the homepage takes the same paste and reformats it to MLA 9, Chicago or Harvard without retyping the source.",
       "table": {
         "head": ["Your situation", "Where to go"],
         "rows": [

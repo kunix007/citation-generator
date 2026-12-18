@@ -306,6 +306,17 @@
       "navLabel": "Cite a website",
       "lastModified": "2026-12-16",
       "canonical": "/cite-a-website/"
+    },
+    {
+      "path": "/reference-generator/",
+      "contentKey": "reference-generator",
+      "role": "tool_variant",
+      "title": "Reference Generator — Paste a Source, See and Fix the Gaps",
+      "description": "Turn one source into a paste-ready reference in APA 7, MLA 9, Chicago or Harvard. Missing fields are shown in brackets, you fill them, and the entry re-formats instantly.",
+      "index": true,
+      "navLabel": "Reference Generator",
+      "lastModified": "2026-12-18",
+      "canonical": "/reference-generator/"
     }
   ],
   "nav": [
@@ -336,6 +347,10 @@
     {
       "label": "Cite a website",
       "href": "/cite-a-website/"
+    },
+    {
+      "label": "Reference Generator",
+      "href": "/reference-generator/"
     },
     {
       "label": "Pricing",

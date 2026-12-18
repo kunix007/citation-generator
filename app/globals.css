@@ -229,6 +229,9 @@ ul.faq { padding-left: 0; }
   /* Step lists read as two columns on desktop: four stacked full-width steps
      stretch a page without adding anything a visitor decides with. */
   .steps { grid-template-columns: 1fr 1fr; }
+  /* Points lists scan in two columns like the steps above them: one bold
+     phrase per item, each item half the width, no 37-word wall of text. */
+  .points { grid-template-columns: 1fr 1fr; column-gap: 40px; }
 }
 .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 0; }
 /* The primary button hangs into the gutter so its label starts on the shared
@@ -262,17 +265,20 @@ ul.faq { padding-left: 0; }
 .section-media { margin: 18px 0 8px; max-width: 680px; }
 .section-media img { display: block; width: min(100%, 340px); height: auto; border-radius: var(--radius); }
 .section-media figcaption { font-size: 0.9rem; opacity: 0.85; margin-top: 6px; max-width: 60ch; }
-.page-section p, .page-section li, .legal p, .legal li, .price-wrap p, .closing p { max-width: 680px; margin-inline: auto; text-wrap: pretty; }
+/* 600px, not 680px: at 680px a Source Sans 3 body line carried about 91
+   characters at 1440px, just past the 90 a reading line should hold; 600px
+   lands the widest lines at about 85. Headings below share this pixel value. */
+.page-section p, .page-section li, .legal p, .legal li, .price-wrap p, .closing p { max-width: 600px; margin-inline: auto; text-wrap: pretty; }
 .page-section h2, .page-section h3, .closing h2, .price-wrap h2, .legal h2, .legal h3 { text-wrap: balance; }
 /* One reading measure for text and headings alike, centred in the container
    when nothing sits beside it. Headings share the body's measure as a pixel
    value: ch scales with the element's own font, so a display-size h2 capped
    at 75ch ran the full 1080px container and the right edges jumped. */
 .page-section h2, .page-section h3, .legal h1, .legal h2, .legal h3, .price-wrap h1, .price-wrap h2, .closing h2 {
-  max-width: 680px;
+  max-width: 600px;
   margin-inline: auto;
 }
-h1 { max-width: 680px; margin-inline: auto; }
+h1 { max-width: 600px; margin-inline: auto; }
 
 /* A legal page's frozen intro calls to action, and the home page's last-updated marker. */
 .legal-ctas a { margin-right: 16px; }

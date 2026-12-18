@@ -19,7 +19,7 @@
     {
       "id": "tool",
       "title": "One paste, one Harvard author–date reference",
-      "body": "Harvard's author–date shape is built in: paste a URL, DOI, ISBN or title and the entry fills in with the place of publication before the publisher, an edition marked '2nd edn.', and, on web sources, 'Available at:' followed by the access date. Fields the lookup can't verify stay visibly empty, and nothing leaves your browser."
+      "body": "Harvard's author–date shape is built in: paste a URL, DOI, ISBN or title and the entry fills in with the place of publication before the publisher, an edition marked '2nd edn.', and, on web sources, 'Available at:' followed by the access date. Fields the lookup can't verify stay visibly empty, and nothing leaves your browser. This Harvard referencing generator is the site's one citation engine preset to those rules, so every punctuation choice in the examples below is already applied for you."
     },
     {
       "id": "format-basics",
@@ -39,7 +39,7 @@
     {
       "id": "examples",
       "title": "A book, a journal article and a webpage, in Harvard form",
-      "body": "Three real entries in Harvard form — a book, a journal article, a webpage — so the style's habits are visible: single quotation marks around an article title, the place of publication before the publisher, and a webpage ending 'Available at:' with the date you read it. Direct quotations add a page number to the in-text citation; copy the shape, not the content.",
+      "body": "Three real entries in Harvard form — a book, a journal article, a webpage — so the style's habits are visible: single quotation marks around an article title, the place of publication before the publisher, and a webpage ending 'Available at:' with the date you read it. Direct quotations add a page number to the in-text citation; copy the shape, not the content. The journal entry is the [reproducibility project's report](https://doi.org/10.1126/science.aac4716), cited exactly as its publisher's record gives it.",
       "table": {
         "head": ["Source", "Reference list entry", "In-text"],
         "rows": [
@@ -52,7 +52,7 @@
     {
       "id": "which-harvard",
       "title": "Which Harvard? What to check in your brief",
-      "body": "\"Harvard\" names a family of variants rather than one fixed style — Cite Them Right, university library guides and department handbooks each adjust punctuation, italics and the order of elements slightly. This tool outputs a standard author–date Harvard form that sits within that family; where a field is variant-dependent, it is flagged so you know what to verify against your own guide before submitting. Before you start, check your assignment brief or institution's guide for the three things its variant decides:",
+      "body": "\"Harvard\" names a family of variants rather than one fixed style — [Cite Them Right](https://www.citethemright.co.uk/), university library guides and department handbooks each adjust punctuation, italics and the order of elements slightly. This tool outputs a standard author–date Harvard form that sits within that family; where a field is variant-dependent, it is flagged so you know what to verify against your own guide before submitting. Before you start, check your assignment brief or institution's guide for the three things its variant decides:",
       "table": {
         "head": ["Check your guide for", "What it decides"],
         "rows": [
@@ -103,7 +103,7 @@
     {
       "id": "get-started",
       "title": "Build your Harvard reference list from here",
-      "body": "Scroll back to the tool and generate your Harvard reference — paste a URL, DOI, ISBN or title and copy the finished entry. When the whole list needs building rather than one entry, the [bibliography generator](/bibliography-generator/) formats, sorts and de-duplicates every Harvard entry at once. Saved libraries that follow you between devices and file exports are part of the paid plans, described on the [pricing](/pricing/) page — everything on this page works free, in your browser, right now."
+      "body": "Scroll back to the tool and generate your Harvard reference — paste a URL, DOI, ISBN or title and copy the finished entry. Because this Harvard referencing generator runs entirely in your browser, the list you assemble never leaves this device. When the whole list needs building rather than one entry, the [bibliography generator](/bibliography-generator/) formats, sorts and de-duplicates every Harvard entry at once. Saved libraries that follow you between devices and file exports are part of the paid plans, described on the [pricing](/pricing/) page — everything on this page works free, in your browser, right now."
     }
   ],
   "faq": [

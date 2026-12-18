@@ -24,7 +24,22 @@
     {
       "id": "free",
       "title": "Free, and what isn't",
-      "body": "The entries themselves are free, with the limits stated plainly: this APA citation generator formats as many single references as your assignment needs, with no sign-in, no ads, and nothing expires. Work happens in this browser tab, so what you have formatted lives on this device until you copy it out. A saved library that follows you between devices, projects, and file downloads are the paid plans. If you're weighing one of those plans, the [refunds](/refund/) page explains when a payment can be reversed.",
+      "body": "The entries themselves are free, with the limits stated plainly:",
+      "layout": "points",
+      "items": [
+        {
+          "title": "As many entries as your assignment needs",
+          "body": "This APA citation generator formats as many single references as your assignment needs, with no sign-in, no ads, and nothing expires."
+        },
+        {
+          "title": "Your work stays on this device",
+          "body": "Work happens in this browser tab, so what you have formatted lives on this device until you copy it out."
+        },
+        {
+          "title": "What paid plans add",
+          "body": "A saved library that follows you between devices, plus projects and file downloads. If you're weighing one of those plans, the [refunds](/refund/) page explains when a payment can be reversed."
+        }
+      ],
       "table": {
         "head": [
           "Free on this page",

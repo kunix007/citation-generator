@@ -1,6 +1,7 @@
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { CitationTool } from "@/components/native/CitationTool";
 import { renderSection, type PageSection } from "@/components/native/SectionBlocks";
+import { inline } from "@/components/Layout";
 import { renderCopy } from "@/lib/render-copy";
 import { uiStringsFor } from "@/lib/ui-strings";
 import siteConfig from "@/lib/site-config.json";
@@ -73,7 +74,7 @@ export function CiteABookPage() {
             <h2>Questions</h2>
             {copy.faq.map((item) => (
               <details key={item.question}>
-                <summary>{item.question}</summary>
+                <summary>{inline(item.question)}</summary>
                 <p>{renderCopy(item.answer)}</p>
               </details>
             ))}

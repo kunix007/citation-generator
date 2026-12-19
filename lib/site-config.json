@@ -317,6 +317,17 @@
       "navLabel": "Reference Generator",
       "lastModified": "2026-12-18",
       "canonical": "/reference-generator/"
+    },
+    {
+      "path": "/annotated-bibliography/",
+      "contentKey": "annotated-bibliography",
+      "role": "guide",
+      "title": "How to Write an Annotated Bibliography (APA, MLA)",
+      "description": "Learn annotated bibliography format with real APA 7, MLA 9 and Chicago examples, then paste your sources into the generator to build the list fast.",
+      "index": true,
+      "navLabel": "Annotated bibliography",
+      "lastModified": "2026-12-19",
+      "canonical": "/annotated-bibliography/"
     }
   ],
   "nav": [
@@ -359,6 +370,10 @@
     {
       "label": "Contact",
       "href": "/contact/"
+    },
+    {
+      "label": "Annotated bibliography",
+      "href": "/annotated-bibliography/"
     }
   ],
   "navGroups": [],
@@ -1173,6 +1188,10 @@
         {
           "label": "Cite a journal article",
           "href": "/cite-a-journal-article/"
+        },
+        {
+          "label": "Annotated bibliography",
+          "href": "/annotated-bibliography/"
         },
         {
           "label": "Pricing",

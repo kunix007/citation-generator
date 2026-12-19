@@ -123,7 +123,7 @@
   ],
   "faq": [
     {
-      "question": "My article genuinely has no DOI — is the citation still valid?",
+      "question": "My article genuinely has no DOI — is the citation still valid? Turning the finished entries into an annotated bibliography? The [annotated bibliography guide](/annotated-bibliography/) shows what each annotation adds to the reference.",
       "answer": "Yes. A DOI is included when it exists, not invented when it does not; older and some regional journals simply lack one. Leave the DOI field empty and the generator builds the entry from the rest of the record, flagging what is missing rather than filling it with guesses."
     },
     {

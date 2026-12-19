@@ -1,0 +1,164 @@
+{
+  "title": "How to Write an Annotated Bibliography (APA, MLA)",
+  "description": "Learn annotated bibliography format with real APA 7, MLA 9 and Chicago examples, then paste your sources into the generator to build the list fast.",
+  "h1": "How to Write an Annotated Bibliography",
+  "heroText": "An annotated bibliography is a reference list — works cited, bibliography — plus a short annotation under every entry: what the source says, how good it is, and what it does for your paper. A plain bibliography just lists sources; an annotated one argues why each source belongs there. When you know the entries you need, [the bibliography generator](/bibliography-generator/) turns each DOI, ISBN or URL into a formatted entry in APA 7, MLA 9, Chicago or Harvard — free, no sign-up, the input box visible on any screen.",
+  "ctas": [
+    {
+      "label": "Build your annotated bibliography",
+      "href": "/bibliography-generator/",
+      "primary": true
+    },
+    {
+      "label": "Generate a single citation",
+      "href": "/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "annotation-formula",
+      "title": "The three-sentence annotation formula",
+      "body": "Every annotation you are asked to write can be built from three sentences, in this order. Write them as one block under the entry, and you have a working annotation that satisfies most assignment briefs.",
+      "items": [
+        {
+          "title": "Sentence 1 — summarize",
+          "body": "State in plain language what the source is about: its main question or claim and how the authors answer it. One sentence, no throat-clearing."
+        },
+        {
+          "title": "Sentence 2 — evaluate",
+          "body": "Judge the source as a source: who the authors are and their credibility, the method or evidence behind the claim, and its limits. This is the sentence most students skip — and the one graders look for."
+        },
+        {
+          "title": "Sentence 3 — connect",
+          "body": "Say how the source serves your own paper: which argument it supports, which gap it fills, or which claim it challenges."
+        }
+      ]
+    },
+    {
+      "id": "apa7-example",
+      "title": "APA 7 annotated bibliography: a complete entry",
+      "body": "Here is one real source written the way an APA 7 annotated bibliography entry should look — the reference exactly as APA 7 requires, with the annotation as a new indented block beneath it:"
+    },
+    {
+      "id": "apa7-rules",
+      "title": "APA 7 rules you can check line by line",
+      "body": "Before you submit an APA 7 annotated bibliography, check the list against these four rules:",
+      "items": [
+        {
+          "title": "The page title",
+          "body": "The list carries the bold, centered title “Annotated Bibliography” at the top — nothing else, no student name repeated above it."
+        },
+        {
+          "title": "Alphabetical order",
+          "body": "Entries are sorted by the author's surname, exactly as a plain APA reference list is."
+        },
+        {
+          "title": "Double spacing",
+          "body": "The whole page is double-spaced, reference and annotation alike — no single-spaced annotation blocks inside a double-spaced list."
+        },
+        {
+          "title": "No note headings",
+          "body": "Each annotation starts on a new indented line directly under its reference, with no separate heading such as “Annotation” or “Comment” before the note."
+        }
+      ]
+    },
+    {
+      "id": "mla-chicago",
+      "title": "MLA 9, Chicago and Harvard: where the styles diverge",
+      "body": "The annotation always does the same job; what changes is the reference above it and how far the note is indented. The four places styles diverge are the entry format, the list title, the indent of the note, and whether a note is expected at all. Match the style your assignment names:",
+      "items": [
+        {
+          "title": "MLA 9",
+          "body": "The list is titled “Annotated Bibliography” and headed Works Cited conventions: the annotation follows the Works Cited entry with the same hanging indent, as one continued block. Author order flips to first-name-first: Kaplan, Andreas M., and Michael Haenlein."
+        },
+        {
+          "title": "Chicago (bibliography style)",
+          "body": "Bibliography entries carry the annotation after the entry, set off in its own block. Chicago expects notes-bibliography citations in the text, so confirm your assignment wants bibliography style and not footnote style before you build the list."
+        },
+        {
+          "title": "Harvard",
+          "body": "Harvard variants differ between universities more than APA and MLA do; the safe move is to generate the entry with this site's [reference generator](/reference-generator/) and match the punctuation to your department's own Harvard sheet."
+        }
+      ]
+    },
+    {
+      "id": "layout-checklist",
+      "title": "Layout checklist before you submit",
+      "body": "Run this short check over the finished page. Every line is something a grader can see at a glance:",
+      "items": [
+        {
+          "title": "Hanging indent",
+          "body": "Each reference wraps with a hanging indent: first line flush left, following lines indented."
+        },
+        {
+          "title": "Sorted by surname",
+          "body": "Entries run in alphabetical order by the first author's surname — not by year, title or the order you found them."
+        },
+        {
+          "title": "Annotation aligned per style",
+          "body": "The annotation sits where your style puts it — indented under the entry in APA 7 and MLA 9, in its own block after the entry in Chicago — and stays consistent for every entry on the page."
+        },
+        {
+          "title": "One style throughout",
+          "body": "Every entry is in the same style. Scan for a stray MLA entry in an APA list; it is the easiest mark to lose."
+        }
+      ]
+    },
+    {
+      "id": "build-in-10-minutes",
+      "title": "How to assemble the list in about 10 minutes",
+      "body": "The formatting half of the job is mechanical, so hand it to the [bibliography generator](/bibliography-generator/) and spend your minutes on the annotations — the part only you can write, since the tool does not write annotations. The whole assembly looks like this:",
+      "items": [
+        {
+          "title": "1. Paste each source",
+          "body": "Copy the DOI, ISBN or URL of each source into the generator. It returns the formatted entry and shows which fields came from the source and which were inferred."
+        },
+        {
+          "title": "2. Pick the style",
+          "body": "Set the style your assignment names — APA 7, MLA 9, Chicago or Harvard — and the whole list re-sorts itself. Unsure what an entry should look like for a source type? The guides to [citing a journal article](/cite-a-journal-article/) and [citing a book](/cite-a-book/) show each field worked out."
+        },
+        {
+          "title": "3. Add your annotations",
+          "body": "Under each generated entry, write your own three-sentence annotation using the formula above. The tool builds the list; the judgment in the notes stays yours."
+        }
+      ]
+    },
+    {
+      "id": "common-mistakes",
+      "title": "Three mistakes that lose marks",
+      "body": "Most lost points on annotated bibliographies come from the same three slips. Each is easy to avoid once you can name it:",
+      "items": [
+        {
+          "title": "An annotation that only summarizes",
+          "body": "A note that retells the source without sentence 2 — the evaluation — is a summary, not an annotation. Graders read for the evaluative sentence; if it is missing, the entry does half its job."
+        },
+        {
+          "title": "Entries not alphabetized, or missing the hanging indent",
+          "body": "A list out of surname order, or references that wrap flush left, reads as a list nobody checked. The checklist above catches both in under a minute."
+        },
+        {
+          "title": "Mixing citation styles in one list",
+          "body": "An APA reference beside an MLA one, or a Chicago note under an APA entry, breaks the list even when every individual entry is correct. Generate all entries in one style from the start so it cannot happen."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is an annotation the same as an abstract?",
+      "answer": "No. An abstract is the paper's own summary of itself, printed at the top of the article; an annotation is your judgment of the source — including whether it is credible and what it does for your paper. Copying an abstract into your annotation is one of the things graders notice first."
+    },
+    {
+      "question": "How long should an annotation be?",
+      "answer": "Most assignments expect the three-sentence formula as a single short paragraph — a few sentences per source. If your brief gives a word count, it replaces that default; otherwise three sentences, no more."
+    },
+    {
+      "question": "Does every source on the list need an annotation?",
+      "answer": "Yes. An annotated bibliography annotates every entry — a note under some references and not others reads as an unfinished list. The rare exception is an assignment that only asks you to annotate key sources; if the brief says that, follow the brief."
+    },
+    {
+      "question": "How do I write one when the assignment names no style?",
+      "answer": "Default to the citation convention your course already uses — APA for most social sciences, MLA for humanities — and say so in a note to your instructor. The annotation formula is identical in every style, so the writing does not change; only the entries do."
+    }
+  ]
+}

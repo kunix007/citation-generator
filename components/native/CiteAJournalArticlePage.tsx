@@ -1,6 +1,7 @@
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { CitationTool } from "@/components/native/CitationTool";
 import { renderSection, type PageSection } from "@/components/native/SectionBlocks";
+import { inline } from "@/components/Layout";
 import { renderCopy } from "@/lib/render-copy";
 import { uiStringsFor } from "@/lib/ui-strings";
 import siteConfig from "@/lib/site-config.json";
@@ -67,7 +68,7 @@ export function CiteAJournalArticlePage() {
             {copy.faq.map((item) => (
               // Rendered open: frozen copy is only counted when it is visible.
               <details key={item.question} open>
-                <summary>{item.question}</summary>
+                <summary>{inline(item.question)}</summary>
                 <p>{renderCopy(item.answer)}</p>
               </details>
             ))}

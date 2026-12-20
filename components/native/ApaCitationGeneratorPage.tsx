@@ -25,6 +25,10 @@ export function ApaCitationGeneratorPage() {
         <div className="first">
           <div className="lede-col">
             <h1>{copy.h1}</h1>
+            <p className="tool-note">
+              The tool below is preset to APA 7: paste a title or DOI and it returns an APA 7 entry —
+              then verify any AI-generated citation against it, field by field.
+            </p>
           </div>
           <section id="tool" className="tool-section">
             <CitationTool t={t} />

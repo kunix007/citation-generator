@@ -235,7 +235,7 @@
     {
       "id": "chicago-system-choice",
       "title": "Notes-bibliography or author-date: how to choose",
-      "body": "Chicago 17 comes in two systems. Notes-bibliography cites in numbered footnotes backed by a bibliography — the norm in history, literature and the arts. Author-date cites as (Author Year) backed by a reference list — the norm in the sciences and social sciences. The style menu on this page formats the notes form, the system most assignments that name Chicago ask for; your word processor does the footnote numbering itself.",
+      "body": "Chicago 17 comes in two systems. Notes-bibliography cites in numbered footnotes backed by a bibliography — the norm in history, literature and the arts. Author-date cites as (Author Year) backed by a reference list — the norm in the sciences and social sciences. The style menu on this page formats the notes form, the system most assignments that name Chicago ask for. When one source is cited again after its first note, Chicago 17 asks for a shortened note — surname, short title, page — instead of the full form the tool returns.",
       "table": {
         "head": ["You are writing for", "Pick"],
         "rows": [
@@ -337,7 +337,7 @@
       "question": "Can I cite a book by ISBN or a journal article by DOI?"
     },
     {
-      "answer": "Choose Chicago in the style menu. This page's Chicago output is the notes form — author, title, and source — not Chicago author-date; the footnote numbering itself is done in your word processor.",
+      "answer": "Choose Chicago in the style menu. This page's Chicago output is the notes form — author, title, and source — not Chicago author-date. To place one: copy the note, insert a footnote in your document, and paste the note text in.",
       "question": "Does the Chicago option give footnotes?"
     }
   ],

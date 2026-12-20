@@ -46,7 +46,7 @@
       "items": [
         {
           "title": "Works-cited entry",
-          "body": "Author, A. A. “Title of the Article.” Journal Name, vol. #, no. #, Year, pp. ##–##. Add the DOI as https://doi.org/xxxxx when the article has one."
+          "body": "The works-cited entry follows the MLA line in the formula table above: the volume and issue are spelled out — “vol. 53, no. 1”, comma-separated after the journal name — and the DOI, when the article has one, closes the entry as https://doi.org/xxxxx."
         },
         {
           "title": "In-text citation",
@@ -61,7 +61,7 @@
       "items": [
         {
           "title": "Bibliography entry",
-          "body": "Author, A. A., and B. B. Author. “Title of the Article.” Journal Name Volume, no. # (Year): page range. https://doi.org/xxxxx"
+          "body": "The bibliography entry follows the Chicago line in the formula table above, and keeps the article title in headline capitalisation — “Users of the World, Unite!” — where APA keeps sentence case. The entry ends with a full stop even when it closes on the DOI."
         },
         {
           "title": "Footnote",
@@ -76,7 +76,7 @@
       "items": [
         {
           "title": "Reference-list entry",
-          "body": "Author, A.A. and Author, B.B. (Year) ‘Title of the article’, Journal Name, Volume(Issue), pp. ##–##."
+          "body": "The reference-list entry follows the Harvard line in the formula table above: the volume keeps its bare number — 53(1), no “vol.” — and page ranges keep their “pp.”. Departments that end each entry without a final full stop are following the common Harvard habit."
         },
         {
           "title": "In-text citation",

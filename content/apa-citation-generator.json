@@ -130,7 +130,7 @@
     {
       "id": "edition-switch",
       "title": "APA 7 vs the 6th edition: the four slips the switch causes",
-      "body": "Most APA mistakes a marker sees are 6th-edition habits carried over. The current edition dropped two elements and changed how two others are written, so an entry built on an old template reads as out of date before a single fact is checked. The [APA Style](https://apastyle.apa.org/) site publishes the guidance behind each change.",
+      "body": "Most APA mistakes a marker sees are 6th-edition habits carried over. The current edition dropped two elements and changed how two others are written, so an entry built on an old template reads as out of date before a single fact is checked. None of the four needs a hand repair here: the tool on this page formats in the current edition from the first paste.",
       "table": {
         "head": ["The 6th-edition habit", "What APA 7 asks for"],
         "rows": [
@@ -196,6 +196,70 @@
           ["Working from a journal article", "The [journal article guide](/cite-a-journal-article/) shows the entry in all four styles, built from the article's DOI."]
         ]
       }
+    },
+    {
+      "id": "ai-citation",
+      "title": "Can an AI make your APA 7 citation?",
+      "body": "Yes — and a keyword search for a citation ai generator apa turns up two very different answers behind the same phrase. A generative AI citation tool predicts what an APA 7 entry probably looks like; it does not look your source up, so an author, year or publisher can be invented outright, and a confident mistake is still a mistake a marker will find. A citation creator for APA format works the other way round: this page's tool takes the title or DOI you paste, finds the real bibliographic record behind it, and builds the APA 7 entry from what the record actually says — and leaves empty, visibly, every field it cannot verify.",
+      "items": [
+        {
+          "title": "What AI drafts well",
+          "body": "The shape of the entry: element order, italics on book titles, sentence case on article titles, the (Author, year) pattern in-text."
+        },
+        {
+          "title": "What an AI guess cannot be trusted for",
+          "body": "The facts. A model asked about a real paper can print a plausible author-year pair for a source that says something else — the exact fields APA marks you on."
+        },
+        {
+          "title": "What the record-based engine does instead",
+          "body": "It matches your paste against library and publisher records, then formats only the fields the record confirms. The APA 7 entry comes from evidence, not prediction."
+        }
+      ]
+    },
+    {
+      "id": "ai-example",
+      "title": "One real example: title in, record out, APA 7 entry",
+      "body": "Here is the whole path end to end. Paste a book title into the tool above and the lookup returns the source's bibliographic record — the author, year and publisher a library catalogue holds — then formats the APA 7 entry from it.",
+      "table": {
+        "head": ["Title in", "The record out", "The APA 7 entry"],
+        "rows": [
+          ["Thinking, fast and slow", "Daniel Kahneman · 2011 · a book · Farrar, Straus and Giroux", "Kahneman, D. (2011). *Thinking, fast and slow.* Farrar, Straus and Giroux."],
+          ["Thinking, fast and slow — in-text", "—", "(Kahneman, 2011)"]
+        ]
+      }
+    },
+    {
+      "id": "verify-fields",
+      "title": "Check an AI citation: the four fields to verify",
+      "body": "If an AI tool drafted your entry, four fields decide whether it survives a marker's check. Verify each against the source itself before the entry joins your reference list:",
+      "table": {
+        "head": ["The field", "Where an AI guess slips", "The APA 7 check"],
+        "rows": [
+          ["Author", "Initials invented, surnames and given names swapped, group authors cut short.", "Surname first, then initials (Kahneman, D.); group authors written out in full."],
+          ["Year", "Taken from a reprint, a site footer or the page you landed on rather than the edition you used.", "The copyright year of the edition you actually read."],
+          ["Title", "Capitalised like a headline, or italics on the wrong element.", "Sentence case throughout; the title of a book or journal in italics, an article title not."],
+          ["Source", "A DOI that resolves nowhere, or a homepage link standing in for the publisher.", "A full https://doi.org/ link when one exists; otherwise the publisher's name, no city."]
+        ]
+      }
+    },
+    {
+      "id": "verify-below",
+      "title": "Verify it below — paste the same title",
+      "body": "Scroll back to the tool, paste the same title you gave the AI citation generator, and set the four fields above beside what the lookup returns. Where the record fills a field the AI left vague, trust the record; where the two agree, the entry is safe to copy. The engine runs on this page, preset to APA 7 — no second paste into another site, and the in-text form comes back with the reference.",
+      "steps": [
+        {
+          "title": "Paste the same title",
+          "body": "The APA 7 preset is already selected — type the title into the entry box, or its DOI if you have one."
+        },
+        {
+          "title": "Compare the four fields",
+          "body": "Author, year, title, source: whatever the record confirms is filled; whatever it cannot confirm is left visibly empty instead of guessed."
+        },
+        {
+          "title": "Copy what agrees",
+          "body": "Take the reference and its in-text form into your list once both entries say the same thing on all four fields."
+        }
+      ]
     }
   ],
   "faq": [

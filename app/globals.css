@@ -56,7 +56,9 @@ a { color: inherit; }
   margin: 0 auto;
   padding: 16px 20px 36px;
   display: grid;
-  grid-template-columns: 1fr;
+  /* minmax(0, 1fr): a wide .copy-table inside .ss-scroll must scroll in its own
+     track, not push the shared track (and the whole page) past the viewport. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
   align-items: start;
 }
@@ -178,7 +180,7 @@ label.field > span { color: var(--ink); background: var(--surface); }
 .contact-form textarea { min-height: 140px; font: inherit; }
 ul.faq { padding-left: 0; }
 .faq details { margin: 0 0 12px; padding: 0; }
-.faq summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; padding-left: 0; margin-left: 0; list-style: none; }
+.faq summary { cursor: pointer; min-height: 44px; display: block; padding-left: 0; margin-left: 0; list-style: none; }
 .faq summary::-webkit-details-marker { display: none; }
 .faq details p { margin: 0 0 8px; }
 @media (max-width: 800px) {
@@ -186,7 +188,7 @@ ul.faq { padding-left: 0; }
   .phone-nav { display: block; margin-left: auto; }
   .phone-nav summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
   .phone-panel { display: flex; flex-direction: column; gap: 8px; background: #1c463b; padding: 12px; border-radius: 8px; }
-  .first { grid-template-columns: 1fr; padding-top: 16px; }
+  .first { grid-template-columns: minmax(0, 1fr); padding-top: 16px; }
   h1 { font-size: 2rem; }
 }
 @keyframes arrive { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }

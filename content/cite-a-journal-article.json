@@ -3,6 +3,7 @@
   "description": "Cite a journal article in APA 7, MLA 9, Chicago and Harvard with real worked examples, common-mistake fixes, and a free DOI-to-citation tool. No sign-up, no ads.",
   "lastUpdated": "2026-12-14",
   "h1": "How to Cite a Journal Article (APA, MLA, Chicago & Harvard)",
+  "toolHint": "Paste a DOI into this site’s generator and get all four citation styles in one click.",
   "heroText": "A journal-article citation has the same bones in every style — authors, year, article title, journal, volume, issue, pages, DOI — the order and punctuation change. Below are the reference-list entry and the in-text form for APA 7, MLA 9, Chicago and Harvard, each checked against a real article with a DOI, plus the mistakes that cost marks. If you already have the DOI, paste it into the tool at the top of the page and copy the finished entry.",
   "ctas": [
     {
@@ -12,6 +13,17 @@
     }
   ],
   "sections": [
+    {
+      "id": "citation-elements",
+      "title": "What a journal-article citation is made of: one formula per style",
+      "body": "Every style builds its entry from the same eight elements — authors, year, article title, journal, volume, issue, pages, DOI. Only the order and punctuation change, and each style compresses the whole job into one line:",
+      "items": [
+        { "title": "APA 7", "body": "Author, A. A. (Year). Title of the article. Journal Name, Volume(Issue), pages. https://doi.org/xxxx" },
+        { "title": "MLA 9", "body": "Author, A. A. “Title of the Article.” Journal Name, vol. #, no. #, Year, pp. ##–##." },
+        { "title": "Chicago 17", "body": "Author, A. A., and B. B. Author. “Title of the Article.” Journal Name Volume, no. # (Year): pages. https://doi.org/xxxx" },
+        { "title": "Harvard", "body": "Author, A.A. and Author, B.B. (Year) ‘Title of the article’, Journal Name, Volume(Issue), pp. ##–##." }
+      ]
+    },
     {
       "id": "apa-7",
       "title": "APA 7: reference list and in-text",
@@ -87,6 +99,16 @@
       }
     },
     {
+      "id": "common-variants",
+      "title": "Common variants: no DOI, many authors, published online first",
+      "items": [
+        { "title": "No DOI", "body": "Older and some regional journals simply lack one, and a citation without a DOI is still valid. Leave the field empty and the generator builds the entry from the rest of the record; APA 7 asks for a URL only when the article sits on a non-academic website." },
+        { "title": "Many authors", "body": "Two authors keep both names in every style. From three, MLA 9 switches to the first author plus “et al.”; Chicago 17 names up to three in a note and uses the first author plus “et al.” from four, while the bibliography lists every author; APA 7 lists up to twenty." },
+        { "title": "Published online first", "body": "An article posted ahead of its issue has no volume or page range yet: cite the year it went online, the DOI, and in APA 7 the note “Advance online publication.” Update the entry once the issue is assigned." }
+      ],
+      "layout": "points"
+    },
+    {
       "id": "common-mistakes",
       "title": "Three mistakes journals catch out",
       "body": "The same three problems turn up on marked reference lists for journal articles. Each has a quick fix.",
@@ -113,7 +135,7 @@
     {
       "id": "free-tool",
       "title": "Four styles from one DOI, no paywall",
-      "body": "Paste one article's DOI and the tool returns the finished journal-article entry in all four styles at once, so the style your brief names is already on screen: no sign-up, no ads, no limit on how many articles you cite. When the rest of your reference list is monographs, [cite a book](/cite-a-book/) on its own page; when one of your sources is a webpage, [cite a website](/cite-a-website/) on its own page; when your whole assignment is APA-only, the [APA citation generator](/apa-citation-generator/) keeps one style on screen. Ready to compile a full list? The [bibliography generator](/bibliography-generator/) assembles and sorts the whole reference page."
+      "body": "Paste one article's DOI and the tool returns the finished journal-article entry in all four styles at once, so the style your brief names is already on screen: no sign-up, no ads, no limit on how many articles you cite. When the rest of your reference list is monographs, [cite a book](/cite-a-book/) on its own page; when one of your sources is a webpage, [cite a website](/cite-a-website/) on its own page; when your whole assignment is APA-only, the [APA citation generator](/apa-citation-generator/) keeps one style on screen. Ready to compile a full list? The [bibliography generator](/bibliography-generator/) assembles and sorts the whole reference page. Have the DOI in hand? [Paste it into the generator at the top of this page](/cite-a-journal-article/#tool) and copy all four finished styles in one click."
     },
     {
       "id": "back-to-tool",

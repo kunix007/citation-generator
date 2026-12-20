@@ -2,6 +2,7 @@
   "title": "Free Citation Generator: APA 7, MLA 9, Chicago, Harvard — No Sign-up",
   "description": "Free citation generator for APA 7, MLA 9, Chicago, and Harvard referencing. Paste a DOI, ISBN, or title. No sign-up, no ads, and missing fields are marked.",
   "h1": "Citation generator",
+  "toolHint": "This site’s generator: paste a DOI, ISBN, or URL and it fetches the metadata for you, then formats the Chicago 17 citation and bibliography entry directly — copyable, no ads, no sign-in.",
   "lastUpdated": "2026-12-10",
   "heroText": "Paste a DOI, ISBN, or title and get one ready-to-paste entry in APA 7, MLA 9, Chicago, or Harvard referencing — free, no account, no ads.",
   "ctas": [
@@ -207,6 +208,123 @@
         ]
       },
       "title": "MLA 9 mistakes that cost marks"
+    },
+    {
+      "id": "chicago-first-screen",
+      "title": "Chicago on this page: paste a DOI, ISBN, or URL for a Chicago 17 citation in one click",
+      "body": "This page doubles as a Chicago citation generator. Choose Chicago in the style menu, paste a DOI, an ISBN, or a web address into the first field, and press Format reference: the public record is fetched right here in this tab and the Chicago 17 entry comes back with a Copy reference button beside it — no account, no ads, nothing sent away to be styled."
+    },
+    {
+      "id": "chicago-three-steps",
+      "title": "Three steps to a Chicago 17 entry, then copy it into Word or Google Docs",
+      "steps": [
+        {
+          "title": "Paste the identifier",
+          "body": "Choose Chicago in the style menu and paste a DOI, ISBN, or URL into the first field."
+        },
+        {
+          "title": "Check the record it fetched",
+          "body": "Author, Year, Title and Source sit behind “More options”; fill anything the record left out — a missing field stays in square brackets until you do."
+        },
+        {
+          "title": "Copy into Word or Google Docs",
+          "body": "Press Copy reference, or Download .rtf and open the file. Paste with the hanging indent set in your word processor: Home → Paragraph → Indentation → Special → Hanging, 0.5 in in Word; Format → Align & indent → Indentation options → Hanging, 0.5 in in Google Docs."
+        }
+      ]
+    },
+    {
+      "id": "chicago-system-choice",
+      "title": "Notes-bibliography or author-date: how to choose",
+      "body": "Chicago 17 comes in two systems. Notes-bibliography cites in numbered footnotes backed by a bibliography — the norm in history, literature and the arts. Author-date cites as (Author Year) backed by a reference list — the norm in the sciences and social sciences. The style menu on this page formats the notes form, the system most assignments that name Chicago ask for; your word processor does the footnote numbering itself.",
+      "table": {
+        "head": ["You are writing for", "Pick"],
+        "rows": [
+          ["History, literature, the arts — most briefs that name Chicago", "Notes-bibliography: the system this page formats"],
+          ["Natural or social sciences", "Author-date: match your department sheet instead"]
+        ]
+      }
+    },
+    {
+      "id": "chicago-examples",
+      "title": "Real examples, checked element by element: a book and a journal article in Chicago 17",
+      "table": {
+        "head": [
+          "Chicago 17 asks for",
+          "The book — Kahneman’s Thinking, Fast and Slow (ISBN 9780374533557)",
+          "The article — Kaplan & Haenlein, doi.org/10.1016/j.bushor.2009.09.003"
+        ],
+        "rows": [
+          [
+            "Bibliography entry",
+            "Kahneman, Daniel. Thinking, Fast and Slow. New York: Farrar, Straus and Giroux, 2011.",
+            "Kaplan, Amy M., and Michael Haenlein. “Users of the World, Unite! The Challenges and Opportunities of Social Media.” Business Horizons 53, no. 1 (2010): 59–68. https://doi.org/10.1016/j.bushor.2009.09.003."
+          ],
+          [
+            "First footnote",
+            "1. Daniel Kahneman, Thinking, Fast and Slow (New York: Farrar, Straus and Giroux, 2011), 244.",
+            "1. Amy M. Kaplan and Michael Haenlein, “Users of the World, Unite! The Challenges and Opportunities of Social Media,” Business Horizons 53, no. 1 (2010): 60, https://doi.org/10.1016/j.bushor.2009.09.003."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "chicago-note-vs-bibliography",
+      "title": "Footnote vs bibliography entry: indentation and page numbers",
+      "body": "The two Chicago forms carry the same facts in a different dress — the footnote runs the name in normal order and cites one page; the bibliography inverts the name and carries the whole range.",
+      "table": {
+        "head": ["", "The first footnote", "The bibliography entry"],
+        "rows": [
+          ["Author’s name", "Normal order: Daniel Kahneman", "Inverted: Kahneman, Daniel."],
+          ["Page numbers", "Only the page you actually cite, after a comma: 244.", "The article’s full range: 59–68."],
+          ["Indentation", "Each note starts at the footnote number your word processor inserts.", "A 0.5 in hanging indent — set in Word or Google Docs, because the tool returns plain text."]
+        ]
+      }
+    },
+    {
+      "id": "chicago-vs-mla-apa",
+      "title": "Chicago vs MLA and APA at a glance",
+      "table": {
+        "head": ["", "Chicago 17 (notes)", "MLA 9", "APA 7"],
+        "rows": [
+          ["In-text form", "A footnote — never parentheses", "(Sandoval 46)", "(Sandoval, 2018)"],
+          ["First names", "Spelled out", "Spelled out", "Initials: Sandoval, D."],
+          ["The year", "Near the end of the entry", "After the container", "Right after the author"],
+          ["Article titles", "Quotation marks, headline case", "Quotation marks, headline case", "Sentence case, no quotation marks"],
+          ["Volume and issue", "vol. 53, no. 1", "vol. 53, no. 1", "53(1)"]
+        ]
+      }
+    },
+    {
+      "id": "chicago-mistakes",
+      "title": "Common Chicago mistakes, answered",
+      "layout": "points",
+      "items": [
+        {
+          "title": "The name order mixed up",
+          "body": "The note runs first names first — Daniel Kahneman — while the bibliography inverts it: Kahneman, Daniel. The one slip markers catch first."
+        },
+        {
+          "title": "The page range dragged into the note",
+          "body": "A note cites the page you are on: 244. The bibliography carries the full range: 59–68."
+        },
+        {
+          "title": "An access date added to a DOI",
+          "body": "A DOI is a permanent address; Chicago 17 wants an access date only when a source has no DOI and no fixed publication date."
+        },
+        {
+          "title": "The journal’s italics lost",
+          "body": "The journal title takes the italics and carries the volume; the article title takes quotation marks and sits before it."
+        },
+        {
+          "title": "Footnote numbers typed by hand",
+          "body": "Let your word processor number them: the tool returns the note text, and inserting it as a footnote numbers it automatically."
+        }
+      ]
+    },
+    {
+      "id": "chicago-back-to-tool",
+      "title": "Back to the tool and format your Chicago 17 entry",
+      "body": "[Choose Chicago at the top of this page](/#tool), paste a DOI, ISBN, or URL, and press Format reference — the Chicago 17 citation and bibliography entry are back on screen in one click, ready to copy."
     }
   ],
   "faq": [

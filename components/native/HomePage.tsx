@@ -11,6 +11,7 @@ export function HomePage() {
   const t = uiStringsFor(siteConfig.language);
   const copy = home as {
     h1: string;
+    toolHint?: string;
     heroText?: string;
     lastUpdated?: string;
     sections: PageSection[];
@@ -25,6 +26,8 @@ export function HomePage() {
         <div className="first">
           <div className="lede-col">
             <h1>{copy.h1}</h1>
+            {/* One short hint after the H1, as the plan asks; the shared tool-note class. */}
+            {copy.toolHint ? <p className="tool-note">{copy.toolHint}</p> : null}
           </div>
           <section id="tool" className="tool-section">
             <CitationTool t={t} />

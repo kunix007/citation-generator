@@ -14,6 +14,7 @@ export function CiteAJournalArticlePage() {
   const t = uiStringsFor(siteConfig.language);
   const copy = page as {
     h1: string;
+    toolHint?: string;
     heroText?: string;
     lastUpdated?: string;
     ctas?: PageCta[];
@@ -28,6 +29,8 @@ export function CiteAJournalArticlePage() {
         <div className="first">
           <div className="lede-col">
             <h1>{copy.h1}</h1>
+            {/* One short hint after the H1, as the plan asks; the shared tool-note class. */}
+            {copy.toolHint ? <p className="tool-note">{copy.toolHint}</p> : null}
           </div>
           {/* The site's citation engine, this page's own tool anchor. */}
           <section id="tool" className="tool-section">

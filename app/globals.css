@@ -209,7 +209,10 @@ ul.faq { padding-left: 0; }
 .copy-table { width: 100%; border-collapse: collapse; background: #1c463b; border-radius: var(--radius); font-size: 0.95rem; }
 .copy-table th, .copy-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .copy-table thead th { font-family: var(--display); font-weight: 600; }
-.copy-table tbody th { min-width: 10rem; }
+/* th (not just tbody th): on a 390px phone the table's three columns gave the
+   header cell ~101px and "The in-text form" wrapped to three lines; a shared
+   10rem floor lets .ss-scroll scroll instead of squeezing the label. */
+.copy-table th { min-width: 10rem; }
 .ss-scroll { overflow-x: auto; }
 .section-media { margin: 18px 0 10px; }
 .section-media img { display: block; width: min(100%, 340px); height: auto; border-radius: var(--radius); }
@@ -260,7 +263,7 @@ ul.faq { padding-left: 0; }
 .copy-table { width: 100%; border-collapse: collapse; background: #1c463b; border-radius: var(--radius); font-size: 0.95rem; }
 .copy-table th, .copy-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line, rgba(255, 255, 255, 0.25)); vertical-align: top; }
 .copy-table thead th { font-family: var(--display); font-weight: 600; }
-.copy-table tbody th { min-width: 10rem; }
+.copy-table th { min-width: 10rem; }
 .ss-scroll { overflow-x: auto; }
 .section-media { margin: 18px 0 8px; max-width: 680px; }
 .section-media img { display: block; width: min(100%, 340px); height: auto; border-radius: var(--radius); }

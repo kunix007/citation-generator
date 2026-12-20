@@ -349,3 +349,25 @@ main > .page-section > :first-child,
 main > .closing > :first-child { margin-top: 0; }
 main > .page-section > :last-child,
 main > .closing > :last-child { margin-bottom: 0; }
+
+/* Post-launch repair: ul.points as scannable tiles. Three to five bold-lead
+   items of ~28 words stacked edge to edge under one another read as a wall
+   of prose. Each item now sits in its own card with a gold check before the
+   lead phrase, so the eye lands once per item; desktop keeps the two-column
+   split the media query above already gives .points. */
+.points { gap: 12px; }
+.points li {
+  border-bottom: 0;
+  max-width: none;
+  margin-inline: 0;
+  background: #1c463b;
+  border-radius: var(--radius);
+  padding: 12px 16px;
+}
+.points li strong { display: flex; align-items: baseline; gap: 8px; }
+.points li strong::before {
+  content: "✓";
+  color: var(--gold);
+  font-weight: 700;
+  flex: none;
+}

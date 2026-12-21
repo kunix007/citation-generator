@@ -52,10 +52,6 @@
           "title": "You give the identifier"
         },
         {
-          "body": "Author, Year, Title, and Source sit behind “More options” in the tool, ready for a detail the record is missing.",
-          "title": "Optional fields fold away"
-        },
-        {
           "body": "All four styles are applied in this tab — the line is never sent away to be styled.",
           "title": "The style is applied here"
         },
@@ -212,7 +208,7 @@
     {
       "id": "chicago-first-screen",
       "title": "Chicago on this page: paste a DOI, ISBN, or URL for a Chicago 17 citation in one click",
-      "body": "This page doubles as a Chicago citation generator. Choose Chicago in the style menu, paste a DOI, an ISBN, or a web address into the first field, and press Format reference: the public record is fetched right here in this tab and the Chicago 17 entry comes back with a Copy reference button beside it — no account, no ads, nothing sent away to be styled."
+      "body": "This page doubles as a Chicago citation generator. The same tool, set to Chicago, fetches the public record right here in this tab and returns the Chicago 17 entry as a numbered footnote backed by its bibliography line, with Copy reference and Download .rtf beside it — no account, no ads, nothing sent away to be styled."
     },
     {
       "id": "chicago-three-steps",
@@ -220,22 +216,35 @@
       "steps": [
         {
           "title": "Paste the identifier",
-          "body": "Choose Chicago in the style menu and paste a DOI, ISBN, or URL into the first field."
+          "body": "Pick Chicago in the style menu, then paste a DOI, ISBN, or URL into the first field."
         },
         {
           "title": "Check the record it fetched",
-          "body": "Author, Year, Title and Source sit behind “More options”; fill anything the record left out — a missing field stays in square brackets until you do."
+          "body": "Fill anything the record left out behind “More options” — a missing field stays in square brackets until you do."
         },
         {
           "title": "Copy into Word or Google Docs",
-          "body": "Press Copy reference, or Download .rtf and open the file. Paste with the hanging indent set in your word processor: Home → Paragraph → Indentation → Special → Hanging, 0.5 in in Word; Format → Align & indent → Indentation options → Hanging, 0.5 in in Google Docs."
+          "body": "Press Copy reference, or Download .rtf and open the file, then paste with a hanging indent:"
         }
-      ]
+      ],
+      "table": {
+        "head": ["Where you paste", "Hanging indent, 0.5 in"],
+        "rows": [
+          ["Word", "Home → Paragraph → Indentation → Special → Hanging"],
+          ["Google Docs", "Format → Align & indent → Indentation options → Hanging"]
+        ]
+      }
     },
     {
       "id": "chicago-system-choice",
       "title": "Notes-bibliography or author-date: how to choose",
-      "body": "Chicago 17 comes in two systems. Notes-bibliography cites in numbered footnotes backed by a bibliography — the norm in history, literature and the arts. Author-date cites as (Author Year) backed by a reference list — the norm in the sciences and social sciences. The style menu on this page formats the notes form, the system most assignments that name Chicago ask for. When one source is cited again after its first note, Chicago 17 asks for a shortened note — surname, short title, page — instead of the full form the tool returns.",
+      "body": "Chicago 17 comes in two systems; pick from the assignment sheet, not preference.",
+      "items": [
+        { "title": "Notes-bibliography", "body": "Cites in numbered footnotes backed by a bibliography — the norm in history, literature and the arts, and the system most assignments that name Chicago ask for." },
+        { "title": "Author-date", "body": "Cites as (Author Year) backed by a reference list — the norm in the sciences and social sciences." },
+        { "title": "Citing a source again", "body": "Chicago 17 asks for a shortened note — surname, short title, page — instead of the full form the tool returns." }
+      ],
+      "layout": "points",
       "table": {
         "head": ["You are writing for", "Pick"],
         "rows": [

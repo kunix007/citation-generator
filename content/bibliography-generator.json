@@ -37,7 +37,7 @@
     {
       "id": "styles-sources",
       "title": "Books, articles and websites — in whichever style your brief names",
-      "body": "Bibliographies are mostly built from three kinds of source, and the bibliography generator takes all three in a single list, sorted together. The style is yours to choose, and it isn't a commitment: switching styles re-formats every entry already in the list and re-sorts the whole page to the new style's ordering rules, without retyping a word. The entries follow each style's own published guidance — the [MLA Style Center](https://style.mla.org/) on works-cited lists, [APA Style](https://apastyle.apa.org/) on reference lists — not a private approximation of it."
+      "body": "Bibliographies are mostly built from three kinds of source, and the bibliography generator takes all three in a single list, sorted together. The style is yours to choose, and it isn't a commitment: switching styles re-formats every entry already in the list and re-sorts the whole page to the new style's ordering rules, without retyping a word. The entries follow each style's own published guidance — the [MLA Style Center](https://style.mla.org/) on works-cited lists, [APA Style](https://apastyle.apa.org/) on reference lists — not a private approximation of it. If your list is due in Chicago, the [Chicago citation generator](/chicago-citation-generator/) formats the same three source kinds as numbered footnotes and bibliography lines."
     },
     {
       "id": "sorting",

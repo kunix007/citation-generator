@@ -15,6 +15,7 @@ import { TermsPage } from "./TermsPage";
 import { ApaCitationGeneratorPage } from "./ApaCitationGeneratorPage";
 import { BibliographyGeneratorPage } from "./BibliographyGeneratorPage";
 import { HarvardReferencingGeneratorPage } from "./HarvardReferencingGeneratorPage";
+import { ChicagoCitationGeneratorPage } from "./ChicagoCitationGeneratorPage";
 import { CiteABookPage } from "./CiteABookPage";
 import { CiteAJournalArticlePage } from "./CiteAJournalArticlePage";
 import { CiteAWebsitePage } from "./CiteAWebsitePage";
@@ -36,6 +37,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/apa-citation-generator/": ApaCitationGeneratorPage,
   "/bibliography-generator/": BibliographyGeneratorPage,
   "/harvard-referencing-generator/": HarvardReferencingGeneratorPage,
+  "/chicago-citation-generator/": ChicagoCitationGeneratorPage,
   "/cite-a-book/": CiteABookPage,
   "/cite-a-journal-article/": CiteAJournalArticlePage,
   "/cite-a-website/": CiteAWebsitePage,

@@ -120,6 +120,10 @@
     {
       "question": "Does Harvard need a separate bibliography as well as the reference list?",
       "answer": "Usually no: the reference list covers what you cited, and that's all most briefs ask for. Some departments want an extra list of sources you read but didn't cite — if yours does, it goes after the reference list under its own heading."
+    },
+    {
+      "question": "What if my brief names Chicago instead of Harvard?",
+      "answer": "Use the [Chicago citation generator](/chicago-citation-generator/) — the same tool preset to Chicago 17, which cites in numbered footnotes and ends the paper with a full bibliography instead of author–date in-text citations."
     }
   ]
 }

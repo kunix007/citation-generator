@@ -328,6 +328,17 @@
       "navLabel": "Annotated bibliography",
       "lastModified": "2026-12-19",
       "canonical": "/annotated-bibliography/"
+    },
+    {
+      "path": "/chicago-citation-generator/",
+      "contentKey": "chicago-citation-generator",
+      "role": "tool_variant",
+      "title": "Chicago Citation Generator — Free Chicago 17 Tool",
+      "description": "Free Chicago citation generator for notes-bibliography and author-date. Paste a DOI, ISBN, or URL and get footnotes and bibliography entries. No sign-up.",
+      "index": true,
+      "navLabel": "Chicago",
+      "lastModified": "2026-12-21",
+      "canonical": "/chicago-citation-generator/"
     }
   ],
   "nav": [
@@ -346,6 +357,10 @@
     {
       "label": "Harvard",
       "href": "/harvard-referencing-generator/"
+    },
+    {
+      "label": "Chicago",
+      "href": "/chicago-citation-generator/"
     },
     {
       "label": "Cite a book",

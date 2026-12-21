@@ -193,6 +193,7 @@
         "rows": [
           ["The other three styles", "MLA 9, Chicago and Harvard are handled by the same generator on the [homepage](/), and an entry you've already pasted re-formats to the new style without retyping."],
           ["The rest of your paper is cited in Harvard", "The [Harvard referencing generator](/harvard-referencing-generator/) is the same tool preset to that style, with Harvard's rules and examples."],
+          ["Your next brief names Chicago", "The [Chicago citation generator](/chicago-citation-generator/) is the same tool preset to Chicago 17, with the note and bibliography forms."],
           ["Working from a journal article", "The [journal article guide](/cite-a-journal-article/) shows the entry in all four styles, built from the article's DOI."]
         ]
       }

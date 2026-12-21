@@ -145,14 +145,15 @@
       "id": "entry-gaps",
       "title": "Filling the gaps in an entry: publisher, date, DOI",
       "body": "Real sources arrive incomplete — a scan with no date, a self-published report with no publisher, an article whose DOI never reached the database. APA's rule is the same for each: leave the element out or mark it, never guess.",
-      "items": [
-        { "title": "How the generator shows the gap", "body": "Paste the source into the generator above and it fills what the DOI, ISBN or page metadata carries, then leaves every field it could not verify as a bracketed placeholder — [Author], [Year], [Title] or [Source] — so the gap stays visible inside the entry itself." },
-        { "title": "How you fill it", "body": "Type the missing value into the tool's fields and all four styles' entries reformat on the spot." },
-        { "title": "No date", "body": "Use n.d. in the entry and the in-text citation alike — never a guessed year or the copyright year from a site footer." },
-        { "title": "No publisher", "body": "For a book, drop the publisher element entirely. For a web page, the site name in the source slot stands in for it; don't invent a corporate parent." },
-        { "title": "No DOI", "body": "Fall back to the article's stable URL. If the only link is a search result or a session-bound database URL, cite the database homepage instead." }
-      ],
-      "layout": "points"
+      "table": {
+        "head": ["What the record is missing", "What goes in the entry"],
+        "rows": [
+          ["A field the metadata never carried", "The generator fills what the DOI, ISBN or page metadata carries; every field it could not verify stays as a bracketed placeholder — [Author], [Year], [Title] or [Source] — visible inside the entry until you type the value, and all four styles reformat on the spot."],
+          ["No date", "Use n.d. in the entry and the in-text citation alike — never a guessed year or the copyright year from a site footer."],
+          ["No publisher", "For a book, drop the publisher element entirely. For a web page, the site name in the source slot stands in for it; don't invent a corporate parent."],
+          ["No DOI", "Fall back to the article's stable URL. If the only link is a search result or a session-bound database URL, cite the database homepage instead."]
+        ]
+      }
     },
     {
       "id": "in-text-cases",

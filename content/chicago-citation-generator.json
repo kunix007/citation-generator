@@ -2,6 +2,7 @@
   "title": "Chicago Citation Generator — Free Chicago 17 Tool",
   "description": "Free Chicago citation generator for notes-bibliography and author-date. Paste a DOI, ISBN, or URL and get footnotes and bibliography entries. No sign-up.",
   "h1": "Chicago Citation Generator",
+  "lastUpdated": "2026-12-18",
   "heroText": "Paste a DOI, ISBN or URL and the Chicago 17th entry is ready on the first screen — footnote and bibliography line together, with the system your assignment names one toggle away.",
   "ctas": [
     {
@@ -33,23 +34,23 @@
     {
       "id": "examples",
       "title": "Chicago examples: the same source in both systems",
-      "body": "Each example is a real source in both Chicago systems, so you can see how the same facts change shape between them. In notes-bibliography the source appears first as a numbered footnote; in author-date the same facts compress into a parenthetical in the text and a line in the reference list. Copy the shape, not the content.",
+      "body": "Each example is a real source in both Chicago systems, so you can see how the same facts change shape between them. In notes-bibliography the source appears first as a numbered footnote; in author-date the same facts compress into a parenthetical in the text and a line in the reference list. Copy the shape, not the content. Every example leads with the notes-bibliography first note, numbered 1 as it is in your document, then its bibliography line.",
       "items": [
         {
           "title": "Book",
-          "body": "Notes-bibliography, first note: 1. Daniel Kahneman, *Thinking, Fast and Slow* (New York: Farrar, Straus and Giroux, 2011), 23. Bibliography: Kahneman, Daniel. *Thinking, Fast and Slow*. New York: Farrar, Straus and Giroux, 2011. Author-date, in text: (Kahneman 2011, 23). Author-date, reference list: Kahneman, Daniel. 2011. *Thinking, Fast and Slow*. New York: Farrar, Straus and Giroux."
+          "body": "1. Daniel Kahneman, *Thinking, Fast and Slow* (New York: Farrar, Straus and Giroux, 2011), 23. Bibliography: Kahneman, Daniel. *Thinking, Fast and Slow*. New York: Farrar, Straus and Giroux, 2011. Author-date, in text: (Kahneman 2011, 23). Author-date, reference list: Kahneman, Daniel. 2011. *Thinking, Fast and Slow*. New York: Farrar, Straus and Giroux."
         },
         {
           "title": "Journal article",
-          "body": "Notes-bibliography, first note: 1. Open Science Collaboration, \"Estimating the Reproducibility of Psychological Science,\" *Science* 349, no. 6251 (2015): aac4716, https://doi.org/10.1126/science.aac4716. Bibliography: Open Science Collaboration. \"Estimating the Reproducibility of Psychological Science.\" *Science* 349, no. 6251 (2015): aac4716. https://doi.org/10.1126/science.aac4716. Author-date, in text: (Open Science Collaboration 2015), with the same article reshaped as a reference list line ending in the DOI."
+          "body": "1. Open Science Collaboration, \"Estimating the Reproducibility of Psychological Science,\" *Science* 349, no. 6251 (2015): aac4716, https://doi.org/10.1126/science.aac4716. Bibliography: Open Science Collaboration. \"Estimating the Reproducibility of Psychological Science.\" *Science* 349, no. 6251 (2015): aac4716. https://doi.org/10.1126/science.aac4716. Author-date, in text: (Open Science Collaboration 2015), with the same article reshaped as a reference list line ending in the DOI."
         },
         {
           "title": "Website",
-          "body": "Notes-bibliography, first note: 1. The Chicago Manual of Style Online, \"Chicago-Style Citation Quick Guide,\" accessed [day month year], https://www.chicagomanualofstyle.org/tools_citationguide.html. The access date stands in because the page carries no publication date — fill it with the day you read the page. Bibliography: The Chicago Manual of Style Online. \"Chicago-Style Citation Quick Guide.\" Accessed [day month year]. https://www.chicagomanualofstyle.org/tools_citationguide.html. Author-date, in text: (Chicago Manual of Style Online, n.d.), with the same entry redated and reordered for the reference list."
+          "body": "1. The Chicago Manual of Style Online, \"Chicago-Style Citation Quick Guide,\" accessed [day month year], https://www.chicagomanualofstyle.org/tools_citationguide.html. The access date stands in because the page carries no publication date — fill it with the day you read the page. Bibliography: The Chicago Manual of Style Online. \"Chicago-Style Citation Quick Guide.\" Accessed [day month year]. https://www.chicagomanualofstyle.org/tools_citationguide.html. Author-date, in text: (Chicago Manual of Style Online, n.d.), with the same entry redated and reordered for the reference list."
         },
         {
           "title": "Newspaper",
-          "body": "Notes-bibliography, first note: 1. Priya Rowe, \"The Quiet Rise of the Neighbourhood Tool Library,\" *The Civic Ledger*, March 4, 2025. Bibliography: Rowe, Priya. \"The Quiet Rise of the Neighbourhood Tool Library.\" *The Civic Ledger*, March 4, 2025. Author-date, in text: (Rowe 2025). Author-date, reference list: Rowe, Priya. 2025. \"The Quiet Rise of the Neighbourhood Tool Library.\" *The Civic Ledger*, March 4, 2025. A named section or page number goes after the date when the paper prints one."
+          "body": "1. Priya Rowe, \"The Quiet Rise of the Neighbourhood Tool Library,\" *The Civic Ledger*, March 4, 2025. Bibliography: Rowe, Priya. \"The Quiet Rise of the Neighbourhood Tool Library.\" *The Civic Ledger*, March 4, 2025. Author-date, in text: (Rowe 2025). Author-date, reference list: Rowe, Priya. 2025. \"The Quiet Rise of the Neighbourhood Tool Library.\" *The Civic Ledger*, March 4, 2025. A named section or page number goes after the date when the paper prints one."
         }
       ]
     },
@@ -66,7 +67,7 @@
     {
       "id": "start",
       "title": "Generate your Chicago citation",
-      "body": "The tool at the top of this page is still set to Chicago 17th. Paste your first DOI, ISBN or URL, pick the system your assignment names, and the footnote and bibliography lines are ready to copy."
+      "body": "The tool at the top of this page is still set to Chicago 17th. Correct a field and press Format reference again: the note and the bibliography line rebuild together, so a fixed author name never leaves the two halves out of step before you copy."
     }
   ],
   "faq": [

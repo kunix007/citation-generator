@@ -1,6 +1,6 @@
 {
-  "title": "Free Citation Generator: APA 7, MLA 9, Chicago, Harvard — No Sign-up",
-  "description": "Free citation generator for APA 7, MLA 9, Chicago, and Harvard referencing. Paste a DOI, ISBN, or title. No sign-up, no ads, and missing fields are marked.",
+  "title": "Citation Generator – APA, MLA, Chicago & Harvard, Free, No Ads",
+  "description": "Paste a DOI, ISBN or URL and get a formatted citation in one click – free, no ads, no sign-up. APA, MLA, Chicago and Harvard, ready to copy into Word.",
   "h1": "Citation generator",
   "toolHint": "This site’s generator: paste a DOI, ISBN, or URL and it fetches the metadata for you, then formats the Chicago 17 citation and bibliography entry directly — copyable, no ads, no sign-in.",
   "lastUpdated": "2026-12-10",
@@ -26,12 +26,27 @@
     {
       "id": "guides",
       "table": {
-        "head": ["Guide", "What the page walks through"],
+        "head": [
+          "Guide",
+          "What the page walks through"
+        ],
         "rows": [
-          ["Cite a book by ISBN", "[Cite a book](/cite-a-book/) walks a full book entry: paste the ISBN, check the edition, format."],
-          ["APA 7 entries", "[APA citation generator](/apa-citation-generator/) shows journal, book and web examples."],
-          ["Harvard referencing", "[Harvard referencing generator](/harvard-referencing-generator/) covers the version this site follows."],
-          ["The whole list", "[Bibliography generator](/bibliography-generator/) formats every entry in a list at once."]
+          [
+            "Cite a book by ISBN",
+            "[Cite a book](/cite-a-book/) walks a full book entry: paste the ISBN, check the edition, format."
+          ],
+          [
+            "APA 7 entries",
+            "[APA citation generator](/apa-citation-generator/) shows journal, book and web examples."
+          ],
+          [
+            "Harvard referencing",
+            "[Harvard referencing generator](/harvard-referencing-generator/) covers the version this site follows."
+          ],
+          [
+            "The whole list",
+            "[Bibliography generator](/bibliography-generator/) formats every entry in a list at once."
+          ]
         ]
       },
       "title": "Walked examples, one page each",
@@ -66,12 +81,27 @@
       "body": "Choose MLA 9 in the style menu and the same entry is rebuilt in MLA 9 order — author, title, container, and location — with anything the record left out left in square brackets until you type it.",
       "id": "mla-chicago",
       "table": {
-        "head": ["In the MLA 9 order", "What goes there"],
+        "head": [
+          "In the MLA 9 order",
+          "What goes there"
+        ],
         "rows": [
-          ["Author", "Harris, Charles R., et al."],
-          ["Title", "“Array programming with NumPy.”"],
-          ["Container", "Nature,"],
-          ["Location", "vol. 585, 2020, pp. 357–362."]
+          [
+            "Author",
+            "Harris, Charles R., et al."
+          ],
+          [
+            "Title",
+            "“Array programming with NumPy.”"
+          ],
+          [
+            "Container",
+            "Nature,"
+          ],
+          [
+            "Location",
+            "vol. 585, 2020, pp. 357–362."
+          ]
         ]
       },
       "title": "MLA 9 entries, step by step"
@@ -114,11 +144,23 @@
       "body": "One formatted entry, Copy reference, and Download .bib stay on this page with no sign-up. Closing the tab does not keep a list. Free covers the citation generator itself, not a trial of it: there is no counter, no expiry date and no feature waiting behind a card.",
       "id": "whats-free",
       "table": {
-        "head": ["Stays free on this page", "What that means"],
+        "head": [
+          "Stays free on this page",
+          "What that means"
+        ],
         "rows": [
-          ["As many single citations as the paper needs", "Start over clears the fields so the next identifier can go in."],
-          ["Copy and export on this page", "Copy reference copies the hanging line; Download .bib and Download .rtf save the same work as small files."],
-          ["Paid plans add a library", "A saved library that follows you between devices and file downloads that open elsewhere are what pricing sells. This page does not sell them yet."]
+          [
+            "As many single citations as the paper needs",
+            "Start over clears the fields so the next identifier can go in."
+          ],
+          [
+            "Copy and export on this page",
+            "Copy reference copies the hanging line; Download .bib and Download .rtf save the same work as small files."
+          ],
+          [
+            "Paid plans add a library",
+            "A saved library that follows you between devices and file downloads that open elsewhere are what pricing sells. This page does not sell them yet."
+          ]
         ]
       },
       "title": "What stays free"
@@ -127,10 +169,19 @@
       "body": "The tool formats what you give it. It does not fetch a bare web page, keep an account, or claim to be the style guide; it formats to the [APA](https://apastyle.apa.org/), [MLA](https://style.mla.org/) and [Chicago Manual of Style](https://www.chicagomanualofstyle.org/) guides and is not affiliated with any of them.",
       "id": "limits",
       "table": {
-        "head": ["The limit", "What it means for you"],
+        "head": [
+          "The limit",
+          "What it means for you"
+        ],
         "rows": [
-          ["A hanging indent", "The tool returns plain text: the hanging indent APA 7 and MLA 9 ask for is applied in your word processor, not carried in the copied text."],
-          ["A wrong entry", "If a field looks wrong, use the form on the contact page with the identifier you used and the entry you expected."]
+          [
+            "A hanging indent",
+            "The tool returns plain text: the hanging indent APA 7 and MLA 9 ask for is applied in your word processor, not carried in the copied text."
+          ],
+          [
+            "A wrong entry",
+            "If a field looks wrong, use the form on the contact page with the identifier you used and the entry you expected."
+          ]
         ]
       },
       "title": "What this page will not do"
@@ -139,14 +190,42 @@
       "body": "The works-cited entry is the long line; the short form sits inside your sentence. The MLA citation generator at the top of this page builds the entry from one paste — it presets APA 7, MLA 9, Chicago and Harvard, and reads the DOI or ISBN record — but the in-text form is yours to write. An MLA in-text citation generator can supply that entry; it cannot write your sentence. In MLA 9 the short form is the surname and the page, no comma and no year: (Sandoval 46).",
       "id": "mla-in-text",
       "table": {
-        "head": ["The case", "The in-text form", "The rule"],
+        "head": [
+          "The case",
+          "The in-text form",
+          "The rule"
+        ],
         "rows": [
-          ["One author, page known", "(Sandoval 46)", "Digitised collections changed how local historians work (Sandoval 46). The entry supplies the page; the sentence carries only the surname and that number."],
-          ["Two authors", "(Okafor and Lindqvist 214)", "Two authors share the parentheses."],
-          ["Three or more", "(Petrov et al. 12)", "The first surname plus et al. covers the rest."],
-          ["The author named in the sentence", "(214)", "If the sentence names them, the parentheses keep the page only: Okafor and Lindqvist measured the gain across 214 pages (214)."],
-          ["No author in the record", "(“Reading Habits” 205)", "Shorten the title to its first few words and quote it. The full title stands in the works-cited entry, alphabetised under R."],
-          ["No page numbers", "(Devereux) · (Morrison, “A Second Reading” 3)", "A web page has no page to give, so the short form is the surname alone. Two works by one author add a shortened title."]
+          [
+            "One author, page known",
+            "(Sandoval 46)",
+            "Digitised collections changed how local historians work (Sandoval 46). The entry supplies the page; the sentence carries only the surname and that number."
+          ],
+          [
+            "Two authors",
+            "(Okafor and Lindqvist 214)",
+            "Two authors share the parentheses."
+          ],
+          [
+            "Three or more",
+            "(Petrov et al. 12)",
+            "The first surname plus et al. covers the rest."
+          ],
+          [
+            "The author named in the sentence",
+            "(214)",
+            "If the sentence names them, the parentheses keep the page only: Okafor and Lindqvist measured the gain across 214 pages (214)."
+          ],
+          [
+            "No author in the record",
+            "(“Reading Habits” 205)",
+            "Shorten the title to its first few words and quote it. The full title stands in the works-cited entry, alphabetised under R."
+          ],
+          [
+            "No page numbers",
+            "(Devereux) · (Morrison, “A Second Reading” 3)",
+            "A web page has no page to give, so the short form is the surname alone. Two works by one author add a shortened title."
+          ]
         ]
       },
       "title": "MLA 9 in-text citations, worked"
@@ -155,20 +234,47 @@
       "body": "Build each entry with the tool at the top of this page — an MLA works cited generator, one line at a time — then assemble the list around three rules: the heading Works Cited sits centred on its own line, every entry follows the next double-spaced, and the whole list is alphabetical by the first element of each entry.",
       "id": "works-cited-list",
       "table2": {
-        "head": ["The rule", "How it is applied"],
+        "head": [
+          "The rule",
+          "How it is applied"
+        ],
         "rows": [
-          ["Order by the first element", "Surname first; a source with no author files under its title, ignoring a leading A, An or The. A number in a title is alphabetised as if spelled out, so 8 files under E."],
-          ["Same author, several works", "Keep those works alphabetical by title, and MLA 9 lets you replace each repeated name after the first with three hyphens: ———."],
-          ["Give every line a hanging indent", "In Word: Home → Paragraph → Indentation → Special → Hanging, 0.5 in. In Google Docs: Format → Lines & paragraph spacing → Indentation options → Hanging, 0.5 in. The tool returns plain text, so the indent is set here, not carried in the copy."]
+          [
+            "Order by the first element",
+            "Surname first; a source with no author files under its title, ignoring a leading A, An or The. A number in a title is alphabetised as if spelled out, so 8 files under E."
+          ],
+          [
+            "Same author, several works",
+            "Keep those works alphabetical by title, and MLA 9 lets you replace each repeated name after the first with three hyphens: ———."
+          ],
+          [
+            "Give every line a hanging indent",
+            "In Word: Home → Paragraph → Indentation → Special → Hanging, 0.5 in. In Google Docs: Format → Lines & paragraph spacing → Indentation options → Hanging, 0.5 in. The tool returns plain text, so the indent is set here, not carried in the copy."
+          ]
         ]
       },
       "table": {
-        "head": ["The list reads in this order", "Why"],
+        "head": [
+          "The list reads in this order",
+          "Why"
+        ],
         "rows": [
-          ["Abbott, Karen. The Paper Archive. Rivershore Press, 2018.", "Abbott comes before Achebe: the surname’s second letter decides, b before c."],
-          ["Achebe, Nnamdi. “Reading Habits in First-Year Seminars.” Journal of Student Research, vol. 12, no. 3, 2021, pp. 205–222.", "The article title sits in quotation marks; the journal it appeared in — the container — takes the italics."],
-          ["———. “A Second Reading.” Borderlines, vol. 4, 2019, pp. 1–18.", "A second Achebe work follows, ordered by title, with the name replaced by three hyphens."],
-          ["“The Card Catalogue Reborn.” Penmanship Weekly, 2020, pp. 8–11.", "No author: alphabetised under the title, ignoring The."]
+          [
+            "Abbott, Karen. The Paper Archive. Rivershore Press, 2018.",
+            "Abbott comes before Achebe: the surname’s second letter decides, b before c."
+          ],
+          [
+            "Achebe, Nnamdi. “Reading Habits in First-Year Seminars.” Journal of Student Research, vol. 12, no. 3, 2021, pp. 205–222.",
+            "The article title sits in quotation marks; the journal it appeared in — the container — takes the italics."
+          ],
+          [
+            "———. “A Second Reading.” Borderlines, vol. 4, 2019, pp. 1–18.",
+            "A second Achebe work follows, ordered by title, with the name replaced by three hyphens."
+          ],
+          [
+            "“The Card Catalogue Reborn.” Penmanship Weekly, 2020, pp. 8–11.",
+            "No author: alphabetised under the title, ignoring The."
+          ]
         ]
       },
       "title": "The works-cited list: order and hanging indent"
@@ -177,14 +283,35 @@
       "body": "The style menu at the top of this page presets all four systems, so the same paste rebuilds in either one — switch it to MLA 9 and the entry reorders itself. The two styles differ most here:",
       "id": "mla-vs-apa",
       "table": {
-        "head": ["MLA 9 asks", "APA 7 asks"],
+        "head": [
+          "MLA 9 asks",
+          "APA 7 asks"
+        ],
         "rows": [
-          ["Surname, First name — names are spelled out.", "Surname, F. M. — first names become initials."],
-          ["The year stands near the end of the entry: 2020, pp. 357–362.", "The year follows the author in parentheses: (2020)."],
-          ["The container — the journal or site a source sits in — is its own element, italicised.", "The journal title carries the italics; there is no named container element."],
-          ["vol. 12, no. 3, pp. 205–222.", "12(3), 205–222."],
-          ["In-text: the surname and the page, no comma — (Okafor 214).", "In-text: the surname and the year — (Okafor, 2021)."],
-          ["Article and chapter titles take quotation marks and title case.", "Titles take sentence case, with no quotation marks."]
+          [
+            "Surname, First name — names are spelled out.",
+            "Surname, F. M. — first names become initials."
+          ],
+          [
+            "The year stands near the end of the entry: 2020, pp. 357–362.",
+            "The year follows the author in parentheses: (2020)."
+          ],
+          [
+            "The container — the journal or site a source sits in — is its own element, italicised.",
+            "The journal title carries the italics; there is no named container element."
+          ],
+          [
+            "vol. 12, no. 3, pp. 205–222.",
+            "12(3), 205–222."
+          ],
+          [
+            "In-text: the surname and the page, no comma — (Okafor 214).",
+            "In-text: the surname and the year — (Okafor, 2021)."
+          ],
+          [
+            "Article and chapter titles take quotation marks and title case.",
+            "Titles take sentence case, with no quotation marks."
+          ]
         ]
       },
       "title": "What MLA 9 asks that APA 7 doesn't"
@@ -193,14 +320,35 @@
       "body": "No MLA format generator reads the sentence around the entry or the page it lands on, so the last check is yours. These are the slips graders flag first — build the line in the tool above, then run the list against your draft before you hand it in. A citation generator formats faithfully whatever is in its fields, so a typo pasted in comes back formatted; the read-through is not optional.",
       "id": "mla-mistakes",
       "table": {
-        "head": ["The slip graders flag", "The line that gets flagged"],
+        "head": [
+          "The slip graders flag",
+          "The line that gets flagged"
+        ],
         "rows": [
-          ["Quoting without a page", "A quotation from anything with stable page numbers needs one in the parentheses: (Sandoval 46), never (Sandoval)."],
-          ["The container left out", "An article found through a database still cites the journal it appeared in, not the database that served it."],
-          ["Alphabetised by first name", "Karen Abbott files under A for Abbott, not K for Karen — the surname is the alphabet."],
-          ["The hanging indent lost on paste", "Copied text arrives flush left; the indent is set in your word processor, with the steps above."],
-          ["The year promoted to second element", "An APA habit — Sandoval, 2018 — puts the year where MLA 9 wants the title to come after the name."],
-          ["The https:// left in the link", "MLA 9 asks you to drop the https:// from web addresses: style.mla.org, not https://style.mla.org."]
+          [
+            "Quoting without a page",
+            "A quotation from anything with stable page numbers needs one in the parentheses: (Sandoval 46), never (Sandoval)."
+          ],
+          [
+            "The container left out",
+            "An article found through a database still cites the journal it appeared in, not the database that served it."
+          ],
+          [
+            "Alphabetised by first name",
+            "Karen Abbott files under A for Abbott, not K for Karen — the surname is the alphabet."
+          ],
+          [
+            "The hanging indent lost on paste",
+            "Copied text arrives flush left; the indent is set in your word processor, with the steps above."
+          ],
+          [
+            "The year promoted to second element",
+            "An APA habit — Sandoval, 2018 — puts the year where MLA 9 wants the title to come after the name."
+          ],
+          [
+            "The https:// left in the link",
+            "MLA 9 asks you to drop the https:// from web addresses: style.mla.org, not https://style.mla.org."
+          ]
         ]
       },
       "title": "MLA 9 mistakes that cost marks"
@@ -228,10 +376,19 @@
         }
       ],
       "table": {
-        "head": ["Where you paste", "Hanging indent, 0.5 in"],
+        "head": [
+          "Where you paste",
+          "Hanging indent, 0.5 in"
+        ],
         "rows": [
-          ["Word", "Home → Paragraph → Indentation → Special → Hanging"],
-          ["Google Docs", "Format → Align & indent → Indentation options → Hanging"]
+          [
+            "Word",
+            "Home → Paragraph → Indentation → Special → Hanging"
+          ],
+          [
+            "Google Docs",
+            "Format → Align & indent → Indentation options → Hanging"
+          ]
         ]
       }
     },
@@ -240,16 +397,34 @@
       "title": "Notes-bibliography or author-date: how to choose",
       "body": "Chicago 17 comes in two systems; pick from the assignment sheet, not preference.",
       "items": [
-        { "title": "Notes-bibliography", "body": "Cites in numbered footnotes backed by a bibliography — the norm in history, literature and the arts, and the system most assignments that name Chicago ask for." },
-        { "title": "Author-date", "body": "Cites as (Author Year) backed by a reference list — the norm in the sciences and social sciences." },
-        { "title": "Citing a source again", "body": "Chicago 17 asks for a shortened note — surname, short title, page — instead of the full form the tool returns." }
+        {
+          "title": "Notes-bibliography",
+          "body": "Cites in numbered footnotes backed by a bibliography — the norm in history, literature and the arts, and the system most assignments that name Chicago ask for."
+        },
+        {
+          "title": "Author-date",
+          "body": "Cites as (Author Year) backed by a reference list — the norm in the sciences and social sciences."
+        },
+        {
+          "title": "Citing a source again",
+          "body": "Chicago 17 asks for a shortened note — surname, short title, page — instead of the full form the tool returns."
+        }
       ],
       "layout": "points",
       "table": {
-        "head": ["You are writing for", "Pick"],
+        "head": [
+          "You are writing for",
+          "Pick"
+        ],
         "rows": [
-          ["History, literature, the arts — most briefs that name Chicago", "Notes-bibliography: the system this page formats"],
-          ["Natural or social sciences", "Author-date: match your department sheet instead"]
+          [
+            "History, literature, the arts — most briefs that name Chicago",
+            "Notes-bibliography: the system this page formats"
+          ],
+          [
+            "Natural or social sciences",
+            "Author-date: match your department sheet instead"
+          ]
         ]
       }
     },
@@ -281,11 +456,27 @@
       "title": "Footnote vs bibliography entry: indentation and page numbers",
       "body": "The two Chicago forms carry the same facts in a different dress — the footnote runs the name in normal order and cites one page; the bibliography inverts the name and carries the whole range.",
       "table": {
-        "head": ["", "The first footnote", "The bibliography entry"],
+        "head": [
+          "",
+          "The first footnote",
+          "The bibliography entry"
+        ],
         "rows": [
-          ["Author’s name", "Normal order: Daniel Kahneman", "Inverted: Kahneman, Daniel."],
-          ["Page numbers", "Only the page you actually cite, after a comma: 244.", "The article’s full range: 59–68."],
-          ["Indentation", "Each note starts at the footnote number your word processor inserts.", "A 0.5 in hanging indent — set in Word or Google Docs, because the tool returns plain text."]
+          [
+            "Author’s name",
+            "Normal order: Daniel Kahneman",
+            "Inverted: Kahneman, Daniel."
+          ],
+          [
+            "Page numbers",
+            "Only the page you actually cite, after a comma: 244.",
+            "The article’s full range: 59–68."
+          ],
+          [
+            "Indentation",
+            "Each note starts at the footnote number your word processor inserts.",
+            "A 0.5 in hanging indent — set in Word or Google Docs, because the tool returns plain text."
+          ]
         ]
       }
     },
@@ -293,13 +484,43 @@
       "id": "chicago-vs-mla-apa",
       "title": "Chicago vs MLA and APA at a glance",
       "table": {
-        "head": ["", "Chicago 17 (notes)", "MLA 9", "APA 7"],
+        "head": [
+          "",
+          "Chicago 17 (notes)",
+          "MLA 9",
+          "APA 7"
+        ],
         "rows": [
-          ["In-text form", "A footnote — never parentheses", "(Sandoval 46)", "(Sandoval, 2018)"],
-          ["First names", "Spelled out", "Spelled out", "Initials: Sandoval, D."],
-          ["The year", "Near the end of the entry", "After the container", "Right after the author"],
-          ["Article titles", "Quotation marks, headline case", "Quotation marks, headline case", "Sentence case, no quotation marks"],
-          ["Volume and issue", "vol. 53, no. 1", "vol. 53, no. 1", "53(1)"]
+          [
+            "In-text form",
+            "A footnote — never parentheses",
+            "(Sandoval 46)",
+            "(Sandoval, 2018)"
+          ],
+          [
+            "First names",
+            "Spelled out",
+            "Spelled out",
+            "Initials: Sandoval, D."
+          ],
+          [
+            "The year",
+            "Near the end of the entry",
+            "After the container",
+            "Right after the author"
+          ],
+          [
+            "Article titles",
+            "Quotation marks, headline case",
+            "Quotation marks, headline case",
+            "Sentence case, no quotation marks"
+          ],
+          [
+            "Volume and issue",
+            "vol. 53, no. 1",
+            "vol. 53, no. 1",
+            "53(1)"
+          ]
         ]
       }
     },

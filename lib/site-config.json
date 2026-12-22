@@ -9,8 +9,8 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "Free Citation Generator: APA 7, MLA 9, Chicago, Harvard — No Sign-up",
-      "description": "Free citation generator for APA 7, MLA 9, Chicago, and Harvard referencing. Paste a DOI, ISBN, or title. No sign-up, no ads, and missing fields are marked.",
+      "title": "Citation Generator – APA, MLA, Chicago & Harvard, Free, No Ads",
+      "description": "Paste a DOI, ISBN or URL and get a formatted citation in one click – free, no ads, no sign-up. APA, MLA, Chicago and Harvard, ready to copy into Word.",
       "index": true,
       "canonical": "/",
       "navLabel": "Generator",
@@ -42,7 +42,7 @@
       "copyContractRef": "copy:817f33db44ea6e9606e1ec6d1640b206f53de1cb876345b12157514bfd1254f1",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-13"
+      "lastModified": "2026-12-22"
     },
     {
       "path": "/pricing/",

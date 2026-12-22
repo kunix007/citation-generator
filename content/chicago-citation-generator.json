@@ -89,7 +89,7 @@
     },
     {
       "question": "What if my assignment names a different style?",
-      "answer": "The site generates the other major styles too: the [Harvard referencing generator](/harvard-referencing-generator/) covers Harvard, the APA generator covers APA 7, and the homepage tool switches between all four on the same pasted source."
+      "answer": "The site generates the other major styles too: the [Harvard referencing generator](/harvard-referencing-generator/) covers Harvard, the [MLA citation generator](/mla-citation-generator/) covers MLA 9, the APA generator covers APA 7, and the homepage tool switches between all four on the same pasted source."
     }
   ]
 }

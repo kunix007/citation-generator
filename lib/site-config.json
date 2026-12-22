@@ -339,6 +339,17 @@
       "navLabel": "Chicago",
       "lastModified": "2026-12-21",
       "canonical": "/chicago-citation-generator/"
+    },
+    {
+      "path": "/mla-citation-generator/",
+      "contentKey": "mla-citation-generator",
+      "role": "tool_variant",
+      "title": "MLA Citation Generator — Free MLA 9 Works Cited Tool",
+      "description": "Paste a DOI, ISBN or URL and get an MLA 9 works-cited entry in one click — free, no ads, no sign-up, formatted in your browser.",
+      "index": true,
+      "navLabel": "MLA generator",
+      "lastModified": "2026-12-22",
+      "canonical": "/mla-citation-generator/"
     }
   ],
   "nav": [
@@ -361,6 +372,10 @@
     {
       "label": "Chicago",
       "href": "/chicago-citation-generator/"
+    },
+    {
+      "label": "MLA generator",
+      "href": "/mla-citation-generator/"
     },
     {
       "label": "Cite a book",
@@ -1195,6 +1210,10 @@
         {
           "label": "Harvard",
           "href": "/harvard-referencing-generator/"
+        },
+        {
+          "label": "MLA generator",
+          "href": "/mla-citation-generator/"
         },
         {
           "label": "Cite a book",

@@ -1,0 +1,127 @@
+{
+  "title": "MLA Citation Generator — Free MLA 9 Works Cited Tool",
+  "description": "Paste a DOI, ISBN or URL and get an MLA 9 works-cited entry in one click — free, no ads, no sign-up, formatted in your browser.",
+  "h1": "MLA Citation Generator — Free MLA 9 Works Cited Tool",
+  "heroText": "Paste a DOI, ISBN or URL and get a finished MLA 9 works-cited entry — no sign-up, no ads. The generator below is already set to MLA 9.",
+  "ctas": [
+    {
+      "label": "Generate your MLA citation",
+      "href": "/mla-citation-generator/#tool",
+      "primary": true
+    },
+    {
+      "label": "Switch styles on the homepage",
+      "href": "/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "The generator, set to MLA 9",
+      "body": "Paste a DOI, ISBN or URL and the entry fills in MLA 9 form, in this browser tab. The same input box, style switcher and live result that the homepage generator runs, preset here to MLA 9: no sign-up, no ads, no daily limit — and nothing you type leaves the page."
+    },
+    {
+      "id": "anatomy",
+      "title": "One entry, walked element by element",
+      "body": "MLA 9 builds every works-cited entry from the same nine core elements, in the same order, skipping any that don't apply. Here is a real journal article — the same record the homepage uses — with each element labelled where it lands:",
+      "items": [
+        {
+          "title": "1. Author",
+          "body": "Open Science Collaboration. — surname first, a period, then a comma."
+        },
+        {
+          "title": "2. Title of source",
+          "body": "\"Estimating the Reproducibility of Psychological Science.\" — in quotation marks, capitalised headline-style."
+        },
+        {
+          "title": "3. Container",
+          "body": "*Science* — the journal that holds the article, in italics and title case, followed by its volume and issue."
+        },
+        {
+          "title": "4. Other contributors",
+          "body": "None on this record. Where they exist, they follow the container: *edited by*, *translated by*."
+        },
+        {
+          "title": "5. Version and number",
+          "body": "vol. 349, no. 6251 — the volume, then the issue."
+        },
+        {
+          "title": "6. Publisher",
+          "body": "Not given. Journal articles don't carry one; this slot belongs to books and reports."
+        },
+        {
+          "title": "7. Publication date",
+          "body": "28 Aug. 2015 — day, abbreviated month, year."
+        },
+        {
+          "title": "8. Location",
+          "body": "pp. aac4716, then the DOI — page or article number first, the stable link last."
+        }
+      ]
+    },
+    {
+      "id": "rules",
+      "title": "The works-cited rules this entry follows",
+      "body": "The finished list, not just the single entry, has its own rules — all applied for you:",
+      "items": [
+        {
+          "title": "Hanging indent",
+          "body": "The first line of every entry sits flush left; every line after it is indented half an inch."
+        },
+        {
+          "title": "Alphabetical order by author surname",
+          "body": "Entries sort on the first author's surname, or on the title when a source has no author."
+        },
+        {
+          "title": "Title case for containers",
+          "body": "Journal and website names take headline capitalisation in italics; the source inside them stays in sentence-style quotation marks."
+        },
+        {
+          "title": "What counts as a container",
+          "body": "For a journal article it's the journal; for a web page it's the site; for a book chapter it's the book, with the chapter title as the source. A whole book is its own container — no second title needed."
+        },
+        {
+          "title": "Missing fields stay visible",
+          "body": "What the record did not include appears as a square-bracket placeholder — [missing title], [publisher] — for you to fill, never a guessed value printed as fact."
+        }
+      ]
+    },
+    {
+      "id": "mistakes",
+      "title": "MLA mistakes this flow prevents",
+      "body": "The errors that cost marks, and how the entry builder avoids each:"
+    },
+    {
+      "id": "comparison",
+      "title": "Why this page and not the big names",
+      "body": "MyBib's free tier carries ads, deletes saved sources after 7 days, and sells ad removal as a paid feature. This page runs the whole MLA flow with no ads, no registration step and no per-day quota — formatting happens in your browser, so there is nothing saved to expire. That is the whole comparison; there is nothing more to say about those competitors."
+    },
+    {
+      "id": "in-text",
+      "title": "The short form: in-text citations",
+      "body": "The works-cited entry is the long line that ends your paper; the in-text citation is the short (Author page) form that sits inside the sentence — for the entry walked above, (Open Science Collaboration aac4716), or for a printed source, (Kahneman 233). Once your entry is built here, the matching in-text form follows from it directly. Head back up to the [entry builder](/mla-citation-generator/#tool), paste your source, and both forms come out together."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is it really free?",
+      "answer": "Yes. Entries, the works-cited ordering and the copy-out are free, with no ads and no per-day cap — the page makes money on saved libraries and file exports, not on the formatting itself."
+    },
+    {
+      "question": "Do I need an account?",
+      "answer": "No. Paste your source and the entry appears; no sign-up stands between you and the result."
+    },
+    {
+      "question": "Which MLA edition does it use?",
+      "answer": "MLA 9th edition, the current one — including the nine core elements and the container rules walked through above."
+    },
+    {
+      "question": "What happens when a field is missing?",
+      "answer": "The gap shows as a square-bracket placeholder inside the entry — [missing title], for example — so you can fill it yourself; nothing is invented on your behalf."
+    },
+    {
+      "question": "Can I switch the same source to APA 7, Chicago or Harvard?",
+      "answer": "Yes — the style switcher on the homepage re-formats the source you pasted without retyping it. If your assignment needs a single style throughout, the [APA 7 generator](/apa-citation-generator/) and the [Chicago generator](/chicago-citation-generator/) are this same tool preset to those styles."
+    }
+  ]
+}

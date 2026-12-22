@@ -39,7 +39,7 @@ export function SiteHeader({
         })}
       </nav>
       <button type="button" className="menu-btn" aria-expanded={open} aria-controls="phone-nav" onClick={() => setOpen((v) => !v)}>
-        {open ? "Close" : "Menu"}
+        {open ? uiStringsFor(config.language).menuClose : uiStringsFor(config.language).menuOpen}
       </button>
       {open ? (
         <nav id="phone-nav" className="phone-nav" aria-label="Primary">

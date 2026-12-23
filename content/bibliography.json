@@ -1,0 +1,103 @@
+{
+  "title": "Bibliography Generator — Free, No Sign-Up",
+  "description": "Build a complete bibliography free and without an account: paste each source's DOI, ISBN, URL or title, get formatted entries, copy or export BibTeX.",
+  "h1": "Bibliography Generator",
+  "heroText": "Paste a source's DOI, ISBN, URL or title, and the tool fetches its details in your browser, marks any missing field, and writes the formatted entry. Keep pasting until every source is in, then copy the whole bibliography or export it as BibTeX. No sign-up, no cost. Each entry follows the same workflow as the [general reference generator](/reference-generator/).",
+  "ctas": [
+    {
+      "label": "Build my bibliography",
+      "href": "/bibliography-generator/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "bibliography-vs",
+      "title": "Bibliography, reference list or works cited?",
+      "body": "The three names describe lists that differ mainly in what they include, and the style you were assigned decides the word on the page.",
+      "items": [
+        {
+          "title": "Reference list",
+          "body": "Used by APA 7th edition and Harvard: only the sources you cited in the text, alphabetical by author surname."
+        },
+        {
+          "title": "Works cited",
+          "body": "MLA 9th edition's name for the same list — cited sources only."
+        },
+        {
+          "title": "Bibliography",
+          "body": "Chicago style and general academic writing: every source you consulted, including background reading you never cited."
+        }
+      ]
+    },
+    {
+      "id": "hanging-indent",
+      "title": "The hanging indent",
+      "body": "A finished bibliography is formatted with a hanging indent: the first line sits at the margin and every following line is pushed in.",
+      "steps": [
+        {
+          "title": "What the tool gives you",
+          "body": "Each entry comes ready to paste with the spacing your style uses, so you do not fight your word processor's indent settings."
+        },
+        {
+          "title": "After pasting",
+          "body": "If your template requires it, select the entries and apply the hanging-indent paragraph setting in Word or Google Docs — one click for the whole list."
+        }
+      ]
+    },
+    {
+      "id": "how-to",
+      "title": "Building a full list",
+      "body": "One source at a time keeps every entry accurate.",
+      "steps": [
+        {
+          "title": "Paste the identifier",
+          "body": "A DOI, ISBN or URL is enough for the tool to look up the record; a title works too when no identifier is at hand."
+        },
+        {
+          "title": "Check the fields",
+          "body": "Missing fields are marked. Fill them from the source itself — a page number or edition is often all that is needed."
+        },
+        {
+          "title": "Copy or export",
+          "body": "Copy entries one by one, or take the whole list and export it as BibTeX."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do I alphabetize the entries?",
+      "answer": "By the first author's surname, then by year when one author wrote several works. The tool orders entries alphabetically as you add them."
+    },
+    {
+      "question": "Should uncited sources be in a bibliography?",
+      "answer": "In a Chicago bibliography or a course 'bibliography' assignment, yes: every source you consulted goes in. In a reference list or Works Cited (APA, Harvard, MLA), only sources you cited in the text."
+    },
+    {
+      "question": "Can I mix source types?",
+      "answer": "Yes. Books, journal articles and web pages sit in the same list; each entry carries the elements its own type needs."
+    },
+    {
+      "question": "Is there a limit on how many sources I can add?",
+      "answer": "No. The [home tool](/) adds every entry to one list in your browser, so there is no quota and no account."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Bibliography Generator",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Citation Generator",
+      "url": "https://getcite.org/"
+    }
+  }
+}

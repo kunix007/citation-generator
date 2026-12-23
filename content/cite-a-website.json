@@ -1,82 +1,132 @@
 {
-  "title": "How to Cite a Website APA — Free URL Generator",
-  "description": "Paste a URL to get an APA 7 website reference and in-text citation free, no sign-up, with clear flags when the author or date is missing.",
-  "h1": "Cite a Website in APA 7",
-  "lastUpdated": "2026-12-14",
-  "heroText": "Paste the URL of the page you actually read and get its APA 7 reference plus the matching in-text citation — no sign-in, no ads. Whatever the fetch can't find, the tool flags for you to check rather than guessing.",
+  "title": "Cite a Website — Free Website Citation Generator",
+  "description": "Paste a page URL and get a website citation in APA 7, MLA 9, Chicago style and more, with missing fields flagged. Free, no sign-up, runs in your browser.",
+  "h1": "Cite a Website",
+  "heroText": "To cite a website you need whoever wrote the page, the page title, the site or publisher, the date it was published and the address where you read it. Paste a URL into the tool on this page: it fetches the page details in your browser, flags what the page does not state, and formats a copyable citation in APA 7, MLA 9, Chicago style, Harvard, IEEE, AMA or ACS. It is free and needs no account.",
   "ctas": [
     {
-      "label": "Cite your webpage",
-      "href": "/cite-a-website/#tool",
+      "label": "Cite my page now",
+      "href": "/",
       "primary": true
     },
     {
-      "label": "Other source types: the full APA generator",
-      "href": "/apa-citation-generator/"
+      "label": "See the MLA 9 format",
+      "href": "/mla-citation-generator/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "tool",
-      "title": "Paste the URL, get the entry",
-      "body": "Set to APA 7 with the source type already on webpage: paste the page's address and the reference entry plus its in-text citation are built right here in your browser, ready to copy."
+      "id": "what-the-tool-reads",
+      "title": "What the tool reads from a page",
+      "body": "Web pages rarely carry complete bibliographic data, so the tool shows what it found and marks the gaps rather than inventing values.",
+      "items": [
+        {
+          "title": "The URL is the input",
+          "body": "Paste the address of the exact page, not the site's homepage, so the fetched title and author are the right ones."
+        },
+        {
+          "title": "Missing fields are flagged",
+          "body": "Many pages name an organisation instead of a person, or show no date at all. The tool marks those fields empty and the entry uses each style's own fallback."
+        },
+        {
+          "title": "Chicago and Harvard ask when you accessed it",
+          "body": "For undated pages, Chicago style and Harvard referencing let you record the date you read the page, which the tool can add to the entry."
+        },
+        {
+          "title": "Copy or export",
+          "body": "Copy the formatted citation for your document, or take the BibTeX entry for a reference manager."
+        }
+      ]
     },
     {
-      "id": "examples",
-      "title": "What a finished webpage entry looks like",
-      "body": "A real webpage, in full APA 7 form — the reference entry with the hanging indent your list needs, and the in-text citation that goes beside the sentence you're supporting. Check the shape against your own result. Need the same page in another style? The [citation maker](/) reformats this entry to MLA 9, Chicago or Harvard without a second paste."
+      "id": "no-author-no-date",
+      "title": "When the page has no author or date",
+      "body": "Each style has a settled convention for pages that leave fields blank, and the tool applies it once you confirm which case you are in.",
+      "items": [
+        {
+          "title": "An organisation as author",
+          "body": "When a company or agency publishes the page under its own name, that name sits in the author position in every style."
+        },
+        {
+          "title": "No author at all",
+          "body": "APA 7 moves the page title into the author position; MLA 9 starts the entry with the title. The tool shows you the entry either way so you can check it reads sensibly."
+        },
+        {
+          "title": "No date",
+          "body": "APA writes (n.d.) for no date, MLA simply omits it, and Chicago and Harvard fall back on the access date. Flagged, never guessed."
+        }
+      ]
     },
     {
-      "id": "no-author",
-      "title": "When the author is missing",
-      "body": "APA 7's fix is to move the title into the author position, followed by the site name. The in-text citation then uses a shortened version of the title in quotation marks. Before accepting that the page really has no author, scroll to the bottom for a copyright line or an \"about us\" link — many pages name an organisation as author, and that organisation is the author."
+      "id": "worked-example",
+      "title": "A worked example",
+      "body": "A page from a public agency, cited in MLA 9, in three steps.",
+      "steps": [
+        {
+          "title": "1. Paste the page URL",
+          "body": "The tool fetches: title \"Air Quality in the Harbor District\", publisher Harbor City Environment Agency, no named author, page dated March 2025."
+        },
+        {
+          "title": "2. Confirm the fallback",
+          "body": "With no person listed, MLA 9 alphabetises by title. The tool starts the entry \"Air Quality in the Harbor District\" and shows the agency as publisher."
+        },
+        {
+          "title": "3. Copy into works cited",
+          "body": "You copy the entry into your works cited list. Because the page is dated, no access date is needed in MLA. The [MLA generator](/mla-citation-generator/) covers the whole works-cited format."
+        }
+      ]
     },
     {
-      "id": "no-date",
-      "title": "When the date is missing",
-      "body": "APA 7 writes (n.d.) — no date — in the reference and again in the in-text citation. Check the page itself before settling for it: many pages carry a \"last updated\" line or a copyright year that the page's metadata hides, and a date found there goes in the entry where (n.d.) would have been."
+      "id": "keep-links-stable",
+      "title": "Keep the link working",
+      "body": "Web pages move. Cite the page's own address, and if a page is known to change often, note the date you read it so a reader can judge how current your claim is. For material that matters months later, saving a copy of the page yourself alongside the citation is the practical habit."
     },
     {
-      "id": "page-or-site",
-      "title": "A webpage or a whole website?",
-      "body": "In most cases APA 7 cites the specific page you read, not the site as a whole — a whole website is usually too broad to stand behind one claim. Cite the site's landing page instead only when the site itself is the thing you're discussing, as when you refer to a project or organisation through its homepage. The entry then changes shape: the site's name moves into the title position where a page title would be, and no separate site name follows it. The URL you paste tells the tool which of the two you have, so paste the address of the page that actually carries your evidence."
-    },
-    {
-      "id": "checklist",
-      "title": "Five fields to check before you copy",
-      "body": "The fetch fills what the page's data carries; the rest is yours, because only you can see the page as its authors wrote it."
-    },
-    {
-      "id": "mistakes",
-      "title": "Website citation mistakes the tool catches",
-      "body": "These are the errors that turn a webpage entry wrong in ways markers notice. Each is a case the generator is built to flag before the entry reaches your reference list."
-    },
-    {
-      "id": "cite-yours",
-      "title": "Now cite the page you read",
-      "body": "You've seen the formats, the two missing-field cases and the mistakes worth avoiding — the rest is one paste. Scroll to the generator at the top of the page, paste your URL, and cite your webpage: the reference and in-text citation appear in this browser, with any gap flagged for your eye. Working through a whole reference list? Books and journal articles are the same generator set to their sources on the [cite a book page](/cite-a-book/) and the [journal article guide](/cite-a-journal-article/). Not citing a website alone? The [reference generator](/reference-generator/) takes a DOI, ISBN or plain title too and builds the entry in APA 7, MLA 9, Chicago or Harvard. Ready to compile a full list? The [bibliography generator](/bibliography-generator/) assembles and sorts the whole reference page. Compiling the list as an annotated bibliography? The [annotated bibliography guide](/annotated-bibliography/) covers what the annotation under each entry contributes."
+      "id": "closing",
+      "title": "Ready to cite",
+      "body": "Scroll back up, paste the page address, and copy the finished entry. For papers and DOIs, see the [journal article guide](/cite-a-journal-article/); for whole-assignment reference lists, the [reference generator](/reference-generator/) collects every source in one pass."
     }
   ],
   "faq": [
     {
-      "question": "What if the page has no author and no date?",
-      "answer": "Both fixes stack: the title moves into the author position, (n.d.) takes the date slot, and the in-text citation combines them — for the example above, (\"Why Pollinators Matter,\" n.d.). It reads oddly but it's the correct form, and the tool produces it with both gaps flagged."
+      "question": "Do I need an access date?",
+      "answer": "Only some styles and only in some cases. Chicago style and Harvard referencing use it for pages that show no publication date, and MLA recommends it for undated or frequently updated content. APA 7 does not use access dates for ordinary web pages."
     },
     {
-      "question": "When is a retrieval date actually required?",
-      "answer": "Only for content built to change over time and not designed to be archived — a live feed, a continuously updating dashboard, a profile whose contents shift. Then the entry reads: Retrieved [Month Day, Year], from [URL]. For a normal article or report page, skip it; the URL alone is the APA 7 form."
+      "question": "I want to cite the whole website, not one page. Can I?",
+      "answer": "Yes, but cite it differently: use the site's name as the title, its owner as the publisher, and the homepage address. For most assignments a specific page is the better source, since the claim lives on a page, not the site."
     },
     {
-      "question": "How is my URL fetched, and what does the tool see?",
-      "answer": "The generator fetches the public page at the address you pasted to read its title, author and date data, then builds the entry in your browser. It doesn't fetch pages behind a log-in or paywall, and you don't sign in to anything here — what you format stays in this tab until you copy it out."
+      "question": "I found a PDF report on a website. How do I cite it?",
+      "answer": "If the report is a standalone publication with its own title and date, cite it as a report or book with the website as where you found it, not as a web page. Our [book guide](/cite-a-book/) walks through that case."
     },
     {
-      "question": "How do I cite a direct quote from a webpage, which has no page numbers?",
-      "answer": "Point to where the quote sits instead: a paragraph or section heading. (Fletcher, 2024, para. 3) for an unnumbered page, or (Fletcher, 2024, \"Why Pollinators Matter,\" para. 3) when you want to name the section heading."
-    },
-    {
-      "question": "Does APA 7 still use \"Retrieved from\" before the URL?",
-      "answer": "No — the 7th edition dropped it. The URL now ends the entry plainly, as in the examples above. An entry that says \"Retrieved from\" was built on an older template and should be re-formatted."
+      "question": "Does the tool work for video pages and social posts?",
+      "answer": "Paste the page address as usual. What comes back depends on what the page itself declares; fields the platform does not state stay flagged, and you fill them from what you can see on the page."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://getcite.org/cite-a-website/",
+        "name": "Cite a Website — Free Website Citation Generator",
+        "url": "https://getcite.org/cite-a-website/"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Citation Generator",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "url": "https://getcite.org/"
+      }
+    ]
+  }
 }

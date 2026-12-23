@@ -1,97 +1,102 @@
 {
-  "title": "Citation Generator: Checkout",
-  "description": "Checkout attaches the plan you selected to your account. Confirm the plan name, the amount on the form, and monthly or yearly renewal before you pay.",
+  "title": "Checkout — Citation Generator",
+  "description": "Subscribe to Citation Generator Plus: a cloud source library synced across devices, exports to RIS, Word and LaTeX, and 10,000+ citation styles.",
   "h1": "Checkout",
-  "heroText": "Checkout attaches the plan you selected to the signed-in account. Change that plan on the [pricing page](/pricing/) before you pay.",
+  "heroText": "This page is where a Plus subscription is bought. The free citation tools need no payment and no account: if you only want to cite a source, head back to the generator and use them at no cost.",
   "ctas": [
     {
-      "label": "Choose your plan",
-      "href": "/pricing/",
+      "label": "Back to the free tools",
+      "href": "/",
       "primary": true
-    },
-    {
-      "label": "Read refund terms",
-      "href": "/refund/",
-      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "confirm-the-charge",
-      "title": "What you confirm",
-      "body": "You confirm the plan name, the amount on the form, and whether the charge renews monthly or yearly. The amount on the form is the amount billed today.",
+      "id": "what-you-buy",
+      "title": "What you are buying",
+      "body": "One plan, Plus, on either a monthly or a yearly bill. The features are the same on both.",
       "table": {
-        "head": ["You confirm", "Where to see it on the form"],
+        "caption": "Plus subscription",
+        "columns": [
+          "Plan",
+          "You pay today",
+          "It renews"
+        ],
         "rows": [
-          ["Plan on the form", "The form names Pro or Studio, and it names a yearly plan when that is the billing period you selected."],
-          ["Introductory month", "If the form shows an introductory first month, that figure is today's charge. The later renewal is the price printed next to it."],
-          ["Stopping renewal", "How a renewal stops is set out on the [refunds page](/refund/). Checkout itself only takes the charge you confirm."]
-        ]
+          {
+            "cells": [
+              "Plus Monthly",
+              "$3",
+              "Each month"
+            ]
+          },
+          {
+            "cells": [
+              "Plus Yearly",
+              "$29",
+              "Each year"
+            ]
+          }
+        ],
+        "lastCheckedAt": "2026-12-23"
       }
     },
     {
-      "id": "after-you-pay",
-      "title": "After you pay",
-      "body": "The paid plan is available on your account as soon as the charge succeeds. If the charge fails, no plan is added.",
-      "table": {
-        "head": ["After you pay", "What happens"],
-        "rows": [
-          ["See the plan", "After a successful charge the plan attaches to the sign-in you paid with; the [pricing page](/pricing/) lists what each plan includes."],
-          ["Plan missing", "If the charge succeeded and the plan never appears, use the [contact form](/contact/). Include the plan name and the date, not the card number."],
-          ["Generator still there", "You can still [generate a reference](/) in the browser. Checkout attaches a plan; it does not replace that generator."]
-        ]
-      }
-    }
-  ],
-  "faq": [
-    {
-      "question": "Do I have to be signed in to pay?",
-      "answer": "Yes. The plan has to attach to an account. If checkout asks you to sign in, use the header control, then return here."
+      "id": "what-plus-includes",
+      "title": "What Plus includes",
+      "body": "Everything the free tools do, plus your library in the cloud.",
+      "items": [
+        {
+          "title": "A cloud source library",
+          "body": "Your saved sources become cloud projects that are kept while your subscription is active."
+        },
+        {
+          "title": "Sync across devices",
+          "body": "Pick up the same library on your laptop, lab machine and phone."
+        },
+        {
+          "title": "More exports",
+          "body": "RIS, Word (.docx) and LaTeX alongside copying and BibTeX."
+        },
+        {
+          "title": "10,000+ CSL styles",
+          "body": "Beyond the seven core styles, journals' own styles in the CSL catalogue."
+        }
+      ]
     },
     {
-      "question": "Should I send card details in a message?",
-      "answer": "No. Pay on this page. Do not put a card number or security code in the contact form."
+      "id": "how-checkout-works",
+      "title": "How checkout works",
+      "body": "Four steps, no surprises.",
+      "steps": [
+        {
+          "title": "1. Pick a billing period",
+          "body": "Choose the billing period that suits you; the table above shows what each one charges and when it renews."
+        },
+        {
+          "title": "2. Pay securely",
+          "body": "Payment runs through an encrypted checkout on a payment processor's pages; the site never sees your card details."
+        },
+        {
+          "title": "3. Plus activates on your account",
+          "body": "Cloud projects, device sync and the extra exports become available right away."
+        },
+        {
+          "title": "4. Cancel any time",
+          "body": "Write to us via the [contact form](/contact/) and we will stop the subscription and confirm it. Cloud projects are kept while subscribed."
+        }
+      ]
+    },
+    {
+      "id": "checkout-questions",
+      "title": "Questions before you pay",
+      "body": "If anything about the plan or a charge is unclear, write to us through the contact page form and we will answer before you commit. Refund requests follow the process on our [refunds page](/refund/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "@id": "https://site.example/checkout/",
-        "url": "https://site.example/checkout/",
-        "name": "Citation Generator: Checkout",
-        "description": "Checkout attaches the plan you selected to your account. Confirm the plan name, the amount on the form, and monthly or yearly renewal before you pay.",
-        "isPartOf": {
-          "@id": "https://site.example/#website"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Citation Generator",
-          "url": "https://site.example/"
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Do I have to be signed in to pay?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. The plan has to attach to an account. If checkout asks you to sign in, use the header control, then return here."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Should I send card details in a message?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Pay on this page. Do not put a card number or security code in the contact form."
-            }
-          }
-        ]
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Checkout — Citation Generator",
+    "url": "https://getcite.org/checkout/"
   }
 }

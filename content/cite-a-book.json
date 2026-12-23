@@ -1,202 +1,103 @@
 {
-  "title": "Cite a Book — APA, MLA, Chicago & Harvard from ISBN",
-  "description": "Paste an ISBN or a book title and get a ready-to-paste book citation in APA 7, MLA 9, Chicago and Harvard at once, with missing fields clearly flagged.",
+  "title": "Cite a Book — Free Book Citation Generator",
+  "description": "Cite a book free in APA 7, MLA 9, Chicago, Harvard, IEEE, AMA or ACS. Paste an ISBN or title, check the fields, copy the citation or export BibTeX.",
   "h1": "Cite a Book",
-  "lastUpdated": "2026-12-14",
-  "heroText": "Paste an ISBN or a book title and the tool below looks up the book's metadata and writes the citation in APA 7, MLA 9, Chicago and Harvard at once — no sign-up, no ads, and any missing field flagged rather than faked.",
+  "heroText": "Paste the book's ISBN or title and the tool fetches its record in your browser, shows author, publisher, year and edition with anything missing marked, and writes the citation in the style you need. Free, no sign-up, and the copy is one click.",
   "ctas": [
     {
-      "label": "Cite your book",
-      "href": "/cite-a-book/#tool",
+      "label": "Cite a book now",
+      "href": "/cite-a-book/",
       "primary": true
-    },
-    {
-      "label": "Switch styles on the homepage",
-      "href": "/"
     }
   ],
   "sections": [
     {
-      "id": "tool",
-      "title": "One ISBN, the book entry in four styles",
-      "body": "Paste the ISBN off your copy's copyright page, or the title from its cover, and the book entry fills in — each style's own element order, ready to copy.",
+      "id": "fields",
+      "title": "The details a book citation needs",
+      "body": "A book entry is built from a short, fixed set of elements, and the style decides their order and punctuation.",
       "items": [
         {
-          "title": "The lookup reads the ISBN's own record",
-          "body": "Authors, edition and publisher arrive as the registration has them, so the entry matches the printing the ISBN names."
+          "title": "The core four",
+          "body": "Author, title, publisher and year. Everything else is added when the book has it."
         },
         {
-          "title": "Each style orders the same book its own way",
-          "body": "Chicago and Harvard keep the publisher's place, APA 7 drops it and MLA 9 moves the year to the end — all four render together, so you copy the one your brief asks for."
+          "title": "Edition",
+          "body": "Cite from the 2nd edition onwards (2nd edn. in Harvard, 2nd ed. in APA 7). The first edition is not labelled."
         },
         {
-          "title": "Edition statements are kept",
-          "body": "A '2nd edn.' or a translated edition the record omits is flagged for your eye rather than silently dropped from the entry."
+          "title": "Place of publication",
+          "body": "APA 7th edition dropped it; Harvard and some others keep the city. Your style's current rule decides."
         },
         {
-          "title": "Missing fields stay visible",
-          "body": "When the record lacks the publisher or the year of your printing, the field stays visibly marked instead of being invented."
-        },
-        {
-          "title": "How to fill a gap",
-          "body": "The section further down shows you how to fill a marked field."
+          "title": "Editor or chapter",
+          "body": "For an edited collection, cite the chapter author with the editors named in the entry — see the chapter question below."
         }
       ]
     },
     {
-      "id": "cite-by-isbn-or-title",
-      "title": "ISBN or title: which finds your edition",
-      "table": {
-        "head": ["What you paste", "What the lookup does"],
-        "rows": [
-          [
-            "An ISBN — the fastest route",
-            "It pins down one edition exactly, so the lookup usually brings back the authors, title, year and publisher in one go."
-          ],
-          [
-            "A title — it works too",
-            "Paste the title as it appears on the cover; if several books share it, pick yours from what the lookup returns."
-          ],
-          [
-            "Either way — check, then copy",
-            "The fields arrive editable: check them against the copyright page of the copy in front of you, correct anything that differs — a spelling in the author's name, a later printing year — and only then copy the entry into your reference list."
-          ]
-        ]
-      }
-    },
-    {
-      "id": "apa-book-citation",
-      "title": "APA 7 book citation",
-      "body": "An APA 7 reference-list entry for a book runs author, year in parentheses, title in italics, then publisher — no city, which APA 7 dropped. In the text you cite it by surname and year. To cite a book in translation, add the translator after the title — (T. Translator, Trans.) in APA 7, 'Translated by' in MLA 9 and Chicago — a detail lookup records rarely carry, so expect to type it in.",
-      "table": {
-        "head": [
-          "Part of the citation",
-          "APA 7 example"
-        ],
-        "rows": [
-          [
-            "Reference list entry",
-            "Kahneman, D. (2011). *Thinking, fast and slow.* Farrar, Straus and Giroux."
-          ],
-          [
-            "Matching in-text citation",
-            "(Kahneman, 2011) — add the page for a quotation: (Kahneman, 2011, p. 29)"
-          ]
-        ]
-      }
-    },
-    {
-      "id": "mla-book-citation",
-      "title": "MLA 9 book citation",
-      "body": "The MLA 9 works-cited entry puts the year at the end instead of after the author, and capitalises the title in title case. In the text you cite the surname with the page you're quoting or paraphrasing — no year, no comma.",
-      "table": {
-        "head": [
-          "Part of the citation",
-          "MLA 9 example"
-        ],
-        "rows": [
-          [
-            "Works-cited entry",
-            "Kahneman, Daniel. *Thinking, Fast and Slow.* Farrar, Straus and Giroux, 2011."
-          ],
-          [
-            "Matching in-text citation",
-            "(Kahneman 29)"
-          ]
-        ]
-      }
-    },
-    {
-      "id": "chicago-and-harvard",
-      "title": "Chicago and Harvard, on the same book",
-      "body": "Set the same source side by side with the two entries above and the differences between all four styles become obvious. Chicago's notes-bibliography style cites in footnotes rather than in-text parentheses, and Harvard, closest to APA, still keeps the publisher's place. Here is the identical Kahneman book in each.",
-      "table": {
-        "head": [
-          "Style and citation part",
-          "Example on the same book"
-        ],
-        "rows": [
-          [
-            "Chicago 17 — bibliography entry",
-            "Kahneman, Daniel. *Thinking, Fast and Slow.* New York: Farrar, Straus and Giroux, 2011."
-          ],
-          [
-            "Chicago 17 — footnote",
-            "1. Daniel Kahneman, *Thinking, Fast and Slow* (New York: Farrar, Straus and Giroux, 2011), 29."
-          ],
-          [
-            "Harvard — reference list entry",
-            "Kahneman, D. (2011) *Thinking, fast and slow.* New York: Farrar, Straus and Giroux."
-          ],
-          [
-            "Harvard — in-text citation",
-            "(Kahneman, 2011)"
-          ]
-        ]
-      }
-    },
-    {
-      "id": "chapter-vs-whole-book",
-      "title": "Whole book or one chapter",
-      "body": "Cite the whole book when your argument rests on the book as a whole — the entry above is all you need. Cite a single chapter when it's the chapter you're actually using, and the entry changes shape: the chapter's own author leads, the chapter title appears in plain text, the book title stays in italics after the word \"In\", and the editors and page range close the entry. In an edited book, your in-text citation names the chapter's author, not the editors.",
-      "table": {
-        "head": [
-          "Style",
-          "Chapter in an edited book"
-        ],
-        "rows": [
-          [
-            "APA 7 chapter in an edited book",
-            "Author, A. (2011). Title of the chapter. In B. Editor & C. Editor (Eds.), *Book title* (pp. 45–67). Publisher."
-          ],
-          [
-            "MLA 9 chapter in an edited book",
-            "Author, Anne. \"Title of the Chapter.\" *Book Title*, edited by Bob Editor and Carol Editor, Publisher, 2011, pp. 45–67."
-          ]
-        ]
-      }
-    },
-    {
-      "id": "missing-fields",
-      "title": "When the publisher or year is missing",
-      "body": "Some ISBN lookups come back thin — older printings, small presses and translated editions are the usual offenders. When a field can't be found, the tool marks it explicitly as missing rather than returning an entry that only looks complete, so a gap never reaches your reference list unnoticed. Fill the marked field, then copy. Rarer but real: when you cite a book whose edition names no year at all, APA 7 takes (n.d.) where the year goes and the other styles drop the year rather than guess.",
+      "id": "in-text",
+      "title": "Citing the book in your text",
+      "body": "The in-text citation points at the list entry, so the name must match exactly. For journal articles the rules differ slightly; see [citing a journal article](/cite-a-journal-article/).",
       "items": [
         {
-          "title": "Find it on the copyright page",
-          "body": "The verso of the title page carries the publisher's name and the year of the edition you're holding."
+          "title": "Author-date styles",
+          "body": "APA 7 and Harvard: (Morrison, 1987, p. 3) or Morrison (1987) argues…, with the year the edition was published."
         },
         {
-          "title": "Reprints carry their own year",
-          "body": "A later printing of the same edition keeps one year, but each new edition earns its own — cite the one your copy's page numbers and imprint belong to, not the work's first publication."
+          "title": "MLA 9th edition",
+          "body": "(Morrison 3) — surname and page, no year. The full entry lands in your Works Cited list."
         }
       ]
     },
     {
-      "id": "cite-your-book",
-      "title": "From one book entry to the rest of the list",
-      "body": "Scroll back to the tool at the top of this page and cite your book — paste the ISBN or the title, check the entry against the copy in front of you, and copy it in whichever of the four styles your brief names. If you're assembling the whole reference list rather than a single entry, the [bibliography generator](/bibliography-generator/) gathers, sorts and deduplicates the full page. Citing a periodical instead? The [journal article guide](/cite-a-journal-article/) covers the DOI-based article forms this page leaves out. Citing a webpage instead? The [cite a website page](/cite-a-website/) turns a URL into the APA 7 reference and its in-text citation."
+      "id": "worked-example",
+      "title": "One book, two styles",
+      "body": "The same ISBN produces different entries per style; the tool writes both from the same fetched record, and the [Harvard referencing generator](/harvard-referencing-generator/) shows the full author-date pattern.",
+      "steps": [
+        {
+          "title": "APA 7th edition",
+          "body": "Morrison, T. (1987). Beloved. Alfred A. Knopf."
+        },
+        {
+          "title": "MLA 9th edition",
+          "body": "Morrison, Toni. Beloved. Alfred A. Knopf, 1987."
+        }
+      ]
     }
   ],
   "faq": [
     {
-      "question": "Can I paste the ISBN with hyphens, or copy it from a shop listing? Assembling the list as an annotated bibliography instead of a plain reference list? The [annotated bibliography guide](/annotated-bibliography/) covers the annotation formula and where each annotation sits.",
-      "answer": "Yes — paste the string as you have it, hyphens and surrounding text included. The lookup finds the identifier inside whatever you paste, so there's no need to clean it first."
+      "question": "Where does a book go in MLA 9th edition?",
+      "answer": "In the Works Cited list at the end of your paper, alphabetical by the author's surname, with a hanging indent. In the text you cite the surname and page number only."
     },
     {
-      "question": "Which style should I choose?",
-      "answer": "The one your assignment brief names — when in doubt, it's written in the submission instructions. If the whole paper is in one style, the preset generators go deeper: the [APA citation generator](/apa-citation-generator/) is the same tool set to APA 7, with APA's rules and more worked examples."
+      "question": "Which ISBN do I paste?",
+      "answer": "Any of the book's ISBNs, found above the barcode or on the copyright page. Paperback and hardcover carry different ISBNs but resolve to the same title and author — check the fetched fields match the copy you read."
     },
     {
-      "question": "How do I cite a book with two or more authors?",
-      "answer": "Paste it and the lookup brings all the authors across; the fields are editable if one is missing or misspelled. Inside the text, APA 7 and MLA 9 both shorten any work with three or more authors to the first surname followed by \"et al.\", from the very first citation."
+      "question": "How do I cite a chapter in an edited book?",
+      "answer": "Cite the chapter's author and title first, then the book's editors and title: Smith, J. (2020) 'One chapter', in Doe, A. (ed.) The whole book. Manchester: North Press, pp. 12–34. Paste the book's ISBN and edit the fields the record lacks."
     },
     {
-      "question": "What if my copy is a second edition?",
-      "answer": "The edition goes into the entry after the title — (2nd ed.) in APA 7, 2nd ed. in MLA 9. The ISBN sometimes carries it and sometimes doesn't; when it doesn't, the tool leaves the field marked, and you copy the edition statement from your copyright page."
-    },
-    {
-      "question": "Do I cite an ebook differently from a print book?",
-      "answer": "Structurally, no — author, year, title and publisher stay the same. If the ebook has a DOI or a stable URL, the entry ends with it where the style asks for one; without one, the entry ends at the publisher, exactly like a print book."
+      "question": "What if the book has no ISBN?",
+      "answer": "Older prints and some self-published books have none. Paste the title instead, or enter the fields yourself — the tool formats whatever you give it."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Book Citation Tool",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Citation Generator",
+      "url": "https://getcite.org/"
+    }
+  }
 }

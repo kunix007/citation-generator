@@ -1,136 +1,45 @@
 {
-  "title": "Citation Generator: Privacy",
-  "description": "What Citation Generator stores when you generate a reference, save a project, sign in, pay, or send a message, and how to ask for deletion.",
-  "h1": "Privacy",
-  "lastUpdated": "2026-12-10",
-  "heroText": "This policy covers what is stored when you generate a reference, sign in, pay, or send a message. Send a privacy question through the [contact form](/contact/), and name the project or the account. Citation Generator is an independent site run by its owner.",
-  "ctas": [
-    {
-      "label": "Send a privacy request",
-      "href": "/contact/",
-      "primary": true
-    },
-    {
-      "label": "Read the terms",
-      "href": "/terms/",
-      "primary": false
-    }
-  ],
+  "title": "Privacy Policy — Citation Generator",
+  "description": "Privacy Policy for Citation Generator: data practices, commitments, and how to reach the operator.",
+  "h1": "Privacy Policy",
+  "heroText": "This page states the privacy policy for Citation Generator. Practices change only after this page is updated.",
+  "ctas": [],
   "sections": [
     {
-      "id": "what-is-stored",
-      "title": "What is stored",
-      "body": "A reference you generate and do not save stays in your browser. A reference you save is stored with your account so the project can be opened again.",
-      "items": [
-        {
-          "title": "On the device",
-          "body": "The generator reads a DOI, an ISBN, a title, or fields you type, and returns one reference on your device."
-        },
-        {
-          "title": "A page you ask it to fetch",
-          "body": "On a paid plan, a web page address you supply can be fetched to fill a reference. That address is used for the fetch."
-        },
-        {
-          "title": "Messages",
-          "body": "A message sent through the contact form is kept so the owner can read it and act on it. Do not include a card number."
-        }
-      ]
+      "id": "data-categories",
+      "title": "Data Categories",
+      "body": "This site processes the following categories of data: What a visitor gives the tool (files, text, settings) (source: the visitor; purpose: to do the job the visitor asked for; retention: only for the request; not kept after it unless the visitor saves it; processor: the visitor's own browser; legal basis: contract); Account email (source: the visitor, at sign-in; purpose: sign-in, purchases and the receipts and notices that go with them; retention: while the account is open, then deleted on request; processor: the site's sign-in provider; legal basis: contract); Payment details (source: the visitor, at checkout; purpose: to take payment; retention: held by the payment provider, never by this site; processor: the hosted payment provider; legal basis: contract). No personal data beyond what is listed here is collected. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "deletion-and-processors",
-      "title": "Deletion and processors",
-      "body": "Deletion is a request you send. It does not happen when you close the browser.",
-      "table": {
-        "head": ["Processor", "What this site keeps there"],
-        "rows": [
-          ["Google", "Google confirms sign-in. This site keeps the account identifier that attaches projects, not a password."],
-          ["Stripe", "Stripe processes the card charge at checkout. The card number is not stored in your projects."]
-        ]
-      },
-      "items": [
-        {
-          "title": "Related pages",
-          "body": "Cookies are described in the [cookie policy](/cookies/). Rules for using the site are in the [terms](/terms/)."
-        }
-      ]
+      "id": "processors",
+      "title": "Processors",
+      "body": "Who processes this data: the visitor's own browser handles What a visitor gives the tool (files, text, settings); the site's sign-in provider handles Account email; the hosted payment provider handles Payment details. No other party receives it."
     },
     {
-      "id": "what-to-name",
-      "title": "What to name",
-      "body": "On the contact form, say what to delete. The data you name is what gets deleted:",
-      "table": {
-        "head": ["You ask for", "What is deleted"],
-        "rows": [
-          ["One project", "The project you name is deleted from the account's saved list."],
-          ["All projects", "Every saved project on the account is deleted."],
-          ["Your messages", "The messages sent through the contact form are deleted."],
-          ["The account", "The account, its projects and its messages are all deleted."]
-        ]
-      }
+      "id": "retention",
+      "title": "Retention",
+      "body": "How long each kind of data is kept: What a visitor gives the tool (files, text, settings): only for the request; not kept after it unless the visitor saves it; Account email: while the account is open, then deleted on request; Payment details: held by the payment provider, never by this site. When that period ends, the data is deleted."
+    },
+    {
+      "id": "rights-contact",
+      "title": "Rights/Contact",
+      "body": "You may ask what data relates to you, request corrections, or request deletion. Use the contact options available on this site; the operator responds within a reasonable time."
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     },
     {
       "id": "your-files",
       "title": "Your Files",
-      "body": "Files processed in the cloud are uploaded to the operator's own storage. Processing that runs on your device uploads no file.",
-      "table": {
-        "head": ["Switch state", "What happens to your file"],
-        "rows": [
-          ["Switch on (default)", "The file is kept for at most 7 days, used only to test and improve this tool's quality, and shared with no one else. It is then deleted automatically, with the deletion checked."],
-          ["Switch off", "The file is deleted as soon as the job finishes."],
-          ["Every job", "Only an anonymous summary is recorded — its length, format and whether it succeeded — never a file's content or name."]
-        ]
-      }
-    }
-  ],
-  "faq": [
-    {
-      "question": "Do you sell saved projects?",
-      "answer": "No. A saved project stays with the account that created it. It is not sold and it is not published as a public page."
-    },
-    {
-      "question": "Where do I take a question about a charge?",
-      "answer": "A question about a charge amount belongs on the [refunds page](/refund/), not in this policy. Do not put a card number in that message."
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "@id": "https://site.example/privacy/",
-        "url": "https://site.example/privacy/",
-        "name": "Citation Generator: Privacy",
-        "description": "What Citation Generator stores when you generate a reference, save a project, sign in, pay, or send a message, and how to ask for deletion.",
-        "isPartOf": {
-          "@id": "https://site.example/#website"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Citation Generator",
-          "url": "https://site.example/"
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Do you sell saved projects?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. A saved project stays with the account that created it. It is not sold and it is not published as a public page."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Where do I take a question about a charge?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "A question about a charge amount belongs on the refunds page, not in this policy. Do not put a card number in that message."
-            }
-          }
-        ]
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Privacy Policy",
+    "dateModified": "2026-12-23"
   }
 }

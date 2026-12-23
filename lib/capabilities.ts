@@ -4,60 +4,73 @@ import { run as textTransform } from "./capability-ops/text-transform";
 
 export const capabilityContracts: CapabilityContract[] = [
   {
-    "id": "entry-normalize",
-    "title": "Normalize entry text",
-    "summary": "Trim and collapse the pasted source before the reference is formatted.",
+    "id": "contact-message",
+    "title": "Contact message validation",
+    "summary": "Trim and validate the message before the page's monitored data-shipsite-contact form delivers it and reports its status.",
     "operation": "text-transform",
     "params": {
       "pipeline": [
-        "trim",
-        "collapse-whitespace"
+        "trim"
       ],
-      "sourceInput": "entry"
+      "sourceInput": "message"
     },
     "execution": "client",
     "privacy": "in-browser",
-    "privacyNote": "Cleaning runs in the visitor's browser and the text is not uploaded.",
+    "privacyNote": "Contact messages are submitted only when the visitor presses Send; citation inputs never enter this form.",
     "inputs": [
       {
-        "id": "entry",
+        "id": "name",
         "kind": "text",
-        "label": "Source",
+        "label": "Your name",
+        "required": true
+      },
+      {
+        "id": "email",
+        "kind": "text",
+        "label": "Email for a reply",
+        "required": true
+      },
+      {
+        "id": "message",
+        "kind": "text",
+        "label": "Message",
         "required": true
       }
     ],
     "outputs": [
       {
         "kind": "text",
-        "label": "Cleaned source"
+        "label": "Validated message"
       }
     ],
     "states": {
-      "idle": "Waiting for a source",
-      "working": "Cleaning the pasted text",
-      "success": "Cleaned text ready to format",
-      "error": "The paste could not be read",
-      "empty": "Nothing pasted yet"
+      "idle": "Write your message.",
+      "working": "Sending your message…",
+      "success": "Message sent.",
+      "error": "The message could not be sent; your text remains here.",
+      "empty": "Add your name, reply email and message."
     },
     "validation": [
       {
-        "id": "need-source",
-        "rule": "entry is non-empty",
-        "message": "Paste a DOI, ISBN, or title first"
+        "id": "message-required",
+        "rule": "message.trim().length 0",
+        "message": "Write a message before sending."
       }
     ],
     "limits": {
-      "maxInputBytes": 8000,
-      "notes": "Single text entry, no file upload"
+      "maxInputBytes": 20000,
+      "notes": "The contact form reports delivery success or failure and preserves the draft on failure."
     },
     "telemetry": [
-      "task-start"
+      "contact-submit",
+      "contact-success",
+      "contact-error"
     ]
   }
 ];
 
 export const capabilityRunners: Record<string, CapabilityRunner> = {
-  "entry-normalize": textTransform,
+  "contact-message": textTransform,
 };
 
 export function capabilityById(id?: string): CapabilityContract | undefined {

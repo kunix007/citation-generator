@@ -1,70 +1,70 @@
 {
-  "title": "Citation Generator: contact the owner",
-  "description": "Reach the owner with the form on this page. A wrong reference needs the input and the result you expected; a billing note needs the plan name.",
+  "title": "Contact Citation Generator",
+  "description": "Write to the owner of Citation Generator: a wrong result, a missing style, a billing question or a privacy request.",
   "h1": "Contact Citation Generator",
-  "lastUpdated": "2026-12-10",
-  "heroText": "Use the form on this page to reach the owner. Citation Generator is an independent site run by its owner.",
+  "heroText": "Use the form below and the owner reads every message. Tell us what you were doing in the tool and what you expected, and we can actually fix it.",
   "ctas": [
     {
-      "label": "Send a message",
-      "href": "/contact/",
+      "label": "Back to the tool",
+      "href": "/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "what-to-include",
+      "id": "what-to-write",
       "title": "What to include",
-      "body": "This form keeps each message for the owner. There is no promised reply time.",
-      "table": {
-        "head": ["If your message is about", "Include"],
-        "rows": [
-          ["A wrong reference", "Paste the DOI, ISBN, title, or the fields you typed, plus the reference you expected. That pair is what a correction needs."],
-          ["A missing result", "Name the source and the style you asked for, and paste the reference the page returned, if any. A blank line is enough to show the gap."],
-          ["A plan or a charge", "Name Pro or Studio, monthly or yearly, and the date of the charge. See [plan limits](/pricing/) and [refund rules](/refund/) for those questions."],
-          ["Privacy or deletion", "Say whether you want a copy of what was kept or deletion of a saved project, and name the account. Handling is in [the privacy policy](/privacy/)."]
-        ]
-      }
-    },
-    {
-      "id": "outside-this-form",
-      "title": "Outside this form",
-      "body": "Leave these jobs off the form. This form does not produce a BibTeX export.",
+      "body": "A message we can act on usually takes three lines.",
       "items": [
         {
-          "title": "A new reference",
-          "body": "Build it on [Citation Generator](/). This form does not return a formatted reference."
+          "title": "A result that looks wrong",
+          "body": "Paste the DOI, ISBN or URL you gave the tool, the field you think is off, and the result you expected. We check the record and fix the formatting rule."
         },
         {
-          "title": "The writing around it",
-          "body": "A Chicago style note, an in-text citation, and an annotated bibliography line stay yours to write. Flag a bad reference here only if the line itself is wrong."
+          "title": "A missing style or feature",
+          "body": "Name the citation style your course uses and what you needed that the tool did not do. Requests shape what gets built next."
         },
         {
-          "title": "Publisher records",
-          "body": "A publisher's own record cannot be changed from here. Send an identifier only when our line disagrees with the record you checked."
+          "title": "Billing or a refund",
+          "body": "Send the email address you paid with and what happened. Subscriptions are cancelled from your account, and refunds follow the policy on the [refunds page](/refund/)."
         },
         {
-          "title": "Course rules",
-          "body": "An instructor's extra rule or a grade sits outside this site. The form cannot say whether a house style matches a returned line."
+          "title": "Privacy or deletion",
+          "body": "Say what you want removed and the account it sits under. Sources you pasted are never stored server-side, so most requests concern an account email only."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What we cannot help with",
+      "body": "One place, said once.",
+      "items": [
+        {
+          "title": "Writing your paper",
+          "body": "We make citations; we do not write, edit or proofread essays, and we cannot judge whether a source suits your argument."
+        },
+        {
+          "title": "Style disputes with your marker",
+          "body": "If your department's handbook differs from the published style, the handbook wins. We can point you to the rule; the call is your institution's."
+        },
+        {
+          "title": "Accounts on other services",
+          "body": "We are not affiliated with Zotero, EndNote, Google Scholar or any library system, and cannot recover or troubleshoot accounts there."
         }
       ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "ContactPage",
-    "name": "Contact Citation Generator",
-    "url": "https://site.example/contact/",
-    "description": "Reach the owner with the form on this page. A wrong reference needs the input and the result you expected; a billing note needs the plan name.",
-    "isPartOf": {
-      "@type": "WebSite",
-      "name": "Citation Generator",
-      "url": "https://site.example/"
+    "@type": "Article",
+    "headline": "Contact Citation Generator",
+    "author": {
+      "@type": "Organization",
+      "name": "Citation Generator"
     },
     "publisher": {
       "@type": "Organization",
-      "name": "Citation Generator",
-      "url": "https://site.example/"
+      "name": "Citation Generator"
     }
   }
 }

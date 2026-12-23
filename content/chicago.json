@@ -1,0 +1,187 @@
+{
+  "title": "Chicago Citation Generator — Free Chicago Style",
+  "description": "Paste a DOI, ISBN or URL and this free Chicago citation generator writes the footnote and bibliography entry in Chicago style, in your browser. Check each field and copy it.",
+  "h1": "Chicago Citation Generator",
+  "heroText": "Paste a DOI, ISBN, URL or a book title and this Chicago citation generator writes the Chicago style entry for your footnote and your bibliography, in your browser. Every field is shown for checking, nothing is uploaded, and no account is needed before you copy the result.",
+  "ctas": [
+    {
+      "label": "Format my Chicago citation",
+      "href": "/chicago-citation-generator/",
+      "primary": true
+    },
+    {
+      "label": "Writing in Harvard style? Use the Harvard referencing generator",
+      "href": "/harvard-referencing-generator/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "One identifier is usually all the tool needs to get started.",
+      "steps": [
+        {
+          "title": "Drop in your identifier",
+          "body": "A DOI, ISBN, URL or part of a title. Bibliographic metadata is fetched in your browser and the fields it can match are filled in."
+        },
+        {
+          "title": "Look over the fields",
+          "body": "What the source does not provide is marked, so an editor, an edition or a publication date you should add stands out before you use the entry."
+        },
+        {
+          "title": "Copy the entry",
+          "body": "You get the formatted citation ready to paste, plus BibTeX if you keep your sources in a reference manager."
+        }
+      ]
+    },
+    {
+      "id": "chicago-rules",
+      "title": "How Chicago style is organised",
+      "body": "Chicago comes in two systems, and the underlying details of an entry are the same in both.",
+      "items": [
+        {
+          "title": "Notes-bibliography system",
+          "body": "History, literature and the arts usually ask for this one. Each source is cited in a numbered footnote with full details on first mention, then a shortened form afterwards, and a bibliography at the end lists every source alphabetically."
+        },
+        {
+          "title": "Author-date system",
+          "body": "The sciences often prefer in-text citations instead: (Morrison 2004, 112). These point to a reference list at the end rather than a bibliography, and no footnotes are used."
+        },
+        {
+          "title": "Note form vs bibliography form",
+          "body": "The same book takes commas between its elements in a footnote and periods in the bibliography, and only the bibliography entry uses a hanging indent. Learn to flip between them and the rest of the style falls into place."
+        },
+        {
+          "title": "DOIs and URLs",
+          "body": "Give a DOI when the article has one, otherwise its stable URL. An access date is only needed for unarchived sources that are likely to change, and Chicago omits it elsewhere. Journal articles with a DOI are covered on the [cite a journal article](/cite-a-journal-article/) page."
+        }
+      ]
+    },
+    {
+      "id": "chicago-examples",
+      "title": "Chicago citation examples",
+      "body": "The clearest way to see the style is the same source written in both forms. For a bibliography with notes or summaries added to each entry, see the [annotated bibliography](/annotated-bibliography/) guide.",
+      "items": [
+        {
+          "title": "A book",
+          "body": "Footnote: 1. Toni Morrison, Beloved (New York: Vintage International, 2004), 112. Bibliography: Morrison, Toni. Beloved. New York: Vintage International, 2004."
+        },
+        {
+          "title": "A journal article",
+          "body": "Footnote: 2. Wei Chen, \"Title of the Article,\" Journal Name 12, no. 3 (2021): 47, https://doi.org/10.1234/example. Bibliography: Chen, Wei. \"Title of the Article.\" Journal Name 12, no. 3 (2021): 45-60. https://doi.org/10.1234/example."
+        },
+        {
+          "title": "A website",
+          "body": "Footnote: 3. Ana Lee, \"Page Title,\" Site Name, December 3, 2026, www.example.com/page. Bibliography: Lee, Ana. \"Page Title.\" Site Name. December 3, 2026. www.example.com/page."
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "Get your Chicago citation",
+      "body": "Scroll up, paste your source, and copy both the footnote and the bibliography entry."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I use footnotes or author-date citations?",
+      "answer": "Follow your department or publisher. Humanities subjects almost always want numbered footnotes with a bibliography; sciences and social sciences often specify author-date. Check the assignment guidelines before you choose, because the two systems are not mixed."
+    },
+    {
+      "question": "How is Chicago different from MLA?",
+      "answer": "Chicago keeps full source details in footnotes and a bibliography, while MLA uses short parenthetical citations with a Works Cited list, and repeated MLA citations stay short. If your course asks for MLA, the [MLA citation generator](/mla-citation-generator/) formats those entries."
+    },
+    {
+      "question": "Is Chicago style generation free here?",
+      "answer": "Yes, generating and copying Chicago citations costs nothing and needs no account, and the [reference generator](/reference-generator/) covers the other major styles the same way. Managing many sources across devices is what the paid plan is for."
+    },
+    {
+      "question": "Does it work for primary sources like newspapers or interviews?",
+      "answer": "Newspapers, interviews, letters and archival material all have Chicago formats. Paste what you have, then add the fields the tool marks missing, such as an interview date or an archive name."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Chicago Citation Generator",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web",
+        "description": "Free browser-based generator for Chicago style footnotes and bibliography entries from a pasted DOI, ISBN, URL or title.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Plus",
+            "price": "3.00",
+            "priceCurrency": "USD",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "3.00",
+              "priceCurrency": "USD",
+              "billingDuration": 1,
+              "unitCode": "MON"
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "Plus yearly",
+            "price": "29.00",
+            "priceCurrency": "USD",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "29.00",
+              "priceCurrency": "USD",
+              "billingDuration": 12,
+              "unitCode": "MON"
+            }
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Should I use footnotes or author-date citations?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Follow your department or publisher. Humanities subjects almost always want numbered footnotes with a bibliography; sciences and social sciences often specify author-date."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is Chicago different from MLA?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Chicago keeps full source details in footnotes and a bibliography, while MLA uses short parenthetical citations with a Works Cited list."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Chicago style generation free here?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, generating and copying Chicago citations costs nothing and needs no account. Managing many sources across devices is what the paid plan is for."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it work for primary sources like newspapers or interviews?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Newspapers, interviews, letters and archival material all have Chicago formats. Paste what you have, then add fields the tool marks missing, such as an interview date or an archive name."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

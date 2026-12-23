@@ -1,0 +1,99 @@
+{
+  "title": "Harvard Referencing Generator — Free Online Tool",
+  "description": "Paste a DOI, ISBN, URL or title and get a Harvard referencing citation in seconds. Free, no sign-up, runs in your browser, with BibTeX export.",
+  "h1": "Harvard Referencing Generator",
+  "heroText": "Paste a DOI, ISBN, URL or title and the tool pulls the book or article details, shows every field with the missing ones marked, and writes the reference in Harvard style, ready to copy. It runs entirely in your browser, so there is no sign-up and nothing is uploaded.",
+  "ctas": [
+    {
+      "label": "Generate a Harvard reference",
+      "href": "/harvard-referencing-generator/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "in-text",
+      "title": "The author-date system",
+      "body": "Harvard referencing is an author-date system: the in-text citation carries the surname and year, and the full details sit in the reference list at the end.",
+      "items": [
+        {
+          "title": "In the text",
+          "body": "(Smith, 2020, p. 14) after the borrowed idea, or Smith (2020) argues… when the author is part of your sentence. Two authors: (Smith and Jones, 2020)."
+        },
+        {
+          "title": "In the list",
+          "body": "One alphabetical entry per source, ordered by the first author's surname. The in-text name and year must match the list entry exactly."
+        },
+        {
+          "title": "No author",
+          "body": "Use the organisation that published the source, or the title in italics when no body stands behind it."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "title": "What an entry looks like",
+      "body": "Harvard puts the year straight after the author, which is what sets it apart from APA 7 at a glance.",
+      "steps": [
+        {
+          "title": "A book",
+          "body": "Smith, J. (2020) Referencing without tears. 2nd edn. Manchester: North Press."
+        },
+        {
+          "title": "A journal article",
+          "body": "Smith, J. (2020) 'Why citations matter', Journal of Student Writing, 12(3), pp. 45–61."
+        }
+      ]
+    },
+    {
+      "id": "variants",
+      "title": "Why universities differ",
+      "body": "There is no single official Harvard manual. Publishers and universities each publish their own version, so details like the placement of the year or the punctuation between elements vary.",
+      "items": [
+        {
+          "title": "Check your handbook",
+          "body": "Your department's style guide is the final word. The tool's Harvard output follows the common UK pattern, with the year in brackets after the author. For citing books in Harvard, the [book citation page](/cite-a-book/) walks through the entry element by element."
+        },
+        {
+          "title": "Fix the small stuff",
+          "body": "Every field is editable before you copy, so a departmental quirk costs one edit, not a retype."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is Harvard referencing the same as APA?",
+      "answer": "No. Both are author-date systems, but Harvard places the year directly after the author in the reference (Smith, J. 2020) while APA 7th edition formats it differently, uses 'and' rules differently, and has a single published manual. Harvard is a family of variants; APA is one fixed style."
+    },
+    {
+      "question": "Which Harvard variant does this tool follow?",
+      "answer": "The common version used by most UK universities, with the year in brackets after the author. If your handbook differs on punctuation or date placement, edit the field before copying — the tool lets you change every value it fetched."
+    },
+    {
+      "question": "Do I need to register to use it?",
+      "answer": "No. The tool runs in your browser with no account, and there is no quota on how many references you build."
+    },
+    {
+      "question": "Can I export my Harvard references?",
+      "answer": "Yes. Copy the formatted reference directly, or export BibTeX for a LaTeX project. If you work across several styles, the [home tool](/) switches style without re-pasting the source. Sources you paste are looked up from public metadata in the browser."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Harvard Referencing Generator",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Citation Generator",
+      "url": "https://getcite.org/"
+    }
+  }
+}

@@ -1,160 +1,191 @@
 {
-  "title": "How to Cite a Journal Article (APA, MLA, Chicago)",
-  "description": "Cite a journal article in APA 7, MLA 9, Chicago and Harvard with real worked examples, common-mistake fixes, and a free DOI-to-citation tool. No sign-up, no ads.",
-  "lastUpdated": "2026-12-14",
-  "h1": "How to Cite a Journal Article (APA, MLA, Chicago & Harvard)",
-  "toolHint": "Paste a DOI into this site’s generator and get all four citation styles in one click.",
-  "heroText": "A journal-article citation has the same bones in every style — authors, year, article title, journal, volume, issue, pages, DOI — the order and punctuation change. Below are the reference-list entry and the in-text form for APA 7, MLA 9, Chicago and Harvard, each checked against a real article with a DOI, plus the mistakes that cost marks. If you already have the DOI, paste it into the tool at the top of the page and copy the finished entry.",
+  "title": "Cite a Journal Article — Free Citation Generator",
+  "description": "Paste a DOI or article title and get a finished journal article citation in APA 7, MLA 9, Chicago style and more. Free, no sign-up, runs in your browser.",
+  "h1": "Cite a Journal Article",
+  "heroText": "To cite a journal article properly you need the authors, year, title, journal name, volume, issue, page range and the DOI when the paper has one. Paste a DOI, URL or title into the tool on this page: it fetches the bibliographic details in your browser, marks any field it could not find, and formats a copyable citation plus a BibTeX export in APA 7, MLA 9, Chicago style, Harvard, IEEE, AMA or ACS. It is free and needs no account.",
   "ctas": [
     {
-      "label": "Generate a journal-article citation",
-      "href": "/cite-a-journal-article/#tool",
+      "label": "Cite my article now",
+      "href": "/",
       "primary": true
+    },
+    {
+      "label": "See the APA 7 format",
+      "href": "/apa-citation-generator/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "citation-elements",
-      "title": "What a journal-article citation is made of: one formula per style",
-      "body": "Every style builds its entry from the same eight elements — authors, year, article title, journal, volume, issue, pages, DOI. Only the order and punctuation change, and each style compresses the whole job into one line:",
-      "items": [
-        { "title": "APA 7", "body": "Author, A. A. (Year). Title of the article. Journal Name, Volume(Issue), pages. https://doi.org/xxxx" },
-        { "title": "MLA 9", "body": "Author, A. A. “Title of the Article.” Journal Name, vol. #, no. #, Year, pp. ##–##." },
-        { "title": "Chicago 17", "body": "Author, A. A., and B. B. Author. “Title of the Article.” Journal Name Volume, no. # (Year): pages. https://doi.org/xxxx" },
-        { "title": "Harvard", "body": "Author, A.A. and Author, B.B. (Year) ‘Title of the article’, Journal Name, Volume(Issue), pp. ##–##." }
-      ]
-    },
-    {
-      "id": "apa-7",
-      "title": "APA 7: reference list and in-text",
-      "body": "In APA 7 the article title sits in sentence case and the journal name keeps its Title Case and italics. The DOI is written as a full https://doi.org/ link, and the entry ends with a full stop after it.",
+      "id": "how-the-lookup-works",
+      "title": "Paste a DOI, get the paper",
+      "body": "A DOI is the permanent address of a scholarly paper, so it is the fastest input: one paste usually fills every field. The other inputs cover the papers that lack one.",
       "items": [
         {
-          "title": "Reference-list entry",
-          "body": "Author, A. A., & Author, B. B. (Year). Title of the article in sentence case. Journal Name in Title Case, Volume(Issue), page range. https://doi.org/xxxxx"
+          "title": "Paste the DOI",
+          "body": "The tool looks up the article's metadata from the DOI and shows every field it found, with missing ones flagged so you can fill them by hand."
         },
         {
-          "title": "In-text citation",
-          "body": "Parenthetical: (Author, Year). Narrative: Author (Year). Use “&” inside the parentheses and “and” in the running text."
+          "title": "Search by title",
+          "body": "No DOI to hand? Type the article title and pick your paper from the matches, then check the authors and year before you copy."
+        },
+        {
+          "title": "Paste the article URL",
+          "body": "A link to the article on the journal's site works too, including papers hosted on a university repository."
+        },
+        {
+          "title": "Export as BibTeX",
+          "body": "Alongside the formatted citation you can copy a BibTeX entry for a LaTeX bibliography or a reference manager."
         }
       ]
     },
     {
-      "id": "mla-9",
-      "title": "MLA 9: works-cited entry and in-text",
-      "body": "MLA 9 puts the article title in quotation marks and the journal name in italics, and leads with volume and issue instead of the year. The year moves to the middle of the entry, before the page range.",
-      "items": [
-        {
-          "title": "Works-cited entry",
-          "body": "The works-cited entry follows the MLA line in the formula table above: the volume and issue are spelled out — “vol. 53, no. 1”, comma-separated after the journal name — and the DOI, when the article has one, closes the entry as https://doi.org/xxxxx."
-        },
-        {
-          "title": "In-text citation",
-          "body": "(Author page), for example (Kaplan and Haenlein 61). MLA cites the specific page in the text and keeps the full range in the entry."
-        }
-      ]
-    },
-    {
-      "id": "chicago",
-      "title": "Chicago: bibliography entry and note",
-      "body": "Chicago’s notes-bibliography system cites journal articles in footnotes, not parentheses. The bibliography entry looks close to APA but uses commas between elements and full punctuation of its own.",
-      "items": [
-        {
-          "title": "Bibliography entry",
-          "body": "The bibliography entry follows the Chicago line in the formula table above, and keeps the article title in headline capitalisation — “Users of the World, Unite!” — where APA keeps sentence case. The entry ends with a full stop even when it closes on the DOI."
-        },
-        {
-          "title": "Footnote",
-          "body": "The note runs the author names in normal order, not last-name first — the Chicago row in the table below shows the full first note. A shortened note after the first one keeps only the last name, a short title, and the page."
-        }
-      ]
-    },
-    {
-      "id": "harvard",
-      "title": "Harvard: reference list and in-text",
-      "body": "Harvard leads with the author and year like APA, then switches to single quotation marks around the article title. Departments differ on small details — some want the issue in parentheses, some want “Vol.” spelled out — so match your department’s sheet where it disagrees with the pattern here.",
-      "items": [
-        {
-          "title": "Reference-list entry",
-          "body": "The reference-list entry follows the Harvard line in the formula table above: the volume keeps its bare number — 53(1), no “vol.” — and page ranges keep their “pp.”. Departments that end each entry without a final full stop are following the common Harvard habit."
-        },
-        {
-          "title": "In-text citation",
-          "body": "(Author and Author, Year) — no comma between the authors, a comma before the year. Harvard uses “and”, never “&”, in both the entry and the text."
-        }
-      ]
-    },
-    {
-      "id": "one-article-four-styles",
-      "title": "One article, four styles",
-      "body": "The entries across the styles above all cite the same real article — Kaplan and Haenlein’s 2010 study of social media in *Business Horizons* — so the only thing that changes from row to row is the style’s order and punctuation. Find your style and copy the row.",
+      "id": "fields-per-style",
+      "title": "What each style asks for",
+      "body": "The seven styles share the same underlying fields but order and punctuate them differently. The table shows what each formatted entry contains, and the [APA 7 generator](/apa-citation-generator/) explains that style's rules in full.",
       "table": {
-        "head": ["Style", "Reference-list entry", "Cited in text as"],
+        "caption": "Journal article reference fields by style",
+        "columns": [
+          "Style",
+          "In-text citation",
+          "Reference entry shows"
+        ],
         "rows": [
-          ["APA 7", "Kaplan, A. M., & Haenlein, M. (2010). Users of the world, unite! The challenges and opportunities of Social Media. Business Horizons, 53(1), 59–68. https://doi.org/10.1016/j.bushor.2009.09.003", "(Kaplan & Haenlein, 2010)"],
-          ["MLA 9", "Kaplan, Amy M., and Michael Haenlein. “Users of the World, Unite! The Challenges and Opportunities of Social Media.” Business Horizons, vol. 53, no. 1, 2010, pp. 59–68.", "(Kaplan and Haenlein 61)"],
-          ["Chicago", "Kaplan, Amy M., and Michael Haenlein. “Users of the World, Unite! The Challenges and Opportunities of Social Media.” Business Horizons 53, no. 1 (2010): 59–68. https://doi.org/10.1016/j.bushor.2009.09.003.", "Footnote: author's name inverted, then the quoted title and page — see the Chicago section above"],
-          ["Harvard", "Kaplan, A.M. and Haenlein, M. (2010) ‘Users of the world, unite! The challenges and opportunities of Social Media’, Business Horizons, 53(1), pp. 59–68.", "(Kaplan and Haenlein, 2010)"]
+          {
+            "cells": [
+              "APA 7th edition",
+              "(Rivera, 2021)",
+              "Author, year, title, journal, volume(issue), pages, DOI"
+            ]
+          },
+          {
+            "cells": [
+              "MLA 9th edition",
+              "(Rivera 14)",
+              "Author, \"Title,\" journal, volume, issue, year, pages, DOI"
+            ]
+          },
+          {
+            "cells": [
+              "Chicago style",
+              "Footnote with author and page",
+              "Author, \"Title,\" Journal volume, issue (year): pages, DOI"
+            ]
+          },
+          {
+            "cells": [
+              "Harvard",
+              "(Rivera 2021)",
+              "Author, year, title, journal, volume(issue), pages, DOI"
+            ]
+          },
+          {
+            "cells": [
+              "IEEE",
+              "[1]",
+              "Author, \"Title,\" Journal, vol., no., pages, year, DOI"
+            ]
+          },
+          {
+            "cells": [
+              "AMA",
+              "(Rivera. 2021;12:34-40)",
+              "Author, title, journal, year, volume(issue), pages, DOI"
+            ]
+          },
+          {
+            "cells": [
+              "ACS",
+              "(1)",
+              "Author. Title. Journal year, volume, pages. DOI"
+            ]
+          }
         ]
       }
     },
     {
-      "id": "common-variants",
-      "title": "Common variants: no DOI, many authors, published online first",
-      "items": [
-        { "title": "No DOI", "body": "Older and some regional journals simply lack one, and a citation without a DOI is still valid. Leave the field empty and the generator builds the entry from the rest of the record; APA 7 asks for a URL only when the article sits on a non-academic website." },
-        { "title": "Many authors", "body": "Two authors keep both names in every style. From three, MLA 9 switches to the first author plus “et al.”; Chicago 17 names up to three in a note and uses the first author plus “et al.” from four, while the bibliography lists every author; APA 7 lists up to twenty." },
-        { "title": "Published online first", "body": "An article posted ahead of its issue has no volume or page range yet: cite the year it went online, the DOI, and in APA 7 the note “Advance online publication.” Update the entry once the issue is assigned." }
-      ],
-      "layout": "points"
-    },
-    {
-      "id": "common-mistakes",
-      "title": "Three mistakes journals catch out",
-      "body": "The same three problems turn up on marked reference lists for journal articles. Each has a quick fix.",
-      "items": [
+      "id": "worked-example",
+      "title": "A worked example",
+      "body": "Here is the same paper going through the tool in three steps.",
+      "steps": [
         {
-          "title": "The missing DOI",
-          "body": "Most articles published this century have a DOI, and APA 7 expects it in the entry whenever it exists — leaving it off is the single most common journal-article error. It sits on the article’s landing page next to the citation information, and it always starts 10."
+          "title": "1. Paste the DOI",
+          "body": "You paste 10.1000/example.2021.044 into the input. The tool returns: Rivera, M., Chen, S. & Okafor, A. (2021). Street-level noise mapping in dense districts. Urban Acoustics, 12(4), 34–49."
         },
         {
-          "title": "Page ranges done wrong",
-          "body": "The reference entry carries the article’s full page range; the in-text citation carries only the page you are actually quoting, and only in MLA and Chicago notes. APA and Harvard entries write the range bare — “59–68”, never “pp.” in APA — and an en dash joins the numbers."
+          "title": "2. Check the flagged fields",
+          "body": "The journal uses a no-issue format, so the issue field stays flagged. You leave it empty; APA 7 simply drops it from the entry."
         },
         {
-          "title": "Multiple authors mishandled",
-          "body": "The frequent slip runs the other way: a two-author entry trimmed to one name plus “et al.” before any style asks for it. APA 7 and MLA 9 spell two names out in full in the entry, Chicago’s bibliography line never abbreviates, and the thresholds where each style itself shortens a long author list are set out under Common variants above."
+          "title": "3. Copy and paste",
+          "body": "You switch the style to APA 7, copy the finished reference into your document, and grab the BibTeX entry for your notes file."
         }
       ]
     },
     {
-      "id": "how-the-generator-fills-fields",
-      "title": "From a DOI to filled journal fields",
-      "body": "A DOI is a direct address to one article’s published record, so it fills a journal entry more completely than any other identifier: authors, article title, journal name, year, volume, issue and page range arrive already placed, and the DOI itself is carried into all four styles. A title search works too, but articles share near-identical titles more often than books do, so glance at the record it picked and confirm it is yours. Three fields still deserve a human eye: the article title’s casing, because APA wants sentence case and the record often stores the publisher’s version; the issue number, which some records omit; and the page range, which modern records sometimes replace with an article number."
+      "id": "hanging-indent",
+      "title": "The hanging indent",
+      "body": "APA, MLA, Chicago and Harvard reference lists use a hanging indent: the first line of each entry sits at the margin and every following line is indented. The copied citation comes out as plain text, so apply the indent in your word processor.",
+      "items": [
+        {
+          "title": "In Word",
+          "body": "Select your references, open Paragraph settings and set Special indent to \"Hanging\" at 0.5 inch (1.27 cm)."
+        },
+        {
+          "title": "In Google Docs",
+          "body": "Select the entries, then Format → Align & indent → Indentation options → Special indent: Hanging."
+        },
+        {
+          "title": "In LaTeX",
+          "body": "Bibliography environments handle the hanging indent for you, which is why the BibTeX export is worth taking as well."
+        }
+      ]
     },
     {
-      "id": "free-tool",
-      "title": "Four styles from one DOI, no paywall",
-      "body": "Paste one article's DOI and the tool returns the finished journal-article entry in all four styles at once, so the style your brief names is already on screen: no sign-up, no ads, no limit on how many articles you cite. When the rest of your reference list is monographs, [cite a book](/cite-a-book/) on its own page; when one of your sources is a webpage, [cite a website](/cite-a-website/) on its own page; when your whole assignment is APA-only, the [APA citation generator](/apa-citation-generator/) keeps one style on screen. Ready to compile a full list? The [bibliography generator](/bibliography-generator/) assembles and sorts the whole reference page. Have the DOI in hand? [Paste it into the generator at the top of this page](/cite-a-journal-article/#tool) and copy all four finished styles in one click."
-    },
-    {
-      "id": "back-to-tool",
-      "title": "Generate your journal-article citation",
-      "body": "You have the patterns and the worked examples — the rest is paste and copy. [Generate a journal-article citation](/cite-a-journal-article/#tool) from your DOI or title at the top of this page."
+      "id": "closing",
+      "title": "Ready to cite",
+      "body": "Scroll back up, paste your DOI or title, and copy the finished reference. To collect many sources at once, the [bibliography generator](/bibliography-generator/) builds the whole list, and the [webpage guide](/cite-a-website/) covers citing pages instead of papers."
     }
   ],
   "faq": [
     {
-      "question": "My article genuinely has no DOI — is the citation still valid? Turning the finished entries into an annotated bibliography? The [annotated bibliography guide](/annotated-bibliography/) shows what each annotation adds to the reference.",
-      "answer": "Yes. A DOI is included when it exists, not invented when it does not; older and some regional journals simply lack one. Leave the DOI field empty and the generator builds the entry from the rest of the record, flagging what is missing rather than filling it with guesses."
+      "question": "Should I paste the DOI or the URL?",
+      "answer": "The DOI when the paper has one. It resolves to the publisher's own record, so the metadata is usually complete. Use the article URL only for papers without a DOI, such as some repository copies and older scans."
     },
     {
-      "question": "The article I need sits behind a paywall. Can I still cite it?",
-      "answer": "The paywall guards the full text, not the citation data. The lookup reads the article’s public bibliographic record, so a paywalled article generates a complete entry exactly as an open one does."
+      "question": "What happens if a field is missing?",
+      "answer": "The tool shows every field it found and marks the missing ones instead of guessing. You can fill them in before copying, or leave them out where the style allows, the way APA drops an absent issue number."
     },
     {
-      "question": "Does the tool keep the articles I look up?",
-      "answer": "Within this page, the tool keeps your generated citations in this browser so you can keep adding to the list — no account is created to do it."
+      "question": "Does the tool keep my article or my references?",
+      "answer": "No. The lookup and the formatting run in your browser, so your searches and results stay on your device. Nothing is uploaded to be stored."
+    },
+    {
+      "question": "Which style should a science paper use?",
+      "answer": "Follow your journal or department: APA in much of psychology and education, AMA in medicine, ACS in chemistry, IEEE in engineering. If no guideline names one, ask, because styles are rarely interchangeable."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://getcite.org/cite-a-journal-article/",
+        "name": "Cite a Journal Article — Free Citation Generator",
+        "url": "https://getcite.org/cite-a-journal-article/"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Citation Generator",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "url": "https://getcite.org/"
+      }
+    ]
+  }
 }

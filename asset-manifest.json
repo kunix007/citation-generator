@@ -3,11 +3,19 @@
     "/images/home-hero.png",
     "/images/reading-room.png",
     "/images/vision-manifest.json",
-    "/images/entities/styles.svg",
-    "/images/entities/projects.svg",
-    "/images/entities/sources.svg",
-    "/images/entities/fetches.svg",
-    "/images/entities/files.svg"
+    "/images/entities/apa-7th-edition.svg",
+    "/images/entities/mla-9th-edition.svg",
+    "/images/entities/chicago-style.svg",
+    "/images/entities/harvard.svg",
+    "/images/entities/ieee.svg",
+    "/images/entities/ama.svg",
+    "/images/entities/acs.svg",
+    "/images/entities/where-your-source-library-lives.svg",
+    "/images/entities/sync-across-devices.svg",
+    "/images/entities/export-formats.svg",
+    "/images/entities/citation-styles.svg",
+    "/images/entities/plus-monthly.svg",
+    "/images/entities/plus-yearly.svg"
   ],
   "missing": []
 }

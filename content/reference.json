@@ -1,0 +1,101 @@
+{
+  "title": "Reference Generator — Free, All Major Styles",
+  "description": "One free reference generator for APA 7, MLA 9, Chicago, Harvard, IEEE, AMA and ACS. Paste a DOI, ISBN, URL or title and copy the formatted reference.",
+  "h1": "Reference Generator",
+  "heroText": "Paste a DOI, ISBN, URL or title, and the tool looks up the source in your browser, shows each fetched field with the missing ones marked, and writes the reference in the style you need — APA 7, MLA 9, Chicago, Harvard, IEEE, AMA or ACS. Free, no account, nothing uploaded. The deepest guides for the three most-used styles are the [APA](/apa-citation-generator/), [MLA](/mla-citation-generator/) and [Chicago](/chicago-citation-generator/) pages.",
+  "ctas": [
+    {
+      "label": "Generate a reference",
+      "href": "/reference-generator/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "styles",
+      "title": "Seven styles, one workflow",
+      "body": "You paste the same identifier whatever style you need; only the output changes.",
+      "items": [
+        {
+          "title": "APA 7th edition",
+          "body": "Author-date in-text citations and a reference list — the standard in psychology, education and many social sciences."
+        },
+        {
+          "title": "MLA 9th edition",
+          "body": "Short in-text citations with page numbers and a Works Cited list — the humanities default."
+        },
+        {
+          "title": "Chicago style",
+          "body": "Notes and bibliography, or author-date; used across history and some social sciences."
+        },
+        {
+          "title": "Harvard, IEEE, AMA, ACS",
+          "body": "Harvard for many UK universities, IEEE numbered brackets for engineering, AMA for medicine, ACS for chemistry. Books are the easiest case; the [book citation page](/cite-a-book/) works through it in full."
+        }
+      ]
+    },
+    {
+      "id": "identifiers",
+      "title": "What the tool accepts",
+      "body": "Any one of four identifiers is enough to fetch the record.",
+      "items": [
+        {
+          "title": "DOI",
+          "body": "The permanent link in the record for most journal articles; the tool resolves it to the full article metadata."
+        },
+        {
+          "title": "ISBN",
+          "body": "The number on a book's copyright page. It resolves to title, author, publisher and year."
+        },
+        {
+          "title": "URL",
+          "body": "For web pages and articles online, the page address."
+        },
+        {
+          "title": "Title",
+          "body": "When no identifier is at hand, the title finds the record; check the fetched fields match your source."
+        }
+      ]
+    },
+    {
+      "id": "check-fields",
+      "title": "Why the fields are shown",
+      "body": "Metadata databases carry errors and gaps, and a missing field is marked rather than guessed. A one-glance check against the source itself is what turns a fetched record into a correct reference — the tool shows the fields, you confirm them."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Which style should I use?",
+      "answer": "The one your instructor or journal specifies. If nothing is specified, APA 7th edition is the safest general choice in the social sciences, MLA 9th edition in the humanities, and IEEE in engineering."
+    },
+    {
+      "question": "What if a field is wrong?",
+      "answer": "Edit it. Every fetched field is shown and editable before you copy, so an erratum in the database never reaches your reference."
+    },
+    {
+      "question": "Does it work on a phone?",
+      "answer": "Yes. The tool runs in your mobile browser like on a desktop; nothing to install."
+    },
+    {
+      "question": "Can I use it for sources without a DOI or ISBN?",
+      "answer": "Yes. Paste the URL for web pages, or the title alone. The tool marks any field it could not confirm so you can fill it from the source."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Reference Generator",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Citation Generator",
+      "url": "https://getcite.org/"
+    }
+  }
+}

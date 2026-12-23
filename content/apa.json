@@ -1,0 +1,160 @@
+{
+  "title": "Citation Generator — Free APA 7 References in Seconds",
+  "description": "Free APA 7 citation generator: paste a DOI, ISBN or URL, check each field, and copy a formatted reference and in-text citation. No sign-up.",
+  "h1": "APA Citation Generator",
+  "heroText": "This is the tool above, preset to APA 7th edition. Paste a DOI, ISBN, URL or title; it pulls the publication's real details, flags the fields the source never gave, and returns a reference list entry plus the matching in-text citation, ready to copy. Free and without an account.",
+  "ctas": [
+    {
+      "label": "Generate an APA 7 citation",
+      "href": "/apa-citation-generator/",
+      "primary": true
+    },
+    {
+      "label": "Try another style",
+      "href": "/reference-generator/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How to use it",
+      "body": "The steps are the same as on the home page; only the output format changes.",
+      "steps": [
+        {
+          "title": "Paste your source",
+          "body": "A DOI works best for journal articles, an ISBN for books, a URL for web pages. If all you have is a title, paste that — the lookup matches it against published records."
+        },
+        {
+          "title": "Fill the marked gaps",
+          "body": "APA 7 needs author, year, title, source and, for chapters or articles, page numbers. Fields the record lacks are marked so you never copy a reference with a silent hole in it."
+        },
+        {
+          "title": "Copy both halves",
+          "body": "You get the reference list entry with the hanging indent applied, and the in-text citation — (Author, year) for a paraphrase, or (Author, year, p. 12) for a quote."
+        }
+      ]
+    },
+    {
+      "id": "apa-rules",
+      "title": "APA 7 rules the tool applies",
+      "body": "A quick map of what the style asks for, so you can spot a wrong field at a glance.",
+      "items": [
+        {
+          "title": "Author–date in text",
+          "body": "APA uses the author–date form of in-text citation: the surname and year in parentheses at the point you use the idea, not a numbered note."
+        },
+        {
+          "title": "Hanging indent",
+          "body": "Every entry in an APA reference list starts at the margin, and its second and later lines are indented half an inch. The copied entry carries that shape."
+        },
+        {
+          "title": "DOI as a web address",
+          "body": "Since the 7th edition a DOI is written as a plain https:// link, with no 'Retrieved from' wording, whenever the article has one."
+        },
+        {
+          "title": "Alphabetical order",
+          "body": "The reference list is sorted by the first author's surname, letter by letter; multiple works by the same author are ordered by year, earliest first."
+        }
+      ]
+    },
+    {
+      "id": "apa-examples",
+      "title": "What the output looks like",
+      "body": "Three worked examples of the entries this page produces.",
+      "items": [
+        {
+          "title": "Journal article",
+          "body": "Author, A. A., & Author, B. B. (2024). Title of the article in sentence case. Journal Name in Italics, 18(2), 101–115. https://doi.org/10.xxxx/xxxxx — for more on this source type, see [cite a journal article](/cite-a-journal-article/)."
+        },
+        {
+          "title": "Book",
+          "body": "Author, A. A. (2021). Title of the book in sentence case (2nd ed.). Publisher. — paste the ISBN on the back cover and the edition and publisher arrive filled."
+        },
+        {
+          "title": "Web page",
+          "body": "Organisation Name. (2023, March 4). Title of the page. Site Name. The page's web address, written in full — where no author exists, the organisation takes the author slot; where there is no date, the tool writes (n.d.) rather than leaving it blank."
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "Cite your first source",
+      "body": "The APA 7 preset is already selected on the tool above."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do I cite a source with no author in APA 7?",
+      "answer": "Move the title into the author position, and alphabetise the entry by the first significant word of that title. In the in-text citation, use a shortened title in quotation marks for the parenthetical form. The tool shows which field it moved so you can see the substitution."
+    },
+    {
+      "question": "What is the difference between APA 6 and APA 7 for citations?",
+      "answer": "The main changes: the place of publication is dropped from book entries, up to twenty authors are listed before an ellipsis, and DOIs are always written as https:// links. This tool formats to the 7th edition only."
+    },
+    {
+      "question": "Does the tool format footnotes in APA?",
+      "answer": "No — APA does not use footnotes for references; it uses author–date in-text citations and a reference list. If your course asks for notes, that is Chicago, and the [Chicago generator](/chicago-citation-generator/) handles it."
+    },
+    {
+      "question": "Can I export my APA references?",
+      "answer": "Each entry copies straight into Word or Google Docs, and exports as BibTeX for LaTeX. Extra export formats and cloud-saved lists are covered on the [pricing page](/pricing/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://getcite.org/apa-citation-generator/#app",
+        "name": "APA Citation Generator",
+        "url": "https://getcite.org/apa-citation-generator/",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Any modern browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://getcite.org/apa-citation-generator/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I cite a source with no author in APA 7?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Move the title into the author position, and alphabetise the entry by the first significant word of that title. In the in-text citation, use a shortened title in quotation marks for the parenthetical form. The tool shows which field it moved so you can see the substitution."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between APA 6 and APA 7 for citations?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The main changes: the place of publication is dropped from book entries, up to twenty authors are listed before an ellipsis, and DOIs are always written as https:// links. This tool formats to the 7th edition only."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the tool format footnotes in APA?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No — APA does not use footnotes for references; it uses author–date in-text citations and a reference list. If your course asks for notes, that is Chicago, and the Chicago generator handles it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I export my APA references?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Each entry copies straight into Word or Google Docs, and exports as BibTeX for LaTeX. Extra export formats and cloud-saved lists are covered on the pricing page."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -14,6 +14,7 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
+- 2026-12-23 · 首页视觉固定为校样红整幅背景、白色引文工作台、悬挂缩进结果和字段核对边注；参考表按 APA 7 列全作者，et al. 只用于文内引用。 — why: 本轮首页五状态绘制证明这一主体符号能同时承担品牌与结果核对；示例曾误用 et al. 缩写参考表作者，后续不得沿用。 (from run_d5e8ecf7-683-design)
 - 2026-12-11 · The refunds trust page lives at /refund/ (the plan's compliance contract path); /refunds and /refunds/ are served by worker.mjs as a 308 alias to /refund/, not as a separate route — do not "add the missing /refunds page" — why: Run 2026-12-11 repair: platform re-check flagged "/refunds/ not in route set"; the page exists at /refund/, all content links point there, and the Worker alias covers the plural visitors reach for (verified 308→200). (from run_85d7d69b-3bd)
 
 ## Open issues

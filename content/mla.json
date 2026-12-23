@@ -1,0 +1,193 @@
+{
+  "title": "MLA Citation Generator — Free MLA 9 Citations",
+  "description": "Paste a DOI, ISBN or URL and this free MLA citation generator builds the MLA 9 entry for your Works Cited page in your browser. Check every field, then copy it.",
+  "h1": "MLA Citation Generator",
+  "heroText": "Paste a DOI, ISBN, URL or a few words of a title and this MLA citation generator builds the MLA 9 citation for your Works Cited page, right in your browser. It shows every field so you can check it, nothing is uploaded anywhere, and no sign-up stands between you and the citation you came for.",
+  "ctas": [
+    {
+      "label": "Generate my MLA citation",
+      "href": "/mla-citation-generator/",
+      "primary": true
+    },
+    {
+      "label": "Need APA instead? Use the APA citation generator",
+      "href": "/apa-citation-generator/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Most sources need one paste and a few seconds of checking.",
+      "steps": [
+        {
+          "title": "Paste your source",
+          "body": "Give it a DOI, ISBN, URL or the title of a book or article. The tool fetches the bibliographic metadata in your browser and fills in what it can match."
+        },
+        {
+          "title": "Check what it found",
+          "body": "Each field appears on screen, and anything the source does not provide is marked missing, so a publisher or date you need to add is easy to spot."
+        },
+        {
+          "title": "Copy or export",
+          "body": "Take the finished citation for your Works Cited page, or grab the BibTeX export if your reference manager reads it."
+        }
+      ]
+    },
+    {
+      "id": "mla-rules",
+      "title": "The rules behind MLA 9",
+      "body": "The MLA 9th edition builds every entry from the same nine elements, always in the same order.",
+      "items": [
+        {
+          "title": "Nine core elements",
+          "body": "Author, title of source, container, other contributors, version, number, publisher, publication date and location. Leave out any element the source does not give, rather than guessing."
+        },
+        {
+          "title": "The Works Cited list",
+          "body": "Entries run alphabetically by the first element, usually the author's last name. Every entry uses a hanging indent: the first line sits at the margin and the rest are indented."
+        },
+        {
+          "title": "In-text citations",
+          "body": "Name the author and the page in parentheses with no comma: (Morrison 112). If the author is already named in your sentence, only the page number goes in parentheses."
+        },
+        {
+          "title": "Titles and italics",
+          "body": "Italicise the titles of books, journals and websites. A chapter, article or single page sits in quotation marks inside its container."
+        }
+      ],
+      "image": {
+        "src": "/images/reading-room.png",
+        "alt": "Books laid open on a study table",
+        "credit": "Denis Tuev via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/books-on-a-table-12001299/"
+      }
+    },
+    {
+      "id": "mla-examples",
+      "title": "MLA citation examples",
+      "body": "The same source changes shape depending on where it was published. These cover the three kinds of source students cite most, and the working pages for [books](/cite-a-book/) and [websites](/cite-a-website/) go deeper on each.",
+      "items": [
+        {
+          "title": "A book",
+          "body": "Morrison, Toni. Beloved. Vintage International, 2004. In text: (Morrison 112), or only (112) when you name Morrison in the sentence."
+        },
+        {
+          "title": "A journal article",
+          "body": "Chen, Wei. \"Title of the Article.\" Journal Name, vol. 12, no. 3, 2021, pp. 45-60. https://doi.org/10.1234/example. In text: (Chen 47)."
+        },
+        {
+          "title": "A website",
+          "body": "Lee, Ana. \"Page Title.\" Site Name, 3 Dec 2026, www.example.com/page. Add an access date when the page shows no publication date."
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "Get your MLA citation",
+      "body": "Scroll back up, paste your first source, and copy the citation."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does MLA use a reference list or author-date citations?",
+      "answer": "Neither. MLA pairs a Works Cited list with brief parenthetical citations that give the author and page. APA 7th edition is the style built on the author-date system with a reference list; the [APA citation generator](/apa-citation-generator/) formats those entries."
+    },
+    {
+      "question": "Is this MLA citation generator free?",
+      "answer": "Yes. Formatting and copying MLA citations is free with no sign-up, and everything runs in your browser. If you manage a long list of sources, a paid plan adds cloud projects, syncing across devices and export to RIS, Word and LaTeX; details are on the [pricing](/pricing/) page."
+    },
+    {
+      "question": "What if my source has no author or no date?",
+      "answer": "Start the entry with the title in the author's place and alphabetise by it. When no publication date exists, use n.d. The tool marks missing fields so you can fill these in before copying."
+    },
+    {
+      "question": "Can I build the whole Works Cited page at once?",
+      "answer": "Generate sources one at a time and paste them into your document in alphabetical order. For a formatted list of every entry on one page, the [bibliography generator](/bibliography-generator/) collects them for you."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "MLA Citation Generator",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web",
+        "description": "Free browser-based generator for MLA 9 citations from a pasted DOI, ISBN, URL or title.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Plus",
+            "price": "3.00",
+            "priceCurrency": "USD",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "3.00",
+              "priceCurrency": "USD",
+              "billingDuration": 1,
+              "unitCode": "MON"
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "Plus yearly",
+            "price": "29.00",
+            "priceCurrency": "USD",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "29.00",
+              "priceCurrency": "USD",
+              "billingDuration": 12,
+              "unitCode": "MON"
+            }
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does MLA use a reference list or author-date citations?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Neither. MLA pairs a Works Cited list with brief parenthetical citations that give the author and page. APA 7th edition is the style built on the author-date system with a reference list."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this MLA citation generator free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Formatting and copying MLA citations is free with no sign-up, and everything runs in your browser. A paid plan adds cloud projects, syncing across devices and export to RIS, Word and LaTeX."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if my source has no author or no date?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Start the entry with the title in the author's place and alphabetise by it. When no publication date exists, use n.d."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I build the whole Works Cited page at once?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Generate sources one at a time and paste them into your document in alphabetical order, or use the bibliography generator to collect every entry on one page."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,104 +1,46 @@
 {
-  "title": "Citation Generator: Cookies",
-  "description": "Cookies Citation Generator uses to keep you signed in and to complete checkout, and how to block or delete them in your browser.",
+  "title": "Cookies — Citation Generator",
+  "description": "How Citation Generator handles cookies and browser storage: the tools run in your browser and store nothing about you on our side.",
   "h1": "Cookies",
-  "lastUpdated": "2026-12-13",
-  "heroText": "Cookies here keep a sign-in active and let checkout take a charge. What the site stores besides cookies is in the [privacy policy](/privacy/). Citation Generator is an independent site run by its owner.",
+  "heroText": "The citation tools on this site run entirely in your browser, so your searches and results never reach a server that could log them. This page explains what, if anything, is stored on your device and what appears only during checkout.",
   "ctas": [
     {
-      "label": "Generate a reference",
+      "label": "Back to the citation tools",
       "href": "/",
       "primary": true
-    },
-    {
-      "label": "Read the terms",
-      "href": "/terms/",
-      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "which-cookies",
-      "title": "Which cookies",
-      "body": "A session cookie keeps you signed in. Checkout may set its own cookies so a charge can finish.",
+      "id": "what-we-store",
+      "title": "What this site stores",
+      "body": "Using the tools sets no advertising or tracking cookies, and no account is required to cite a source.",
       "items": [
         {
-          "title": "Session cookie",
-          "body": "A session cookie keeps the Google sign-in so a saved project opens on a return visit. Delete that cookie and the sign-in ends."
+          "title": "No tracking cookies",
+          "body": "The site sets no cookies of its own for advertising, profiling or cross-site tracking."
         },
         {
-          "title": "Checkout cookies",
-          "body": "Checkout may set cookies so the charge can finish and the plan can attach to your account. They are for payment only."
-        },
-        {
-          "title": "Clearing them",
-          "body": "Clearing cookies does not delete a project already saved to the account. Sign in again to open that project."
+          "title": "Your work stays local",
+          "body": "Anything the tool remembers between steps, such as a draft entry, is kept in your own browser's local storage and clears when you clear site data."
         }
       ]
     },
     {
-      "id": "your-choices",
-      "title": "Your choices",
-      "body": "You can block or delete cookies in your browser. The generator can still return a reference when cookies are blocked.",
-      "table": {
-        "head": ["Your choice", "How to make it"],
-        "rows": [
-          ["Browser settings", "Use your browser's settings for this site to delete or block cookies. The clicks differ by browser, so follow that browser's own help."],
-          ["Sign in again", "If the session cookie is blocked, sign in from the sign-in page each time you want a saved project."],
-          ["A question", "A question about a cookie goes through the [contact form](/contact/). Name the browser and what you expected to stay signed in."]
-        ]
-      }
-    }
-  ],
-  "faq": [
-    {
-      "question": "Does a cookie record a reference I do not save?",
-      "answer": "No. An unsaved reference stays in the tab. The session cookie only keeps the sign-in."
+      "id": "during-checkout",
+      "title": "During checkout",
+      "body": "If you subscribe to Plus, the payment step is handled by a payment processor on its own pages, and that processor may set cookies needed to run the payment securely. We do not control those cookies; their notice applies during checkout."
     },
     {
-      "question": "Do checkout cookies appear if I never open checkout?",
-      "answer": "No. Checkout cookies are set when the payment form loads. Skipping checkout means those cookies are not set."
+      "id": "managing-cookies",
+      "title": "Managing cookies in your browser",
+      "body": "Every browser lets you see and delete cookies and site data in its settings. Clearing this site's data removes anything the tool kept on your device and nothing else; the tools will simply start fresh."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "@id": "https://site.example/cookies/",
-        "url": "https://site.example/cookies/",
-        "name": "Citation Generator: Cookies",
-        "description": "Cookies Citation Generator uses to keep you signed in and to complete checkout, and how to block or delete them in your browser.",
-        "isPartOf": {
-          "@id": "https://site.example/#website"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Citation Generator",
-          "url": "https://site.example/"
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Does a cookie record a reference I do not save?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. An unsaved reference stays in the tab. The session cookie only keeps the sign-in."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do checkout cookies appear if I never open checkout?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Checkout cookies are set when the payment form loads. Skipping checkout means those cookies are not set."
-            }
-          }
-        ]
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Cookies — Citation Generator",
+    "url": "https://getcite.org/cookies/"
   }
 }

@@ -130,7 +130,7 @@ export type ToolSpec = {
     id: string;
     expectedState?: "success" | "error";
     setup?: { toolId: string; acceptanceId: string }[];
-    given: Record<string, string>;
+    given: Record<string, string | undefined>;
     expect: { kind: string; fields?: string[]; value?: string }[];
   }[];
   execution: "client" | "server";

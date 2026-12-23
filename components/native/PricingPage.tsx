@@ -10,10 +10,11 @@ import {
   PLANS,
   monthlyPrice,
   pricePeriod,
-  introLine,
   annualLine,
   limitsRows,
   usd,
+  annualPerMonthUsd,
+  annualSavePct,
   type PlanId,
 } from "@/lib/plans";
 import { formatMessage, uiStringsFor } from "@/lib/ui-strings";
@@ -30,8 +31,6 @@ type PricingSection = {
   items?: PlanInfo[];
   table?: SectionTable;
 };
-
-const PLAN_ORDER: PlanId[] = ["free", "pro", "studio"];
 
 const words = uiStringsFor("en");
 
@@ -58,21 +57,16 @@ function planOffer(id: PlanId): PaywallOffer {
   };
 }
 
-/** The yearly checkout offer for a paid plan, or null where the contract has
- * no annual price. */
-function annualOffer(id: PlanId): PaywallOffer | null {
-  const plan = PLANS[id];
-  if (!plan.annualPriceUsd || !plan.annualPerMonthUsd) return null;
+/** The yearly checkout offer for Plus: the contract's $29/year price with
+ * the kit's annual words. */
+function plusAnnualOffer(): PaywallOffer {
+  const plan = PLANS["plus-annual"];
   return {
-    id: `${id}-annual`,
-    tierId: `${id}-annual`,
-    button: formatMessage(words.offerButtonAnnual, {
-      plan: plan.name,
-      annual: usd(plan.annualPriceUsd),
-      perMonth: usd(plan.annualPerMonthUsd),
-    }),
+    id: "plus-annual-yearly",
+    tierId: "plus-annual",
+    button: formatMessage(words.offerButtonAnnual, { plan: plan.name, price: usd(plan.priceUsd) }),
     terms: null,
-    href: `/api/pay/checkout?plan=${id}-annual`,
+    href: "/api/pay/checkout?plan=plus-annual",
   };
 }
 
@@ -97,57 +91,80 @@ export function PricingPage() {
   // soon note; once the owner opens billing, each card carries its own
   // checkout link with the entry offer leading on Pro.
   const billingOpen = Boolean((siteConfig as SiteConfig).publicSalesAllowed);
+  const infoBody = (item?: PlanInfo) =>
+    (item?.body ?? "")
+      .split("\n\n")
+      .filter(Boolean)
+      .map((para) => <p key={para.slice(0, 48)}>{renderCopy(para)}</p>);
+
+  // Free and Plus, side by side, every figure rendered from the plan contract
+  // (lib/plans.ts) — no price is written as code. Plus is one card: the
+  // monthly/annual toggle swaps its price and checkout link, and both
+  // variants stay in the HTML, so no-JS and screen-reader visits see each.
+  // While billing is not connected (publicSalesAllowed false), the paid card
+  // shows only a Coming soon note.
+  const planItem = (prefix: string) =>
+    [...planInfo.entries()].find(([key]) => key.startsWith(prefix))?.[1];
   const plans = plansSection ? (
     <section id={plansSection.id} className="page-section">
       {plansSection.title ? <h2>{plansSection.title}</h2> : null}
       {plansSection.body ? <p>{renderCopy(plansSection.body)}</p> : null}
       <ResultsCount />
-      <div className="price-grid">
-        {PLAN_ORDER.map((id) => {
-          const plan = PLANS[id];
-          const info = planInfo.get(plan.name.toLowerCase());
-          return (
-            <article key={id} className="price-card" data-shipsite-plan={id}>
-              {id === "pro" ? <p className="plan-flag">Recommended</p> : null}
-              <h3>{plan.name}</h3>
-              <p className="amount">{monthlyPrice(id)}</p>
-              <p>{pricePeriod(id)}</p>
-              {introLine(id) ? <p>{introLine(id)}</p> : null}
-              {annualLine(id) ? <p>{annualLine(id)}</p> : null}
-              <div>
-                {(info?.body ?? "")
-                  .split("\n\n")
-                  .filter(Boolean)
-                  .map((para) => (
-                    <p key={para.slice(0, 48)}>{renderCopy(para)}</p>
-                  ))}
-              </div>
-              {id === "free" ? (
-                <Link className="primary" href="/#tool">
-                  Make a free citation
-                </Link>
-              ) : billingOpen ? (
-                <div className="plan-ctas">
-                  <PlanCheckout
-                    offer={planOffer(id)}
-                    className={id === "pro" ? "primary" : "quiet"}
-                  />
-                  {(() => {
-                    const annual = annualOffer(id);
-                    return annual ? (
-                      <PlanCheckout offer={annual} className="text-link" />
-                    ) : null;
-                  })()}
-                </div>
-              ) : (
-                <p className="coming">Coming soon</p>
-              )}
-            </article>
-          );
-        })}
+      <input
+        className="period-radio"
+        type="radio"
+        name="billing-period"
+        id="period-monthly"
+        defaultChecked
+      />
+      <input className="period-radio" type="radio" name="billing-period" id="period-annual" />
+      {billingOpen ? (
+        <div className="period-toggle">
+          <label htmlFor="period-monthly">Monthly</label>
+          <label htmlFor="period-annual">Annual — save {annualSavePct()}%</label>
         </div>
-        {/* Charge/cancellation line: once for the whole grid, not per card. */}
-        {plansSection?.refundNote ? <p className="refund-note">{plansSection.refundNote}</p> : null}
+      ) : null}
+      <div className="price-grid">
+        <article className="price-card" data-shipsite-plan="free">
+          <h3>{PLANS.free.name}</h3>
+          <p className="amount">{monthlyPrice("free")}</p>
+          <p>{pricePeriod("free")}</p>
+          <div className="plan-body">{infoBody(planItem("free"))}</div>
+          <Link className="primary" href="/#tool">
+            Make a free citation
+          </Link>
+        </article>
+        <article className="price-card price-card-plus" data-shipsite-plan="plus">
+          {PLANS.plus.mostPopular ? <p className="plan-flag">Most popular</p> : null}
+          <h3>{PLANS.plus.name}</h3>
+          {billingOpen ? (
+            <>
+              <div className="plan-period plan-period-monthly">
+                <p className="amount">{monthlyPrice("plus")}</p>
+                <p>{pricePeriod("plus")}</p>
+                <div className="plan-body">{infoBody(planItem("plus monthly"))}</div>
+                <PlanCheckout offer={planOffer("plus")} className="primary" />
+                <p className="period-alt">{annualLine()}</p>
+              </div>
+              <div className="plan-period plan-period-annual">
+                <p className="amount">
+                  {annualPerMonthUsd()}
+                  <span className="amount-unit"> /month</span>
+                </p>
+                <p>
+                  {usd(PLANS["plus-annual"].priceUsd)} billed yearly — save {annualSavePct()}% vs
+                  monthly
+                </p>
+                <div className="plan-body">{infoBody(planItem("plus yearly"))}</div>
+                <PlanCheckout offer={plusAnnualOffer()} className="primary" />
+                <p className="period-alt">or {monthlyPrice("plus")} a month, billed monthly</p>
+              </div>
+            </>
+          ) : (
+            <p className="coming">Coming soon</p>
+          )}
+        </article>
+      </div>
     </section>
   ) : null;
 
@@ -159,8 +176,8 @@ export function PricingPage() {
       title: section.title,
       body: section.body,
       table: {
-        head: ["", "Free", "Pro", "Studio"],
-        rows: limitsRows().map((row) => [row.label, row.free, row.pro, row.studio]),
+        head: ["", "Free", "Plus"],
+        rows: limitsRows().map((row) => [row.label, row.free, row.plus]),
       },
     };
     return renderSection(pageSection);

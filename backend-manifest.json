@@ -4,16 +4,28 @@
   "authEnabled": true,
   "routes": [
     { "path": "/api/health", "method": "GET", "implementation": "handler", "samples": [{}], "responseKeys": ["ok"] },
+    { "path": "/api/auth/config", "method": "GET", "implementation": "handler", "samples": [{}], "responseKeys": ["sign_in_ready"] },
+    { "path": "/api/auth/google/start", "method": "GET", "implementation": "handler", "samples": [{}] },
+    { "path": "/api/auth/google/callback", "method": "GET", "implementation": "handler", "samples": [{}] },
+    { "path": "/api/auth/me", "method": "GET", "implementation": "handler", "samples": [{}], "responseKeys": ["user", "plan"] },
+    { "path": "/api/auth/logout", "method": "POST", "implementation": "handler", "samples": [{}], "responseKeys": ["ok"] },
     { "path": "/api/pay/plan", "method": "GET", "implementation": "handler", "samples": [{}], "responseKeys": ["project", "plan", "plans"] },
     { "path": "/api/pay/status", "method": "GET", "implementation": "handler", "samples": [{}], "responseKeys": ["keysBound", "mode", "project", "products", "publicSalesAllowed", "plans"] },
     { "path": "/api/pay/portal", "method": "GET", "implementation": "handler", "samples": [{}] },
     { "path": "/api/pay/checkout", "method": "GET", "implementation": "handler", "samples": [{}] },
+    { "path": "/api/pay/return", "method": "GET", "implementation": "handler", "samples": [{}] },
     { "path": "/api/pay/webhook", "method": "POST", "implementation": "handler", "samples": [{ "request": { "body": {} } }], "responseKeys": ["ok", "ignored"] },
     { "path": "/api/contact", "method": "POST", "implementation": "handler", "samples": [{ "request": { "body": { "email": "qa@shipsite.test", "message": "contract probe" } } }], "responseKeys": ["ok", "id", "stored"] },
+    { "path": "/api/_site/contact", "method": "POST", "implementation": "handler", "samples": [{ "request": { "body": { "email": "qa@shipsite.test", "message": "contract probe" } } }], "responseKeys": ["ok", "id", "stored"] },
     { "path": "/api/_site/events", "method": "POST", "implementation": "handler", "samples": [{ "request": { "body": { "name": "page_view", "path": "/", "props": { "ref": "manifest" } } } }], "responseKeys": ["ok", "id", "stored"] },
+    { "path": "/api/_site/stats", "method": "GET", "implementation": "handler", "samples": [{}], "responseKeys": ["results7d"] },
+    { "path": "/api/cite/webpage", "method": "GET", "implementation": "handler", "samples": [{ "request": { "query": { "url": "https://example.com/article" } } }], "responseKeys": ["ok"] },
     { "path": "/api/fetch/meta", "method": "POST", "auth": true, "implementation": "handler", "samples": [{ "request": { "body": {} } }] },
-    { "path": "/api/library", "method": "GET", "auth": true, "implementation": "handler", "samples": [{}] },
+    { "path": "/api/library", "method": "GET", "auth": true, "implementation": "handler", "samples": [{}], "responseKeys": ["entries"] },
+    { "path": "/api/library", "method": "POST", "auth": true, "implementation": "handler", "samples": [{ "request": { "body": { "entries": [{ "clientId": "entry-1", "style": "apa", "source": "doi", "fields": { "title": "Sample", "author": "A. Author", "year": "2020" } }] } } }], "responseKeys": ["saved"] },
+    { "path": "/api/library/demo-entry", "method": "DELETE", "auth": true, "implementation": "handler", "samples": [{}], "responseKeys": ["ok"] },
+    { "path": "/api/library/export", "method": "GET", "auth": true, "implementation": "handler", "samples": [{ "request": { "query": { "format": "latex" } } }], "responseKeys": ["format", "content_type", "body"] },
     { "path": "/api/export", "method": "POST", "auth": true, "implementation": "handler", "samples": [{ "request": { "body": {} } }] },
-    { "path": "/api/account/delete", "method": "POST", "auth": true, "implementation": "handler", "samples": [{ "request": { "body": {} } }] }
+    { "path": "/api/account/delete", "method": "POST", "auth": true, "implementation": "handler", "samples": [{ "request": { "body": {} } }], "responseKeys": ["ok"] }
   ]
 }

@@ -28,7 +28,7 @@ export function CiteABookPage() {
             <h1>{copy.h1}</h1>
           </div>
           <section id="tool" className="tool-section">
-            <CitationTool t={t} />
+            <CitationTool t={t} defaultSourcetype="book" sample="9780262033848" />
           </section>
         </div>
         {/* P19: the lede and the short answer sit under the tool, outside the

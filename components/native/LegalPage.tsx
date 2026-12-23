@@ -37,7 +37,6 @@ export function LegalPage({ path, copy, related }: Props) {
       <main id="main" className="legal">
         <h1>{copy.h1 || copy.title}</h1>
         {copy.heroText ? <p className="lede">{renderCopy(copy.heroText)}</p> : null}
-        {siteConfig.contactEmail ? <p className="updated">Contact: <a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a></p> : null}
         {copy.lastUpdated ? (
           <p className="updated">
             Last updated:{" "}

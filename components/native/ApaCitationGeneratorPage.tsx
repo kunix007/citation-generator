@@ -31,7 +31,7 @@ export function ApaCitationGeneratorPage() {
             </p>
           </div>
           <section id="tool" className="tool-section">
-            <CitationTool t={t} />
+            <CitationTool t={t} lockStyle defaultStyle="apa" />
             {/* P19: the lede and short answer sit under the tool, not above it */}
             {toolSection?.title ? (
               <h2 className="tool-after-title">{toolSection.title}</h2>

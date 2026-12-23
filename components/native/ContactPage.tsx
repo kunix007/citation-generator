@@ -26,7 +26,7 @@ export function ContactPage() {
     setBusy(true);
     setStatus(t.contactSending);
     try {
-      const res = await fetch("/api/contact", {
+      const res = await fetch("/api/_site/contact", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
@@ -49,7 +49,6 @@ export function ContactPage() {
       <main id="main" className="price-wrap">
         <h1>{copy.h1}</h1>
         {copy.heroText ? <p className="lede">{renderCopy(copy.heroText)}</p> : null}
-        {siteConfig.contactEmail ? <p className="updated">Contact: <a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a></p> : null}
         {copy.lastUpdated ? (
           <p className="updated">
             Last updated:{" "}
@@ -82,7 +81,7 @@ export function ContactPage() {
             {status}
           </p>
         </form>
-        <CitationTool t={t} id="tool" />
+        <CitationTool t={t} />
         {(copy.sections ?? []).map((section) => (
           <section key={section.id} id={section.id} className="page-section">
             {section.title ? <h2>{section.title}</h2> : null}

@@ -1,51 +1,125 @@
 {
-  "currency": "USD",
-  "comment": "The site's plan contract (approved pricing contract): every price and limit the pages show is rendered from here, never written as copy.",
-  "plans": {
-    "free": {
-      "id": "free",
-      "name": "Free",
-      "priceUsd": 0,
-      "period": "forever",
-      "styles": "4: APA 7, MLA 9, Chicago, Harvard",
-      "stylesShort": "4",
-      "listLimit": 100,
-      "urlFetchesPerMonth": 0,
-      "exportsFormats": "Copy only",
-      "exportsPerMonth": 0,
-      "savedProjects": 1
-    },
-    "pro": {
-      "id": "pro",
-      "name": "Pro",
-      "priceUsd": 4.99,
-      "period": "month",
-      "introUsd": 1.99,
-      "introNote": "first month for new customers",
-      "annualPriceUsd": 49,
-      "annualPerMonthUsd": 4.08,
-      "annualSavePct": 18,
-      "styles": "10,000+",
-      "listLimit": 1000,
-      "urlFetchesPerMonth": 150,
-      "exportsFormats": "Word, BibTeX, and RIS",
-      "exportsPerMonth": 100,
-      "savedProjects": 10
-    },
-    "studio": {
-      "id": "studio",
-      "name": "Studio",
-      "priceUsd": 9.99,
-      "period": "month",
-      "annualPriceUsd": 99,
-      "annualPerMonthUsd": 8.25,
-      "annualSavePct": 17,
-      "styles": "10,000+",
-      "listLimit": 5000,
-      "urlFetchesPerMonth": 600,
-      "exportsFormats": "Word, BibTeX, and RIS",
-      "exportsPerMonth": 400,
-      "savedProjects": 50
-    }
+ "contract": "site-plan-contract.v1",
+ "monetization_model": "paid_product",
+ "payment_platform": "waffo",
+ "checkout_methods": [
+  "card",
+  "apple_pay",
+  "google_pay"
+ ],
+ "tiers": [
+  {
+   "id": "free",
+   "name": "Free",
+   "billing_period": "none",
+   "price_usd": 0,
+   "limits": {
+    "usage_per_month": "no quota — runs in your browser",
+    "saved_list_retention": "this browser only (lost if you clear it or switch devices)",
+    "export_formats": [
+     "copy",
+     "BibTeX"
+    ],
+    "styles": "All 7 core styles",
+    "metered_units_per_month": 0
+   },
+   "entitlements": [
+    "All 7 styles: APA 7, MLA 9, Chicago, Harvard, IEEE, AMA, ACS",
+    "Cite by DOI, ISBN, URL or title — no sign-up, no quota",
+    "Every field shown and checked, missing fields flagged",
+    "Copy citation and BibTeX export"
+   ],
+   "checkout": "disabled"
+  },
+  {
+   "id": "plus",
+   "name": "Plus",
+   "billing_period": "month",
+   "price_usd": 3,
+   "limits": {
+    "usage_per_month": "no quota — runs in your browser",
+    "cloud_projects": "kept while subscribed, sync across devices",
+    "export_formats": [
+     "copy",
+     "BibTeX",
+     "RIS",
+     "Word (.docx)",
+     "LaTeX"
+    ],
+    "styles": "10,000+ CSL styles",
+    "metered_units_per_month": 0
+   },
+   "entitlements": [
+    "Your bibliography saved to your account — nothing expires, syncs across devices",
+    "Export to Word (.docx) and LaTeX, alongside BibTeX and RIS",
+    "10,000+ citation styles (CSL)",
+    "Everything in Free, still no quota"
+   ],
+   "checkout": "enabled",
+   "most_popular": true
+  },
+  {
+   "id": "plus-annual",
+   "name": "Plus",
+   "billing_period": "year",
+   "annual_of": "plus",
+   "price_usd": 29,
+   "limits": {
+    "usage_per_month": "no quota — runs in your browser",
+    "cloud_projects": "kept while subscribed, sync across devices",
+    "export_formats": [
+     "copy",
+     "BibTeX",
+     "RIS",
+     "Word (.docx)",
+     "LaTeX"
+    ],
+    "styles": "10,000+ CSL styles",
+    "metered_units_per_month": 0
+   },
+   "entitlements": [
+    "Your bibliography saved to your account — nothing expires, syncs across devices",
+    "Export to Word (.docx) and LaTeX, alongside BibTeX and RIS",
+    "10,000+ citation styles (CSL)",
+    "Everything in Free, still no quota"
+   ],
+   "checkout": "enabled"
   }
+ ],
+ "ladder": {
+  "subscription_tier_ids": [
+   "plus",
+   "plus-annual"
+  ],
+  "one_off_tier_ids": [],
+  "highlighted_tier_id": "plus-annual"
+ },
+ "conversion": {
+  "paywall": {
+   "moment": "export",
+   "free_path_finishes": true
+  },
+  "moments": [
+   {
+    "moment": "export",
+    "card": "OfferCard",
+    "limit_key": "export_formats"
+   },
+   {
+    "moment": "return",
+    "card": "OfferCard",
+    "limit_key": "saved_list_retention"
+   },
+   {
+    "moment": "result",
+    "card": "OfferCard",
+    "limit_key": "styles"
+   }
+  ]
+ },
+ "forbidden": [
+  "no trial or first-month price promised (none is offered)",
+  "no countdown timer or 'offer ends' date",
+  "no affiliation or endorsement claims"
+ ]
 }

@@ -33,7 +33,7 @@ export function CheckoutPage() {
             ))}
           </p>
         ) : null}
-        <CitationTool t={t} id="tool" />
+        <CitationTool t={t} />
         {(copy.sections ?? []).map((section) => renderSection(section))}
         {copy.faq?.length ? (
           <section className="page-section" id="checkout-questions">

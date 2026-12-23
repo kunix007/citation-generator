@@ -1,296 +1,436 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { UiStrings } from "@/lib/ui-strings";
+import { trackEvent } from "@/lib/analytics";
 import {
-  type StyleId,
-  type Work,
-  emptyWork,
-  formatInText,
-  formatReference,
-  looksLikeDoi,
-  looksLikeIsbn,
-  looksLikeUrl,
+  CitationError,
+  EMPTY_META,
+  SOURCE_TYPES,
+  SOURCE_TYPE_LABELS,
+  STYLE_IDS,
+  STYLE_LABELS,
+  detectSource,
+  formatCitation,
   lookupDoi,
   lookupIsbn,
   lookupWebpage,
-  mergeManual,
-  toBibTeX,
+  requiredFields,
+  searchTitle,
+  toBibtex,
 } from "@/lib/citation";
-import { trackEvent } from "@/lib/analytics";
+import type { Meta, SourceType, StyleId } from "@/lib/citation";
+import { contractOffer, OfferCard, PaywallMoments } from "@/components/Paywall";
 
-const STYLES: { value: StyleId; label: string }[] = [
-  { value: "apa7", label: "APA 7" },
-  { value: "mla9", label: "MLA 9" },
-  { value: "chicago", label: "Chicago" },
-  { value: "harvard", label: "Harvard" },
-];
+type Entry = { key: string; text: string; segments: { text: string; italic?: boolean }[]; inText: string; style: StyleId };
+type ToolState = "idle" | "working" | "result" | "error";
 
-type Props = {
-  t: UiStrings;
-  id?: string;
-  defaultStyle?: StyleId;
-  /** Page preset: what the entry field asks for, and the sample it offers. */
-  entryLabel?: string;
-  entryPlaceholder?: string;
-  sample?: string;
-  sampleCredit?: string;
-};
+const EXAMPLE_SOURCE = "10.1038/s41586-020-2649-2";
 
-export function CitationTool({
-  t,
-  id = "tool",
-  defaultStyle = "apa7",
-  entryLabel,
-  entryPlaceholder,
-  sample,
-  sampleCredit,
-}: Props) {
+/** The workbench: paste a DOI, ISBN, URL or title, read the public record in
+ * the browser, edit every field, and take a formatted citation, an in-text
+ * form, a BibTeX file and a growing bibliography. One primary action: it
+ * looks up the pasted source, or formats the fields when they carry the
+ * entry instead. */
+export function CitationTool({ t, defaultStyle = "apa", defaultSourcetype = "journal", lockStyle = false, sample = EXAMPLE_SOURCE }: { t: UiStrings; defaultStyle?: StyleId; defaultSourcetype?: SourceType; lockStyle?: boolean; sample?: string }) {
+  const [source, setSource] = useState(sample);
+  const [sourcetype, setSourcetype] = useState<SourceType>(defaultSourcetype);
   const [style, setStyle] = useState<StyleId>(defaultStyle);
-  const [entry, setEntry] = useState("");
-  const [author, setAuthor] = useState("");
-  const [year, setYear] = useState("");
-  const [title, setTitle] = useState("");
-  const [source, setSource] = useState("");
-  const [state, setState] = useState<"idle" | "working" | "success" | "error">("idle");
-  const [progress, setProgress] = useState(0);
-  const [reference, setReference] = useState("");
-  const [work, setWork] = useState<Work | null>(null);
+  const [fields, setFields] = useState<Meta>(EMPTY_META);
+  const [state, setState] = useState<ToolState>("idle");
+  const [step, setStep] = useState(0);
+  const [error, setError] = useState<{ code: string; text: string } | null>(null);
+  const [current, setCurrent] = useState<ReturnType<typeof formatCitation> | null>(null);
+  const [entries, setEntries] = useState<Entry[]>([]);
+  const [offer, setOffer] = useState<{ title: string } | null>(null);
   const [copied, setCopied] = useState(false);
-  const [error, setError] = useState("");
+  const [plan, setPlan] = useState<{ user: unknown; plan: string } | null>(null);
+  const [saveNote, setSaveNote] = useState<string | null>(null);
+  const sourceRef = useRef<HTMLTextAreaElement | null>(null);
 
-  const ready = entry.trim().length > 0;
-  const label = ready ? t.startFormat : t.startNeedEntry;
+  useEffect(() => {
+    let alive = true;
+    fetch("/api/auth/me")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (alive && data) setPlan(data);
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
 
-  const manual = useMemo(
-    () => ({
-      authors: author.trim() ? author.split(/\s*;\s*/) : [],
-      year: year.trim(),
-      title: title.trim(),
-      source: source.trim(),
-    }),
-    [author, year, title, source],
+  const manualMode = Boolean(fields.authors.trim() || fields.title.trim() || fields.container.trim() || fields.year.trim());
+  const canRun = manualMode || source.trim().length > 0;
+  const primaryLabel = manualMode ? t.formatButton : source.trim() ? t.lookupButton : t.needSource;
+
+  const fail = useCallback(
+    (code: "invalid_source" | "lookup_failed" | "network_failed" | "empty_fields") => {
+      setState("error");
+      setError({ code, text: code === "invalid_source" ? t.invalidSource : t.lookupFailed });
+    },
+    [t.invalidSource, t.lookupFailed]
   );
 
-  async function run() {
-    if (!ready) {
-      document.getElementById("cg-entry")?.focus();
-      setError(t.emptyEntry);
-      setState("error");
+  const runLookup = useCallback(async () => {
+    const text = source.trim();
+    const found = detectSource(text);
+    if (!found) {
+      fail("invalid_source");
       return;
     }
-    setError("");
-    setCopied(false);
     setState("working");
-    // Measurement (owner-accounts.md "Events"): the visitor started the tool.
-    trackEvent("task_start", { tool: "citation-entry", style });
-    setProgress(12);
-    const timer = window.setInterval(() => setProgress((p) => Math.min(90, p + 8)), 120);
+    setStep(0);
+    setError(null);
     try {
-      let base = emptyWork();
-      let lookup = "manual";
-      const doi = looksLikeDoi(entry);
-      const isbn = looksLikeIsbn(entry);
-      if (doi) {
-        base = await lookupDoi(doi);
-        base.doi = doi;
-        lookup = "doi";
-      } else if (isbn && !/[a-zA-Z]{3,}/.test(entry)) {
-        base = await lookupIsbn(isbn);
-        lookup = "isbn";
+      let meta: Meta;
+      if (found.kind === "doi") {
+        setStep(1);
+        meta = await lookupDoi(found.value);
+      } else if (found.kind === "isbn") {
+        setStep(1);
+        meta = await lookupIsbn(found.value);
+      } else if (found.kind === "url") {
+        setStep(1);
+        const page = await lookupWebpage(found.value);
+        meta = {
+          ...EMPTY_META,
+          title: page.title,
+          authors: page.authors,
+          year: page.year,
+          container: page.container,
+          url: page.url,
+          doi: page.doi,
+          publisher: page.publisher,
+        };
       } else {
-        const url = looksLikeUrl(entry);
-        if (url) {
-          // A bare web address: the site's own public-metadata lookup fills
-          // what the page's <meta> tags carry; the rest stays flagged (GAP),
-          // never invented. Free-first: no plan gate on this route.
-          base = await lookupWebpage(url);
-          lookup = "url";
-        } else {
-          base.title = title.trim() || entry.trim();
-          base.type = "unknown";
-        }
+        setStep(1);
+        meta = await searchTitle(found.value);
       }
-      const merged = mergeManual(base, manual);
-      if (!merged.title) merged.title = entry.trim();
-      const text = formatReference(style, merged);
-      setWork(merged);
-      setReference(text);
-      setProgress(100);
-      trackEvent("task_complete", { tool: "citation-entry", style, lookup });
-      setState("success");
-    } catch {
-      const merged = mergeManual(emptyWork(), {
-        ...manual,
-        title: title.trim() || entry.trim(),
-      });
-      if (looksLikeDoi(entry)) merged.doi = looksLikeDoi(entry) || "";
-      setWork(merged);
-      setReference(formatReference(style, merged));
-      setError(t.lookupFailed);
-      trackEvent("task_complete", { tool: "citation-entry", style, lookup: "manual" });
-      setState("success");
-    } finally {
-      window.clearInterval(timer);
+      setStep(2);
+      const merged: Meta = { ...meta, annotation: fields.annotation, url: meta.url || (found.kind === "url" ? found.value : "") };
+      setFields(merged);
+      setStep(3);
+      setCurrent(formatCitation(merged, style, sourcetype));
+      setState("result");
+    } catch (err) {
+      fail(err instanceof CitationError ? err.code : "lookup_failed");
     }
-  }
+  }, [source, style, sourcetype, fields.annotation, fail]);
 
-  function download(kind: "bib" | "rtf") {
-    if (!work || !reference) return;
-    // Measurement (owner-accounts.md "Events"): the visitor exported the result.
-    trackEvent("export", { tool: "citation-entry", format: kind });
-    const body = kind === "bib" ? toBibTeX(work) : `{\\rtf1\\ansi ${reference.replace(/[\\{}]/g, "")}}`;
-    const blob = new Blob([body], { type: kind === "bib" ? "application/x-bibtex" : "application/rtf" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = kind === "bib" ? "reference.bib" : "reference.rtf";
-    a.click();
-    URL.revokeObjectURL(a.href);
-  }
+  const runPrimary = useCallback(() => {
+    if (state === "working") return;
+    if (manualMode) {
+      setCurrent(formatCitation(fields, style, sourcetype));
+      setError(null);
+      setState("result");
+      return;
+    }
+    if (!source.trim()) {
+      sourceRef.current?.focus();
+      return;
+    }
+    void runLookup();
+  }, [manualMode, fields, style, sourcetype, source, runLookup, state]);
 
-  async function copy() {
+  const onPrimary = useCallback(() => {
+    if (!canRun) {
+      sourceRef.current?.focus();
+      return;
+    }
+    runPrimary();
+  }, [canRun, runPrimary]);
+
+  const copyCitation = useCallback(async () => {
+    if (!current) return;
+    const text = current.text;
     try {
-      await navigator.clipboard.writeText(reference);
-      setCopied(true);
+      await navigator.clipboard.writeText(text);
     } catch {
-      setCopied(false);
+      const area = document.createElement("textarea");
+      area.value = text;
+      document.body.appendChild(area);
+      area.select();
+      document.execCommand("copy");
+      area.remove();
     }
-  }
+    setCopied(true);
+    trackEvent("export", { tool: "citation-workbench", format: "copy" });
+  }, [current]);
 
-  function reset() {
-    setEntry("");
-    setAuthor("");
-    setYear("");
-    setTitle("");
-    setSource("");
-    setReference("");
-    setWork(null);
-    setState("idle");
-    setError("");
-    setProgress(0);
-    setCopied(false);
-  }
+  const downloadBib = useCallback(() => {
+    if (!current) return;
+    const bib = toBibtex(fields, sourcetype);
+    const blob = new Blob([bib], { type: "application/x-bibtex" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${current.key}.bib`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    trackEvent("export", { tool: "citation-workbench", format: "bibtex" });
+  }, [fields, sourcetype, current]);
+
+  const addToList = useCallback(() => {
+    if (!current) return;
+    setEntries((list) =>
+      list.some((entry) => entry.text === current.text)
+        ? list
+        : [...list, { key: `${current.key}-${list.length}`, text: current.text, segments: current.reference, inText: current.inText, style }]
+    );
+  }, [current, style]);
+
+  const saveToLibrary = useCallback(async () => {
+    if (!current) return;
+    setSaveNote(null);
+    try {
+      const res = await fetch("/api/library", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: current.key, style, sourcetype, ...fields }),
+      });
+      if (res.status === 401) {
+        setSaveNote(t.signInToSave);
+        return;
+      }
+      if (!res.ok) {
+        setOffer({ title: t.offerListTitle });
+        return;
+      }
+      setSaveNote(t.savedToLibrary);
+    } catch {
+      setSaveNote(t.lookupFailed);
+    }
+  }, [current, fields, style, sourcetype, t]);
+
+  const paidFormat = useCallback((title: string) => {
+    setOffer({ title });
+  }, []);
+
+  const styleName = STYLE_LABELS[style];
+  const missingNow = current ? current.missing : requiredFields(sourcetype).filter((field) => !fields[field].trim());
+  const plusOffer = contractOffer("plus", "en");
+
+  const grid: { id: keyof Meta; label: string; placeholder: string }[] = [
+    { id: "authors", label: t.authorsLabel, placeholder: "Watson, James D.; Crick, Francis H. C." },
+    { id: "title", label: t.titleLabel, placeholder: "Molecular structure of nucleic acids" },
+    { id: "year", label: t.yearLabel, placeholder: "1953" },
+    { id: "container", label: t.containerLabel, placeholder: "Nature" },
+    { id: "volume", label: t.volumeLabel, placeholder: "171" },
+    { id: "issue", label: t.issueLabel, placeholder: "4356" },
+    { id: "pages", label: t.pagesLabel, placeholder: "737–738" },
+    { id: "publisher", label: t.publisherLabel, placeholder: "MIT Press" },
+    { id: "url", label: t.urlLabel, placeholder: "https://…" },
+    { id: "doi", label: t.doiLabel, placeholder: "10.1038/…" },
+    { id: "isbn", label: t.isbnLabel, placeholder: "9780262033848" },
+  ];
 
   return (
-    <>
-      <section id={id} className="tool-card capability-actions" data-capability="citation-entry" data-operation="tool-spec" data-tool="citation-entry" data-state={state}>
-      <header className="tool-head">
-        <p className="tool-style-name" style={{ color: "#14241e" }}>{STYLES.find((s) => s.value === style)?.label}</p>
-      </header>
-      <label className="field" htmlFor="cg-style">
-        <span>{t.styleLabel}</span>
-        <select id="cg-style" data-tool-input="cg-style" data-input="cg-style" value={style} onChange={(e) => setStyle(e.target.value as StyleId)}>
-          {STYLES.map((s) => (
-            <option key={s.value} value={s.value}>
-              {s.label}
-            </option>
-          ))}
-        </select>
-      </label>
-      <label className="field" htmlFor="cg-entry">
-        <span>{entryLabel ?? t.entryLabel}</span>
-        <input
-          id="cg-entry"
-          data-tool-input="cg-entry"
-          data-input="cg-entry"
-          value={entry}
-          placeholder={entryPlaceholder ?? t.entryPlaceholder}
-          onChange={(e) => setEntry(e.target.value)}
-          autoComplete="off"
-        />
-      </label>
-      <details className="more-options">
-        <summary>{t.moreOptions}</summary>
-        <div className="extra-fields">
-          <label className="field" htmlFor="cg-author">
-            <span>{t.authorLabel}</span>
-            <input id="cg-author" data-tool-input="cg-author" data-input="cg-author" value={author} placeholder={t.authorPlaceholder} onChange={(e) => setAuthor(e.target.value)} />
-          </label>
-          <label className="field" htmlFor="cg-year">
-            <span>{t.yearLabel}</span>
-            <input id="cg-year" data-tool-input="cg-year" data-input="cg-year" value={year} placeholder={t.yearPlaceholder} onChange={(e) => setYear(e.target.value)} />
-          </label>
-          <label className="field" htmlFor="cg-title">
-            <span>{t.titleLabel}</span>
-            <input id="cg-title" data-tool-input="cg-title" data-input="cg-title" value={title} placeholder={t.titlePlaceholder} onChange={(e) => setTitle(e.target.value)} />
-          </label>
-          <label className="field" htmlFor="cg-source">
-            <span>{t.sourceLabel}</span>
-            <input id="cg-source" data-tool-input="cg-source" data-input="cg-source" value={source} placeholder={t.sourcePlaceholder} onChange={(e) => setSource(e.target.value)} />
-          </label>
-        </div>
-      </details>
-      {error ? (
-        <p className="tool-error" role="alert">
-          {error}
-        </p>
-      ) : null}
-      <button
-        type="button"
-        className="primary"
-        data-jtbd-action=""
-        data-action="start"
-        aria-disabled={ready ? "false" : "true"}
-        aria-busy={state === "working" ? "true" : undefined}
-        onClick={() => void run()}
-      >
-        {state === "working" ? t.formatting : label}
-      </button>
-      {state === "working" ? (
-        <div className="progress" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress} aria-label={t.progressLabel}>
-          <span style={{ width: `${progress}%` }} />
-        </div>
-      ) : null}
-      {state === "success" && reference ? (
-        <div className="result" data-tool-output data-state="success">
-          <p className="hanging">{reference}</p>
-          {style !== "chicago" && work ? (
-            <>
-              <p className="hint">{t.inTextLabel}</p>
-              <p className="hanging" data-in-text>
-                {formatInText(style, work)}
-              </p>
-            </>
-          ) : null}
-          <p className="hint">{t.missingMarked}</p>
-          <div className="result-actions">
-            <button type="button" className="quiet" onClick={() => void copy()} data-action="copy">
-              {copied ? t.copied : t.copyReference}
-            </button>
-            <button type="button" className="quiet" onClick={() => download("bib")} data-action="download-bib">
-              {t.downloadBib}
-            </button>
-            <button type="button" className="quiet" onClick={() => download("rtf")} data-action="download-rtf">
-              {t.downloadRtf}
-            </button>
-            <button type="button" className="text-link" onClick={reset} data-action="reset">
-              {t.startOver}
-            </button>
+    <PaywallMoments>
+      <section id="tool" className="ss-tool" data-capability="citation-workbench" data-operation="tool-spec" data-state={state} aria-label={t.workbenchLabel}>
+        <div className="ss-tool-body">
+          <div className="ss-field ss-field-source">
+            <label htmlFor="source">
+              <span>{t.sourceLabel}</span>
+            </label>
+            <textarea
+              id="source"
+              ref={sourceRef}
+              data-tool-input="source"
+              rows={3}
+              value={source}
+              onChange={(event) => setSource(event.target.value)}
+              placeholder={t.sourcePlaceholder}
+              spellCheck={false}
+            />
+            <p className="ss-field-hint">{t.workbenchHint}</p>
           </div>
+
+          <div className="ss-tool-row">
+            <label className="ss-field ss-field-select" htmlFor="sourcetype">
+              <span>{t.sourceTypeLabel}</span>
+              <select id="sourcetype" data-tool-input="sourcetype" value={sourcetype} onChange={(event) => setSourcetype(event.target.value as SourceType)}>
+                {SOURCE_TYPES.map((kind) => (
+                  <option key={kind} value={kind}>
+                    {SOURCE_TYPE_LABELS[kind]}
+                  </option>
+                ))}
+              </select>
+            </label>
+{!lockStyle ? (
+            <label className="ss-field ss-field-select" htmlFor="style">
+              <span>{t.styleLabel}</span>
+              <select id="style" data-tool-input="style" value={style} onChange={(event) => setStyle(event.target.value as StyleId)}>
+                {STYLE_IDS.map((id) => (
+                  <option key={id} value={id}>
+                    {STYLE_LABELS[id]}
+                  </option>
+                ))}
+              </select>
+            </label>
+            ) : null}
+          </div>
+
+          <div className="capability-actions ss-actions">
+            <button
+              type="button"
+              className="primary ss-primary"
+              data-jtbd-action="run"
+              aria-disabled={!canRun || state === "working" ? "true" : undefined}
+              aria-busy={state === "working" ? "true" : undefined}
+              onClick={onPrimary}
+            >
+              {primaryLabel}
+            </button>
+            <p className="ss-primary-note" aria-live="polite">
+              {state === "working" ? t.workingLine : t.exampleNote}
+            </p>
+          </div>
+
+          <div className="ss-output" data-tool-output="" data-state={state} data-error={error?.code} aria-live="polite">
+            {state === "working" ? (
+              <div className="ss-progress-block">
+                <div className="ss-progress" role="progressbar" aria-label={t.progressLabel} aria-valuemin={0} aria-valuemax={100} aria-valuenow={step * 33 + 33}>
+                  <div className="progress-fill" style={{ width: `${step * 33 + 33}%` }} />
+                </div>
+                <ol className="ss-steps">
+                  {[t.stepRead, t.stepFill, t.stepFormat].map((label, index) => (
+                    <li key={label} className={index < step ? "done" : index === step ? "now" : ""} aria-current={index === step ? "step" : undefined}>
+                      {label}
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ) : null}
+
+            {state === "error" ? (
+              <p className="error-note" role="alert">
+                {error?.text}
+              </p>
+            ) : null}
+
+            {state === "idle" ? <p className="ss-output-hint">{t.outputHint}</p> : null}
+
+            {state === "result" && current ? (
+              <div className="ss-result">
+                <blockquote className="citation-result" cite={fields.doi ? `https://doi.org/${fields.doi}` : fields.url || undefined}>
+                  {current.reference.map((part, index) =>
+                    part.italic ? (
+                      <em key={index}>{part.text}</em>
+                    ) : (
+                      <span key={index}>{part.text}</span>
+                    )
+                  )}
+                </blockquote>
+                <p className="ss-in-text">
+                  <span className="ss-label">{t.inTextLabel}</span> <code>{current.inText}</code>
+                </p>
+                {missingNow.length ? (
+                  <p className="ss-missing">
+                    {t.missingLabel}: {missingNow.join(", ")}
+                  </p>
+                ) : null}
+
+                <div className="ss-result-actions">
+                  <button type="button" className="ss-secondary" onClick={addToList}>
+                    {t.addToList}
+                  </button>
+                  <button type="button" className="ss-secondary" onClick={() => void copyCitation()}>
+                    {copied ? t.copied : t.copyCitation}
+                  </button>
+                  <button type="button" className="ss-secondary" onClick={downloadBib}>
+                    {t.downloadBib}
+                  </button>
+                </div>
+                <div className="ss-paid-row">
+                  <button type="button" className="ss-quiet" onClick={() => paidFormat(t.offerExportTitle)}>
+                    {t.moreFormats}
+                  </button>
+                  <button type="button" className="ss-quiet" onClick={() => void saveToLibrary()}>
+                    {t.saveLibrary}
+                  </button>
+                </div>
+                {saveNote ? <p className="ss-save-note">{saveNote}</p> : null}
+
+                {entries.length ? (
+                  <div className="ss-bibliography">
+                    <h3 className="ss-bib-heading">
+                      {t.bibliographyHeading} <span className="ss-count">{entries.length}</span>
+                    </h3>
+                    <ol className="ss-bib-list">
+                      {entries.map((entry) => (
+                        <li key={entry.key} data-entry="" className="ss-bib-entry">
+                          <span className="ss-bib-text">
+                            {entry.segments.map((part, index) =>
+                              part.italic ? <em key={index}>{part.text}</em> : <span key={index}>{part.text}</span>
+                            )}
+                          </span>
+                          <button
+                            type="button"
+                            className="ss-bib-remove"
+                            aria-label={`${t.removeEntry}: ${entry.text.slice(0, 40)}`}
+                            onClick={() => setEntries((list) => list.filter((item) => item.key !== entry.key))}
+                          >
+                            ×
+                          </button>
+                        </li>
+                      ))}
+                    </ol>
+                    <p className="ss-bib-note">{t.browserOnlyNote}</p>
+                  </div>
+                ) : null}
+
+                {offer ? (
+                  <OfferCard
+                    moment="export"
+                    offer={plusOffer}
+                    title={offer.title}
+                    bullets={[t.offerBullet1, t.offerBullet2, t.offerBullet3]}
+                    workaround={t.offerWorkaround}
+                  />
+                ) : null}
+              </div>
+            ) : null}
+          </div>
+
+          <details className="ss-tool-more" open>
+            <summary>{t.moreOptions}</summary>
+            <div className="ss-grid">
+              {grid.map((field) => (
+                <label className="ss-field ss-grid-field" htmlFor={field.id} key={field.id}>
+                  <span>
+                    {field.label}
+                    {!fields[field.id].trim() && requiredFields(sourcetype).includes(field.id as never) ? <em className="ss-missing-tag">{t.missingTag}</em> : null}
+                  </span>
+                  <input
+                    id={field.id}
+                    data-tool-input={field.id}
+                    value={fields[field.id]}
+                    onChange={(event) => setFields((meta) => ({ ...meta, [field.id]: event.target.value }))}
+                    placeholder={field.placeholder}
+                    autoComplete="off"
+                  />
+                </label>
+              ))}
+            </div>
+            <label className="ss-field ss-field-annotation" htmlFor="annotation">
+              <span>{t.annotationLabel}</span>
+              <textarea
+                id="annotation"
+                data-tool-input="annotation"
+                rows={2}
+                value={fields.annotation}
+                onChange={(event) => setFields((meta) => ({ ...meta, annotation: event.target.value }))}
+                placeholder={t.annotationPlaceholder}
+              />
+            </label>
+            <p className="ss-field-hint">{t.fieldsFilledBy}</p>
+          </details>
         </div>
-      ) : null}
-    </section>
-      <div className="tool-demo">
-        <button
-          type="button"
-          className="text-link example-link"
-          data-shipsite-example=""
-          onClick={() => {
-            setEntry(sample ?? "10.1038/s41586-020-2649-2");
-            setAuthor("");
-            setYear("");
-            setTitle("");
-            setSource("");
-            setError("");
-            setState("idle");
-          }}
-        >
-          {t.tryExample}
-        </button>
-        <p className="hint" data-shipsite-example-credit="">
-          {sampleCredit ?? t.exampleCredit}
-        </p>
-      </div>
-    </>
+      </section>
+    </PaywallMoments>
   );
 }

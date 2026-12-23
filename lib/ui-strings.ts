@@ -1,104 +1,132 @@
-// The words the site's own code writes, in every language the site serves.
+// The site's words for the chrome, the tool's states and its forms, keyed and
+// in the site's language. Pages pass uiStringsFor(language) to client tools as
+// props; a client component never imports lib/site-config. Approved page copy
+// lives in content/*.json and renders from there — this file is only the words
+// the site's own code writes.
 
-const primary = {
+export const uiStrings = {
+  // Chrome
   skip: "Skip to content",
-  menuOpen: "Open menu",
+  menuOpen: "Menu",
   menuClose: "Close menu",
+
+  // Tool: the workbench and its fields
+  workbenchLabel: "Citation workbench",
+  sourceLabel: "DOI, ISBN, URL or title",
+  sourcePlaceholder: "For example: 10.1038/s41586-020-2649-2 — or paste a book or page title",
+  workbenchHint: "The lookup runs in your browser. Nothing you paste is stored on our servers.",
+  sourceTypeLabel: "Source type",
   styleLabel: "Style",
-  entryLabel: "DOI, ISBN, or title",
-  entryPlaceholder: "10.1038/s41586-020-2649-2",
-  authorLabel: "Author",
-  authorPlaceholder: "Family name, Given",
-  yearLabel: "Year",
-  yearPlaceholder: "2020",
-  titleLabel: "Title",
-  titlePlaceholder: "Article or book title",
-  sourceLabel: "Source",
-  sourcePlaceholder: "Journal, publisher, or site",
-  startNeedEntry: "Paste a DOI, ISBN, or title",
-  startFormat: "Format reference",
-  // The page's closing line names what the tool does, in the tool's own words,
-  // so the closing action reads as the same action as the tool's own button.
-  closingLine: "One tool for every style: come back here for the next reference.",
-  // The closing link carries the tool's own verb ("format the reference"),
-  // so it reads as the same action as the tool's button, not a new offer;
-  // the paste-what claim itself is said once, in the page's hero (A15).
-  closingAction: "Back to the tool and format the reference",
-  formatting: "Formatting the reference",
-  progressLabel: "Formatting progress",
-  referenceLabel: "Reference",
-  copyReference: "Copy reference",
+
+  // Primary action and its states
+  needSource: "Paste a source first",
+  lookupButton: "Find the source",
+  formatButton: "Format citation",
+  invalidSource: "Enter a valid DOI, ISBN, URL or title",
+  lookupFailed: "The lookup could not reach the source. Check your connection and try again.",
+  workingLine: "Reading the source's metadata…",
+  exampleNote: "Try it now — no account, nothing to install.",
+  progressLabel: "Building your citation",
+  stepRead: "Reading the source",
+  stepFill: "Filling the fields",
+  stepFormat: "Formatting the entry",
+
+  // Result
+  outputHint: "Your citation appears here, ready to paste.",
+  checkLine: "All {count} required fields found. Review the entry before you copy.",
+  inTextLabel: "In-text",
+  missingLabel: "Missing fields, marked beside them below",
+  missingTag: "missing",
+  copyCitation: "Copy citation",
   copied: "Copied",
-  copyAgain: "Copy again",
-  downloadBib: "Download .bib",
-  downloadRtf: "Download .rtf",
-  startOver: "Start over",
-  tryExample: "Try a sample reference",
-  moreOptions: "More options",
-    exampleCredit: "Sample: Harris et al., Array programming with NumPy, Nature, 2020. Public bibliographic record.",
-    showExtra: "Add author, year, title, source",
-  hideExtra: "Hide extra fields",
-  missingMarked: "Missing fields are in square brackets.",
-  lookupFailed: "The public record could not be read. Add the fields you know and format again.",
-  inTextLabel: "In-text citation",
-  webEntryLabel: "Page address (URL)",
-  webEntryPlaceholder: "https://example.com/article",
-  webExampleCredit: "Sample: a real webpage (Wikipedia, “Pollination”). The tool reads the page’s own metadata; what the page does not carry stays flagged for you.",
-  emptyEntry: "Paste a DOI, ISBN, or title first.",
-  contactName: "Name",
-  contactEmail: "Email",
-  contactMessage: "Message",
-  contactSend: "Send message",
-  contactSending: "Sending",
-  contactStored: "Message stored. The owner can reply to the address you gave.",
-  contactFailed: "The message was not stored. Try again.",
-  planBadge: "Plan",
-  remaining: "left this month",
+  downloadBib: "Download BibTeX",
+  addToList: "Add to bibliography",
+  bibliographyHeading: "Your bibliography",
+  removeEntry: "Remove",
+  moreOptions: "More options: enter fields manually",
+  fieldsFilledBy: "{count} of 7 required fields filled",
+  authorsLabel: "Authors",
+  titleLabel: "Title",
+  yearLabel: "Year",
+  containerLabel: "Container (journal, publisher or site)",
+  volumeLabel: "Volume",
+  issueLabel: "Issue",
+  pagesLabel: "Pages",
+  publisherLabel: "Publisher",
+  urlLabel: "URL",
+  doiLabel: "DOI",
+  isbnLabel: "ISBN",
+  annotationLabel: "Annotation",
+  annotationPlaceholder: "Two or three sentences evaluating this source…",
+  moreFormats: "Other styles",
+
+  // Library
+  saveLibrary: "Save to library",
+  signInToSave: "Sign in to save",
+  savedToLibrary: "Saved to your library",
+  browserOnlyNote: "Exports happen in your browser.",
+
+  // Offer card
+  offerListTitle: "Keep your bibliography in the cloud",
+  offerExportTitle: "Download in more formats",
+  offerBullet1: "Reference lists saved across devices",
+  offerBullet2: "Downloads in BibTeX, LaTeX and DOCX",
+  offerBullet3: "Unlimited entries with Plus",
+  offerWorkaround: "On the free plan you can copy your bibliography as BibTeX.",
+
+  // Paywall cards
+  planBadge: "Plus",
+  remaining: "{count} left this month",
   notNow: "Not now",
-  // The paywall words are contract-slot templates: {plan}, {intro} and {price} are filled by contractOffer()
-  // in components/Paywall.tsx from lib/plan-contract.json, so every paid button leads with the entry offer
-  // ("Get Pro — $1.99 first month, then $4.99/month") and the terms line states the real renewal. Never
-  // write a price or a tier name as copy here.
-  waitCompare: "Free formatting stays in this tab. {plan} formats a page with no DOI without the wait.",
-  offerTitle: "Keep the reference and the list",
-  offerBullet1: "A saved list on another device",
-  offerBullet2: "A page with no DOI, formatted from the URL",
-  offerBullet3: "A file of the references you already made",
+  waitCompare: "{plan} formats a page with no DOI without the wait",
+  limitTitle: "Your free plan holds one list at a time",
+  limitWorkaround: "You can export the list you have, then start a new one.",
+  offerTitle: "Upgrade to Plus",
   offerButton: "Get {plan} — {intro} first month, then {price}/month",
   offerButtonFlat: "Get {plan} — {price}/month",
-  // Yearly button on the pricing cards, same rule: {plan}, {annual} and {perMonth}
-  // are filled from the plan contract (lib/plans.ts), never written as copy.
-  offerButtonAnnual: "Get {plan} yearly — {annual} a year ({perMonth} a month)",
-  offerTerms: "Renews at {price} a month until you cancel; the {intro} first month is for new customers.",
-  offerTermsFlat: "Renews at {price} a month until you cancel.",
-  limitTitle: "This input is past the free size",
-  limitWorkaround: "Shorten the paste, or start {plan} for a longer page.",
-  annual: "Yearly",
+  offerButtonAnnual: "Get {plan} — {price}/year",
+  offerTerms: "Renews at {price}/month. Cancel anytime.",
+  offerTermsFlat: "Renews at {price}/month. Cancel anytime.",
+  offerAnnualTerms: "That’s {perMonth}/month, billed {price} yearly. Save {save}%.",
+
+  // Pricing words
+  annual: "Annual",
   monthly: "Monthly",
   recommended: "Recommended",
-  perMonth: "/ month",
+  perMonth: "/month",
   billedYearly: "billed yearly",
-} satisfies Record<string, string>;
 
-export type UiStringKey = keyof typeof primary;
+  // Page chrome
+  faqTitle: "Questions about this tool",
+  closingLine: "Ready to format your first citation?",
+  closingAction: "Back to the tool",
+  lastUpdatedLabel: "Last updated:",
+
+  // Contact form
+  contactName: "Name",
+  contactEmail: "Your email",
+  contactMessage: "Message",
+  contactSend: "Send message",
+  contactSending: "Sending…",
+  contactStored: "Message stored. We reply within two working days.",
+  contactFailed: "The message could not be stored. Try again shortly.",
+
+  // Account area
+  signIn: "Sign in",
+  signInSoon: "Sign-in coming soon",
+  signOut: "Sign out",
+  manageSubscription: "Manage subscription",
+  upgrade: "Upgrade",
+} as const;
+
+export type UiStringKey = keyof typeof uiStrings;
 export type UiStrings = Record<UiStringKey, string>;
 
-const translations: Record<string, Partial<UiStrings>> = {};
-
-export function uiStringsFor(language: string): UiStrings {
-  const code = (language || "").trim().toLowerCase();
-  const own = translations[code] ?? translations[code.split("-")[0]] ?? {};
-  return { ...primary, ...own } as UiStrings;
+export function uiStringsFor(_language?: string): UiStrings {
+  return uiStrings;
 }
 
-export function formatMessage(template: string, values: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
-}
-
-export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
-  return new Intl.NumberFormat(language || "en", options).format(value);
-}
-
-export function formatPrice(amount: number, currency: string, language: string): string {
-  return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
+/** Fill "{key}" slots in a contract template with real values. */
+export function formatMessage(template: string, vars: Record<string, string | number>): string {
+  return template.replace(/\{(\w+)\}/g, (slot, key) => (key in vars ? String(vars[key]) : slot));
 }

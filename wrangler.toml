@@ -21,7 +21,8 @@ binding = "CF_VERSION_METADATA"
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-7ff775b9-f99-citation-genera.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
-SHIPSITE_PROJECT_ID = "prj_7ff775b9-f99-citation-genera"
+WAFFO_STORE_ID = "STO_1QyqTYUiQ1Yh7EQGQBaWiz"
+SHIPSITE_PROJECT_ID = "prj_7ff775b9-f99"
 
 [[env.preview.d1_databases]]
 binding = "DB"
@@ -52,7 +53,8 @@ binding = "CF_VERSION_METADATA"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-7ff775b9-f99-citation-genera.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
-SHIPSITE_PROJECT_ID = "prj_7ff775b9-f99-citation-genera"
+WAFFO_STORE_ID = "STO_1QyqTYUiQ1Yh7EQGQBaWiz"
+SHIPSITE_PROJECT_ID = "prj_7ff775b9-f99"
 
 [env.production]
 name = "citation-generator"
@@ -73,4 +75,5 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://getcite.org"
 SHIPSITE_ENVIRONMENT = "production"
-SHIPSITE_PROJECT_ID = "prj_7ff775b9-f99-citation-genera"
+WAFFO_STORE_ID = "STO_1QyqTYUiQ1Yh7EQGQBaWiz"
+SHIPSITE_PROJECT_ID = "prj_7ff775b9-f99"

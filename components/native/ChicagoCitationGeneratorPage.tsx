@@ -30,7 +30,7 @@ export function ChicagoCitationGeneratorPage() {
             <h1>{copy.h1}</h1>
           </div>
           <section id="tool" className="tool-section">
-            <CitationTool t={t} defaultStyle="chicago" />
+            <CitationTool t={t} lockStyle defaultStyle="chicago" />
             {/* P19: the lede and short answer sit under the tool, not above it */}
             {toolSection?.title ? <h2 className="tool-after-title">{toolSection.title}</h2> : null}
             {toolSection?.body ? <p className="tool-note">{renderCopy(toolSection.body)}</p> : null}

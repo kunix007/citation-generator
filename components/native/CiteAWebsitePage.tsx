@@ -35,13 +35,7 @@ export function CiteAWebsitePage() {
             <h1>{copy.h1}</h1>
           </div>
           <section id="tool" className="tool-section">
-            <CitationTool
-              t={t}
-              entryLabel={t.webEntryLabel}
-              entryPlaceholder={t.webEntryPlaceholder}
-              sample="https://en.wikipedia.org/wiki/Pollination"
-              sampleCredit={t.webExampleCredit}
-            />
+            <CitationTool t={t} defaultSourcetype="website" sample="https://en.wikipedia.org/wiki/Pollination" />
             {/* P19: the section's own words sit under the tool, not above it. */}
             {toolSection?.title ? (
               <h2 className="tool-after-title">{toolSection.title}</h2>

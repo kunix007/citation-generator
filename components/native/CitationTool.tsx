@@ -21,6 +21,7 @@ import {
 } from "@/lib/citation";
 import type { Meta, SourceType, StyleId } from "@/lib/citation";
 import { contractOffer, OfferCard, PaywallMoments } from "@/components/Paywall";
+import { SALES_OPEN } from "@/lib/sales";
 
 type Entry = { key: string; text: string; segments: { text: string; italic?: boolean }[]; inText: string; style: StyleId };
 type ToolState = "idle" | "working" | "result" | "error";
@@ -212,7 +213,7 @@ export function CitationTool({ t, defaultStyle = "apa", defaultSourcetype = "jou
 
   const styleName = STYLE_LABELS[style];
   const missingNow = current ? current.missing : requiredFields(sourcetype).filter((field) => !fields[field].trim());
-  const plusOffer = contractOffer("plus", "en");
+  const plusOffer = SALES_OPEN ? contractOffer("plus", "en") : null;
 
   const grid: { id: keyof Meta; label: string; placeholder: string }[] = [
     { id: "authors", label: t.authorsLabel, placeholder: "Watson, James D.; Crick, Francis H. C." },
@@ -383,7 +384,7 @@ export function CitationTool({ t, defaultStyle = "apa", defaultSourcetype = "jou
                   </div>
                 ) : null}
 
-                {offer ? (
+                {offer && plusOffer ? (
                   <OfferCard
                     moment="export"
                     offer={plusOffer}

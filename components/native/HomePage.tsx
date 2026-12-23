@@ -21,6 +21,7 @@ export function HomePage() {
     <>
       <SiteHeader config={siteConfig as SiteConfig} />
       <main id="main">
+        <article>
         {/* First screen: the proof-red band carries the title, the workbench and
             one intro line under the tool (P19: nothing else above the tool). */}
         <div className="ss-hero">
@@ -51,13 +52,14 @@ export function HomePage() {
           <section className="page-section faq" id="faq">
             <h2>Questions</h2>
             {copy.faq.map((item) => (
-              <details key={item.question}>
-                <summary>{item.question}</summary>
+              <div className="faq-item" key={item.question}>
+                <h3>{item.question}</h3>
                 <p>{renderCopy(item.answer)}</p>
-              </details>
+              </div>
             ))}
           </section>
         ) : null}
+              </article>
       </main>
       <SiteFooter config={siteConfig as SiteConfig} />
     </>

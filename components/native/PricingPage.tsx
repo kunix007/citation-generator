@@ -189,6 +189,7 @@ export function PricingPage() {
     <>
       <SiteHeader config={siteConfig as SiteConfig} />
       <main id="main" className="price-wrap">
+        <article>
         {/* price-head and the .page-section blocks below both sit inside
             price-wrap's 20px inline inset with no extra of their own, so the
             h1 shares their left edge. */}
@@ -229,6 +230,7 @@ export function PricingPage() {
           }
           return renderSection({ id: section.id, title: section.title, body: section.body, items: section.items, table: section.table });
         })}
+              </article>
       </main>
       <SiteFooter config={siteConfig as SiteConfig} />
     </>

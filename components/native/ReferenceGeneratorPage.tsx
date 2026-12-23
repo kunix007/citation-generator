@@ -5,7 +5,7 @@ import { renderCopy } from "@/lib/render-copy";
 import { uiStringsFor } from "@/lib/ui-strings";
 import siteConfig from "@/lib/site-config.json";
 import type { SiteConfig } from "@/lib/site-config";
-import page from "@/content/reference-generator.json";
+import page from "@/content/reference.json";
 
 type PageCta = { label: string; href: string; primary?: boolean };
 
@@ -30,6 +30,7 @@ export function ReferenceGeneratorPage() {
     <>
       <SiteHeader config={siteConfig as SiteConfig} />
       <main id="main">
+        <article>
         <div className="first">
           <div className="lede-col">
             <h1>{copy.h1}</h1>
@@ -90,6 +91,7 @@ export function ReferenceGeneratorPage() {
             <a href="#tool">{t.closingAction}</a>
           </p>
         </div>
+              </article>
       </main>
       <SiteFooter config={siteConfig as SiteConfig} />
     </>

@@ -35,6 +35,7 @@ export function LegalPage({ path, copy, related }: Props) {
     <>
       <SiteHeader config={siteConfig as SiteConfig} />
       <main id="main" className="legal">
+        <article>
         <h1>{copy.h1 || copy.title}</h1>
         {copy.heroText ? <p className="lede">{renderCopy(copy.heroText)}</p> : null}
         {copy.lastUpdated ? (
@@ -118,6 +119,7 @@ export function LegalPage({ path, copy, related }: Props) {
         <p>
           <a href="/#tool">Format a reference</a>
         </p>
+              </article>
       </main>
       <SiteFooter config={siteConfig as SiteConfig} />
     </>

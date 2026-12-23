@@ -11,19 +11,13 @@
     },
     {
       "label": "Subscribe to Plus, monthly",
-      "href": "/checkout/",
-      "primary": false,
-      "action": "checkout",
-      "product": "plus-monthly",
-      "provider": "stripe"
+      "href": "/api/pay/checkout?plan=plus",
+      "primary": false
     },
     {
       "label": "Subscribe to Plus, yearly",
-      "href": "/checkout/",
-      "primary": false,
-      "action": "checkout",
-      "product": "plus-yearly",
-      "provider": "stripe"
+      "href": "/api/pay/checkout?plan=plus-annual",
+      "primary": false
     }
   ],
   "sections": [

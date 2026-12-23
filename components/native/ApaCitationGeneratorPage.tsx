@@ -5,7 +5,7 @@ import { renderCopy } from "@/lib/render-copy";
 import { uiStringsFor } from "@/lib/ui-strings";
 import siteConfig from "@/lib/site-config.json";
 import type { SiteConfig } from "@/lib/site-config";
-import page from "@/content/apa-citation-generator.json";
+import page from "@/content/apa.json";
 
 export function ApaCitationGeneratorPage() {
   const t = uiStringsFor(siteConfig.language);
@@ -22,6 +22,7 @@ export function ApaCitationGeneratorPage() {
     <>
       <SiteHeader config={siteConfig as SiteConfig} />
       <main id="main">
+        <article>
         <div className="first">
           <div className="lede-col">
             <h1>{copy.h1}</h1>
@@ -64,10 +65,10 @@ export function ApaCitationGeneratorPage() {
           <section className="page-section faq" id="faq">
             <h2>Questions</h2>
             {copy.faq.map((item) => (
-              <details key={item.question}>
-                <summary>{item.question}</summary>
+              <div className="faq-item" key={item.question}>
+                <h3>{item.question}</h3>
                 <p>{renderCopy(item.answer)}</p>
-              </details>
+              </div>
             ))}
           </section>
         ) : null}
@@ -77,6 +78,7 @@ export function ApaCitationGeneratorPage() {
             <a href="#tool">{t.closingAction}</a>
           </p>
         </div>
+              </article>
       </main>
       <SiteFooter config={siteConfig as SiteConfig} />
     </>

@@ -5,7 +5,7 @@ import { renderCopy } from "@/lib/render-copy";
 import { uiStringsFor } from "@/lib/ui-strings";
 import siteConfig from "@/lib/site-config.json";
 import type { SiteConfig } from "@/lib/site-config";
-import page from "@/content/bibliography-generator.json";
+import page from "@/content/bibliography.json";
 
 export function BibliographyGeneratorPage() {
   const t = uiStringsFor(siteConfig.language);
@@ -22,6 +22,7 @@ export function BibliographyGeneratorPage() {
     <>
       <SiteHeader config={siteConfig as SiteConfig} />
       <main id="main">
+        <article>
         <div className="first">
           <div className="lede-col">
             <h1>{copy.h1}</h1>
@@ -42,8 +43,8 @@ export function BibliographyGeneratorPage() {
                     </tr>
                   </thead>
                   <tbody>
-                    {toolSection.table.rows?.map((row) => (
-                      <tr key={row[0]}>
+                    {toolSection.table.rows?.map((row) => (Array.isArray(row) ? row : row.cells ?? [])).map((row, ri) => (
+                      <tr key={row[0] ?? ri}>
                         {row.map((cell, i) =>
                           i === 0 ? (
                             <th key={i} scope="row">{renderCopy(cell)}</th>
@@ -90,10 +91,10 @@ export function BibliographyGeneratorPage() {
           <section className="page-section faq" id="faq">
             <h2>Questions</h2>
             {copy.faq.map((item) => (
-              <details key={item.question}>
-                <summary>{item.question}</summary>
+              <div className="faq-item" key={item.question}>
+                <h3>{item.question}</h3>
                 <p>{renderCopy(item.answer)}</p>
-              </details>
+              </div>
             ))}
           </section>
         ) : null}
@@ -103,6 +104,7 @@ export function BibliographyGeneratorPage() {
             <a href="#tool">{t.closingAction}</a>
           </p>
         </div>
+              </article>
       </main>
       <SiteFooter config={siteConfig as SiteConfig} />
     </>

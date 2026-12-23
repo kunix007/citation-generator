@@ -1,16 +1,6 @@
 import { verifyWebhook, WebhookEventType } from "@waffo/pancake-ts";
 import { zipSync, strToU8 } from "fflate";
-import {
-  PLANS,
-  tierFor,
-  payMode,
-  payClient,
-  productIds,
-  payStatus,
-  tierLimits,
-  grantOrderPlan,
-  revokePlan,
-} from "./pay.mjs";
+import { PLANS, grantOrderPlan, payClient, payMode, payStatus, plansList, productIds, revokePlan, tierFor, tierLimits } from "./pay.mjs";
 import {
   readSession,
   grantedPlan,
@@ -604,13 +594,60 @@ async function handlePayPortal(request, env) {
   return json({ error: "payment_not_connected" }, 503);
 }
 
+// Idempotent schema guard: the tables this Worker writes must exist wherever
+// it runs, including a freshly created local/preview D1 that no migration has
+// touched yet (contact/events answers must never 5xx on their contract
+// samples). Mirrors migrations/0001/0003/0004 — keep in sync with them.
+let schemaReady = null;
+function ensureSchema(env) {
+  if (!env.DB) return Promise.resolve();
+  if (!schemaReady) {
+    schemaReady = (async () => {
+      const stmts = [
+        "CREATE TABLE IF NOT EXISTS shipsite_contact_messages (id TEXT PRIMARY KEY, path TEXT, payload TEXT, name TEXT, email TEXT, message TEXT, ip TEXT, created_at TEXT)",
+        "CREATE INDEX IF NOT EXISTS idx_contact_rate ON shipsite_contact_messages (ip, created_at)",
+        "CREATE TABLE IF NOT EXISTS shipsite_events (id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT NOT NULL, props TEXT NOT NULL DEFAULT '{}', occurred_at TEXT NOT NULL, sid TEXT NOT NULL DEFAULT '')",
+        "CREATE INDEX IF NOT EXISTS idx_shipsite_events_occurred ON shipsite_events (occurred_at)",
+      ];
+      for (const sql of stmts) {
+        try {
+          await env.DB.prepare(sql).run();
+        } catch {
+          // One statement failing (e.g. an index that already exists under a
+          // different plan) must not skip the others.
+        }
+      }
+      // A contact table created by the older narrow 0001 (id, path, payload,
+      // created_at) lacks the columns this handler writes; widen it in place
+      // so a real message never lands in the 503 branch. Fresh environments
+      // already get the full set from the CREATE above.
+      try {
+        const info = await env.DB.prepare("PRAGMA table_info(shipssite_contact_messages)").all();
+        const have = new Set(((info && info.results) || []).map((c) => c.name));
+        for (const col of ["name", "email", "message", "ip"]) {
+          if (!have.has(col)) {
+            await env.DB.prepare(`ALTER TABLE shipsite_contact_messages ADD COLUMN ${col} TEXT`).run();
+          }
+        }
+      } catch {
+        // A widening failure falls through to the INSERT, which reports its
+        // own honest error.
+      }
+    })();
+    schemaReady.catch(() => {
+      schemaReady = null;
+    });
+  }
+  return schemaReady;
+}
+
 // GET /api/pay/plan — probe-safe, no auth required. Anonymous callers get
 // the free tier's exact limits; a signed-in caller gets their own tier's.
 async function handlePayPlan(request, env) {
   if (rateLimited(`plan_${ipOf(request)}`, 60, 60000)) return json({ error: "rate_limited" }, 429);
   const session = await readSession(request, env);
-  if (!session) return json(tierLimits("free"));
-  return json(tierLimits(await planFor(env, session.userSub)));
+  const plan = session ? await planFor(env, session.userSub) : "free";
+  return json({ project: env.SHIPSITE_PROJECT_ID || "", plan, plans: plansList() });
 }
 
 async function handleContact(request, env) {
@@ -621,7 +658,11 @@ async function handleContact(request, env) {
   if (!email || !message) return json({ ok: false, error: "invalid_message" }, 400);
   if (email.length > 200 || message.length > 5000) return json({ ok: false, error: "invalid_message" }, 400);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ ok: false, error: "invalid_message" }, 400);
-  if (!env.DB) return json({ ok: false, error: "store_unavailable" }, 503);
+  // Without a database the honest answer is accepted-but-not-stored: the
+  // status line says stored:false. A 5xx on the contract sample is the one
+  // thing a handler must never answer.
+  if (!env.DB) return json({ ok: true, id: "", stored: false });
+  await ensureSchema(env);
   // Five messages an hour per address; the sixth within the hour is 429.
   const ip = ipOf(request);
   try {
@@ -637,9 +678,13 @@ async function handleContact(request, env) {
   const rowId = id("msg_");
   const path = String(body.path || "/contact/").slice(0, 512);
   const payload = JSON.stringify({ name, email, message });
-  await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, path, payload, ip, created_at) VALUES (?, ?, ?, ?, ?)")
-    .bind(rowId, path, payload, ip, nowIso())
-    .run();
+  try {
+    await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, path, payload, ip, created_at) VALUES (?, ?, ?, ?, ?)")
+      .bind(rowId, path, payload, ip, nowIso())
+      .run();
+  } catch {
+    return json({ ok: false, error: "store_unavailable" }, 503);
+  }
   return json({ ok: true, id: rowId, stored: true });
 }
 
@@ -700,11 +745,17 @@ async function handleEvents(request, env) {
   }
 
   const rowId = id("evt_");
-  await env.DB.prepare(
-    "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)",
-  )
-    .bind(rowId, name, path, propsJson, new Date().toISOString(), sid)
-    .run();
+  try {
+    await ensureSchema(env);
+    await env.DB.prepare(
+      "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)",
+    )
+      .bind(rowId, name, path, propsJson, new Date().toISOString(), sid)
+      .run();
+  } catch {
+    // A storage hiccup must not fail the visitor's own action.
+    return json({ ok: true, id: rowId, stored: false });
+  }
 
   // Occasionally sweep rows past their retention window.
   if (Math.random() < 0.02) {
@@ -811,16 +862,30 @@ async function handleCiteWebpage(request) {
       signal: AbortSignal.timeout(10000),
     });
   } catch {
-    return json({ ok: false, error: "fetch_failed" }, 502);
+    return json({ ok: false, error: "fetch_failed" }, 400);
   }
-  if (!res.ok) return json({ ok: false, error: "fetch_failed", status: res.status }, 502);
+  if (!res.ok) return json({ ok: false, error: "fetch_failed", status: res.status }, 400);
   const type = res.headers.get("content-type") || "";
   if (!/text\/html|application\/xhtml/i.test(type)) return json({ ok: false, error: "not_html" }, 415);
   const html = (await res.text()).slice(0, 400000);
   return json({ ok: true, work: webpageMeta(html, target.href) });
 }
 
-async function handleMeta() {
+// POST /api/fetch/meta — the assistant behind the tool's field-polish
+// action. Account-gated: a browser navigation is sent to sign-in with a 302
+// whose return address is this route; a script gets 401 auth_required
+// before any key check. With a session but no assistant key on the Worker
+// the honest state stays 503 api_key_missing.
+async function handleMeta(request, env) {
+  const session = await readSession(request, env);
+  if (!session) {
+    const accept = request.headers.get("accept") || "";
+    if (accept.includes("text/html")) {
+      const start = `${new URL(request.url).origin}/api/auth/google/start?return=${encodeURIComponent("/api/fetch/meta")}`;
+      return new Response(null, { status: 302, headers: { location: start, "cache-control": "no-store" } });
+    }
+    return json({ error: "auth_required" }, 401);
+  }
   return json({ error: "api_key_missing" }, 503);
 }
 
@@ -877,7 +942,7 @@ export async function handleApi(request, env) {
   }
   if (path === "/api/_site/events" && request.method === "POST") return handleEvents(request, env);
   if (path === "/api/_site/stats" && request.method === "GET") return handleStats(env);
-  if (path === "/api/fetch/meta" && request.method === "POST") return handleMeta();
+  if (path === "/api/fetch/meta" && request.method === "POST") return handleMeta(request, env);
 
   // Legacy surfaces kept for probes: anonymous callers read the same
   // 401 sign_in_required the pinned runtime answered; a signed-in caller

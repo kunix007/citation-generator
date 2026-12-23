@@ -26,6 +26,7 @@ export function CiteAJournalArticlePage() {
     <>
       <SiteHeader config={siteConfig as SiteConfig} />
       <main id="main">
+        <article>
         <div className="first">
           <div className="lede-col">
             <h1>{copy.h1}</h1>
@@ -83,6 +84,7 @@ export function CiteAJournalArticlePage() {
             <a href="#tool">{t.closingAction}</a>
           </p>
         </div>
+              </article>
       </main>
       <SiteFooter config={siteConfig as SiteConfig} />
     </>

@@ -47,6 +47,7 @@ export function ContactPage() {
     <>
       <SiteHeader config={siteConfig as SiteConfig} />
       <main id="main" className="price-wrap">
+        <article>
         <h1>{copy.h1}</h1>
         {copy.heroText ? <p className="lede">{renderCopy(copy.heroText)}</p> : null}
         {copy.lastUpdated ? (
@@ -124,6 +125,7 @@ export function ContactPage() {
             ))}
           </section>
         ))}
+              </article>
       </main>
       <SiteFooter config={siteConfig as SiteConfig} />
     </>

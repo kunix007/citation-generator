@@ -5,6 +5,7 @@ import { CitationTool } from "@/components/native/CitationTool";
 import { renderSection, type PageSection } from "@/components/native/SectionBlocks";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { renderCopy } from "@/lib/render-copy";
+import { SALES_OPEN } from "@/lib/sales";
 import checkout from "@/content/checkout.json";
 
 type CheckoutCopy = {
@@ -22,8 +23,16 @@ export function CheckoutPage() {
     <>
       <SiteHeader config={siteConfig as SiteConfig} />
       <main id="main" className="price-wrap">
+        <article>
         <h1>{copy.h1}</h1>
         {copy.heroText ? <p>{renderCopy(copy.heroText)}</p> : null}
+        {!SALES_OPEN ? (
+          <p className="coming-note">
+            Checkout is not open yet: Plus is listed as coming soon on the{" "}
+            <a href="/pricing/">pricing page</a>. Every citation tool on the site is free
+            meanwhile, with no account.
+          </p>
+        ) : null}
         {copy.ctas?.length ? (
           <p className="cta-row">
             {copy.ctas.map((cta) => (
@@ -52,6 +61,7 @@ export function CheckoutPage() {
             </ul>
           </section>
         ) : null}
+              </article>
       </main>
       <SiteFooter config={siteConfig as SiteConfig} />
     </>

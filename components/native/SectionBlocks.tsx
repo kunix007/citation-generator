@@ -1,7 +1,14 @@
 import { renderCopy } from "@/lib/render-copy";
 
 export type SectionItem = { title?: string; body?: string };
-export type SectionTable = { head?: string[]; rows?: string[][] };
+export type SectionTableRow = string[] | { cells?: string[] };
+export type SectionTable = {
+  head?: string[];
+  columns?: string[];
+  caption?: string;
+  lastCheckedAt?: string;
+  rows?: SectionTableRow[];
+};
 export type SectionMedia = { src: string; alt: string; caption?: string; credit?: string };
 export type PageSection = {
   id: string;
@@ -15,38 +22,58 @@ export type PageSection = {
   media?: SectionMedia;
 };
 
+function formatDate(iso: string) {
+  const parsed = new Date(`${iso}T00:00:00`);
+  return Number.isNaN(parsed.getTime())
+    ? iso
+    : new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" }).format(parsed);
+}
+
+/** The copy's tables arrive in two shapes: {head, rows: string[][]} and
+ * {caption, columns, rows: [{cells}]}. Both render the same table; a
+ * contract's lastCheckedAt is stated once, beside its table. */
 function renderTable(table: SectionTable) {
+  const head = table.head ?? table.columns;
+  const rows = (table.rows ?? []).map((row) => (Array.isArray(row) ? row : row.cells ?? []));
   return (
-    <div className="ss-scroll">
-      <table className="copy-table">
-        {table.head ? (
-          <thead>
-            <tr>
-              {table.head.map((head) => (
-                <th key={head} scope="col">
-                  {head}
-                </th>
-              ))}
-            </tr>
-          </thead>
-        ) : null}
-        <tbody>
-          {table.rows?.map((row) => (
-            <tr key={row[0]}>
-              {row.map((cell, i) =>
-                i === 0 ? (
-                  <th key={i} scope="row">
-                    {renderCopy(cell)}
+    <>
+      <div className="ss-scroll">
+        <table className="copy-table">
+          {table.caption ? <caption className="table-caption">{table.caption}</caption> : null}
+          {head?.length ? (
+            <thead>
+              <tr>
+                {head.map((cell) => (
+                  <th key={cell} scope="col">
+                    {cell}
                   </th>
-                ) : (
-                  <td key={i}>{renderCopy(cell)}</td>
-                ),
-              )}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+                ))}
+              </tr>
+            </thead>
+          ) : null}
+          <tbody>
+            {rows.map((row, ri) => (
+              <tr key={row[0] ?? ri}>
+                {row.map((cell, i) =>
+                  i === 0 ? (
+                    <th key={i} scope="row">
+                      {renderCopy(cell)}
+                    </th>
+                  ) : (
+                    <td key={i}>{renderCopy(cell)}</td>
+                  ),
+                )}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {table.lastCheckedAt ? (
+        <p className="table-checked">
+          Checked <time dateTime={table.lastCheckedAt}>{formatDate(table.lastCheckedAt)}</time>
+        </p>
+      ) : null}
+    </>
   );
 }
 

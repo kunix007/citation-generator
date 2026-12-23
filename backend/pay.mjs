@@ -170,9 +170,7 @@ export function payStatus(env) {
   return {
     keysBound: mode !== "none",
     mode: mode === "none" ? "setup" : mode,
-    provider: "waffo",
     project: env.SHIPSITE_PROJECT_ID || "",
-    storeId: env.WAFFO_STORE_ID || "",
     products: Object.entries(products)
       .filter(([, productId]) => productId)
       .map(([tier, productId]) => ({ tier, productId })),

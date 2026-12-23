@@ -366,17 +366,42 @@ export async function handleAuthCallback(request, env) {
 
 // GET /api/auth/me — 200 both ways. Signed in: { user: {id, email}, plan };
 // anonymous: { user: null, plan: "free" } (the contract's anonymous sample).
+// Distinguishes "no token at all" (anonymous, 200 with user:null) from "a
+// token was presented but does not verify" (401 auth_required), which
+// readSession folds into the same null. Checks the session cookie and, for
+// script callers, an Authorization: Bearer token.
+export async function readSessionState(request, env) {
+  const token = readCookie(request, SESSION_COOKIE);
+  const bearer = (request.headers.get("authorization") || "").match(/^bearer\s+(.+)$/i);
+  const presented = token || (bearer ? bearer[1].trim() : "");
+  if (!presented) return "anonymous";
+  if (!env.DB) return "invalid";
+  try {
+    const tokenHash = await sha256Hex(presented);
+    const row = await env.DB.prepare(
+      "SELECT id, user_sub, user_email, expires_at FROM shipsite_sessions WHERE token_hash = ? LIMIT 1",
+    )
+      .bind(tokenHash)
+      .first();
+    if (!row || (row.expires_at && row.expires_at <= nowIso())) return "invalid";
+    return { id: row.id, userSub: row.user_sub, userEmail: row.user_email };
+  } catch {
+    return "invalid";
+  }
+}
+
+// GET /api/auth/me — QA's tokenless-refusal rule: the client calls this
+// route only when a session token exists, so a call without one — and a
+// token that no longer verifies — answers 401 auth_required. A verified
+// session answers {signedIn: true, user: {id, email}, plan}.
 export async function handleAuthMe(request, env) {
-  const session = await readSession(request, env);
-  if (!session) return json({ user: null, plan: "free", signedIn: false });
-  const grant = await grantedPlan(env, session.userSub);
+  const state = await readSessionState(request, env);
+  if (state === "anonymous" || state === "invalid") return json({ error: "auth_required" }, 401);
+  const grant = await grantedPlan(env, state.userSub);
   return json({
-    user: { id: session.userSub, email: session.userEmail },
-    plan: grant.plan,
     signedIn: true,
-    subscription: grant.plan !== "free",
-    period: grant.period,
-    activeUntil: grant.activeUntil,
+    user: { id: state.userSub, email: state.userEmail },
+    plan: grant.plan,
   });
 }
 

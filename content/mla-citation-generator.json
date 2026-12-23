@@ -1,6 +1,7 @@
 {
   "title": "MLA Citation Generator — Free MLA 9 Works Cited Tool",
   "description": "Paste a DOI, ISBN or URL and get an MLA 9 works-cited entry in one click — free, no ads, no sign-up, formatted in your browser.",
+  "lastUpdated": "2026-12-23",
   "h1": "MLA Citation Generator — Free MLA 9 Works Cited Tool",
   "heroText": "Paste a DOI, ISBN or URL and get a finished MLA 9 works-cited entry — no sign-up, no ads. The generator below is already set to MLA 9.",
   "ctas": [
@@ -99,7 +100,7 @@
     {
       "id": "in-text",
       "title": "The short form: in-text citations",
-      "body": "The works-cited entry is the long line that ends your paper; the in-text citation is the short (Author page) form that sits inside the sentence — for the entry walked above, (Open Science Collaboration aac4716), or for a printed source, (Kahneman 233). Once your entry is built here, the matching in-text form follows from it directly. Head back up to the [entry builder](/mla-citation-generator/#tool), paste your source, and both forms come out together."
+      "body": "The works-cited entry is the long line that ends your paper; the in-text citation is the short (Author page) form that sits inside the sentence — for the entry walked above, (Open Science Collaboration aac4716), or for a printed source, (Kahneman 233). Once your entry is built here, the matching in-text form follows from it directly. Head back up to the [entry builder](/mla-citation-generator/#tool), paste your source, and both forms come out together. Assembling the whole works-cited list rather than one entry at a time? The [cite generator](/bibliography-generator/) gathers, sorts and de-duplicates the full page in the same free, browser-only flow."
     }
   ],
   "faq": [

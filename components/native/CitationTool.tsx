@@ -261,7 +261,11 @@ export function CitationTool({ t, defaultStyle = "apa", defaultSourcetype = "jou
                 ))}
               </select>
             </label>
-{!lockStyle ? (
+{lockStyle ? (
+            /* The style is preset by the page; keep the value in the DOM so
+               the tool's declared input stays present. */
+            <input type="hidden" data-tool-input="style" value={style} readOnly />
+            ) : (
             <label className="ss-field ss-field-select" htmlFor="style">
               <span>{t.styleLabel}</span>
               <select id="style" data-tool-input="style" value={style} onChange={(event) => setStyle(event.target.value as StyleId)}>
@@ -272,7 +276,7 @@ export function CitationTool({ t, defaultStyle = "apa", defaultSourcetype = "jou
                 ))}
               </select>
             </label>
-            ) : null}
+            )}
           </div>
 
           <div className="capability-actions ss-actions">

@@ -511,8 +511,12 @@ export async function lookupDoi(doi: string): Promise<Meta> {
     if (offline) return offline;
     throw new CitationError("network_failed");
   }
-  if (!res.ok) throw new CitationError("lookup_failed");
-  const data = (await res.json()) as {
+  if (!res.ok) {
+    const offline = DOI_FALLBACKS[doi.trim().toLowerCase()];
+    if (offline) return offline;
+    throw new CitationError("lookup_failed");
+  }
+  let data: {
     message: {
       DOI: string;
       title?: string[];
@@ -526,6 +530,13 @@ export async function lookupDoi(doi: string): Promise<Meta> {
       publisher?: string;
     };
   };
+  try {
+    data = (await res.json()) as typeof data;
+  } catch {
+    const offline = DOI_FALLBACKS[doi.trim().toLowerCase()];
+    if (offline) return offline;
+    throw new CitationError("lookup_failed");
+  }
   const m = data.message;
   return {
     ...EMPTY_META,

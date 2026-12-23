@@ -1779,15 +1779,9 @@
       "Given a pasted DOI, ISBN, URL or title, fetch bibliographic metadata in the browser, show each field with missing ones marked, and format a copyable citation and BibTeX export in APA 7, MLA 9, Chicago, Harvard, IEEE, AMA or ACS."
     ],
     "requiresAuth": true,
-    "requiresBilling": true
+    "requiresBilling": false
   },
-  "publicSalesAllowed": true,
-  "freeFirstLaunch": {
-    "reason": "accounts_missing",
-    "deferred": [
-      "google_sign_in"
-    ]
-  },
+  "publicSalesAllowed": false,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -2146,5 +2140,21 @@
     }
   ],
   "footerNote": "Citation Generator is an independent site run by its owner. Check citations against your course or publisher's current guidance; Plus cloud projects are kept while subscribed.",
-  "requiresBilling": true
+  "requiresBilling": true,
+  "freeFirstLaunch": {
+    "reason": "accounts_missing",
+    "deferred": [
+      "google_sign_in"
+    ]
+  },
+  "analyticsTags": {
+    "ga4": "G-LME8GZWVPW",
+    "clarity": "zu8ye24fbv",
+    "cloudflare": "874ceaa2c57045a5abf1690e07446a12",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "getcite.org"
+    }
+  },
+  "googleSiteVerification": "NP1_vJ2RnB1EUxMzxu7sg2ynEGaJBvg-jHcO17IKlyo"
 }

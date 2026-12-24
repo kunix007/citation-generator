@@ -2,7 +2,8 @@
   "title": "Reference Generator — Paste a Source, See and Fix the Gaps",
   "description": "Turn one source into a paste-ready reference in APA 7, MLA 9, Chicago or Harvard. Missing fields are shown in brackets, you fill them, and the entry re-formats instantly.",
   "h1": "Reference Generator",
-  "lastUpdated": "2026-12-14",
+  "toolHint": "Paste a DOI, ISBN, URL or plain title — the entry builds in your chosen style.",
+  "lastUpdated": "2026-12-24",
   "heroText": "Paste a DOI, ISBN, URL or a plain title and the reference builds in APA 7, MLA 9, Chicago or Harvard — no sign-up, no ads, no per-day limit.",
   "ctas": [
     {
@@ -19,7 +20,7 @@
     {
       "id": "tool",
       "title": "The generator, preset for one reference",
-      "body": "Paste whatever identifier the source gave you — a DOI, an ISBN, a URL, or just its title — and the entry builds in your chosen style. Anything the lookup can't verify isn't guessed quietly: it appears in brackets so you can see exactly what's still missing before you copy."
+      "body": "You drive the site's own engine here: paste whatever identifier the source gave you — a DOI, an ISBN, a URL, or just its title — and the same record builds as a reference, then switch the style in the picker and the matching list entry re-formats in place. Anything the lookup can't verify isn't guessed quietly: it appears in brackets so you can see exactly what's still missing before you copy."
     },
     {
       "id": "live-example",
@@ -81,6 +82,69 @@
           "body": "In APA 7 and Harvard the year sits in parentheses right after the authors; MLA 9 and Chicago move it toward the end. APA 7 and Harvard abbreviate first names to initials, MLA 9 and Chicago spell them out. Titles run in sentence case in APA 7 and Harvard, in title case in MLA 9 and Chicago."
         }
       ]
+    },
+    {
+      "id": "terms",
+      "title": "What reference, citation and bibliography each mean, said once",
+      "body": "The three words get used as if they were the same job, and mixing them up is where wrong entries start. A citation is the short pointer inside your sentence — (Jumper et al., 2021) — that says where a claim came from. A reference is the full entry that pointer leads to: authors, year, title, journal, page numbers, DOI. A bibliography is the whole list, which some briefs widen to include sources you read but never cited. The one an auto reference generator builds is the middle one — the full entry — because the citation and the list heading follow from it.",
+      "table": {
+        "head": ["Word", "What it names", "Where your marker sees it"],
+        "rows": [
+          ["Citation", "The short in-text pointer to a source", "Inside your sentences, in parentheses"],
+          ["Reference", "One full entry for one source", "One row of your end-of-document list"],
+          ["Bibliography", "The whole list, sometimes widened to works you only consulted", "The page after your last paragraph"]
+        ]
+      }
+    },
+    {
+      "id": "four-styles-list-entry",
+      "title": "The same record's list entry in all four styles",
+      "body": "Here is the AlphaFold record from the example above — the same source, its issue number filled in — written as a reference in each of the four styles. Find your style's row and check your own entry against it. To make a reference for your next source in any of them, paste it into the [generator](/reference-generator/#tool) and switch the style in the picker; the matching list entry re-formats in place.",
+      "table": {
+        "head": ["Style", "Reference list entry"],
+        "rows": [
+          ["APA 7", "Jumper, J., Evans, R., Pritzel, A., Green, T., Figurnov, M., Ronneberger, O., Tunyasuvunakool, K., Bates, R., Žídek, A., Potapenko, A., Bridgland, A., Meyer, C., Kohl, S. A. A., Ballard, A. J., Cowie, A., Romera-Paredes, B., Nikolov, S., Jain, R., Adler, J., … Hassabis, D. (2021). Highly accurate protein structure prediction with AlphaFold. *Nature, 596*(7873), 583–589. https://doi.org/10.1038/s41586-021-03819-2"],
+          ["MLA 9", "Jumper, John, et al. \"Highly Accurate Protein Structure Prediction with AlphaFold.\" *Nature*, vol. 596, no. 7873, 2021, pp. 583–589. https://doi.org/10.1038/s41586-021-03819-2."],
+          ["Chicago", "Jumper, John, Richard Evans, Alexander Pritzel, et al. \"Highly Accurate Protein Structure Prediction with AlphaFold.\" *Nature* 596 (2021): 583–589. https://doi.org/10.1038/s41586-021-03819-2."],
+          ["Harvard", "Jumper, J., Evans, R., Pritzel, A., et al. (2021) 'Highly accurate protein structure prediction with AlphaFold', *Nature*, 596(7873), pp. 583–589. doi: 10.1038/s41586-021-03819-2."]
+        ]
+      }
+    },
+    {
+      "id": "list-titles",
+      "title": "What the list is headed: References / Works Cited / Bibliography / Reference list",
+      "body": "The heading above the entries is set by the style, not by taste — a wrong heading reads as a wrong style even when every entry is right. Put it bold, capitalised exactly this way, alone on its line:",
+      "table": {
+        "head": ["Style", "The list is headed"],
+        "rows": [
+          ["APA 7", "References"],
+          ["MLA 9", "Works Cited"],
+          ["Chicago (notes–bibliography)", "Bibliography"],
+          ["Chicago (author–date)", "References"],
+          ["Harvard", "Reference list"]
+        ]
+      }
+    },
+    {
+      "id": "order-indent",
+      "title": "Last checks for list order and hanging indent",
+      "body": "Two mechanical details decide whether the list reads as finished, and both take seconds:",
+      "items": [
+        { "title": "Sort by first author's surname", "body": "APA 7, MLA 9, Chicago and Harvard all alphabetise the list by the first author's surname; several works by the same author run oldest to newest." },
+        { "title": "Keep the hanging indent", "body": "First line flush left, every following line indented 1.27 cm — the format the [reference builder](/reference-generator/#tool) returns, so a paste into your list inherits it." },
+        { "title": "One entry per source", "body": "The same DOI pasted twice is one duplicate; the entry the marker finds twice is the mistake they note first." }
+      ],
+      "layout": "points"
+    },
+    {
+      "id": "handover",
+      "title": "From one entry to a whole list: hand over to the full-page tool",
+      "body": "This page makes one reference at a time — the right job when a list is mostly done and one source is holding it up. When the list starts empty, the site's [reference list generator](/bibliography-generator/) takes every DOI, ISBN, URL and title at once and hands back one sorted, deduplicated page. Until then, this generator covers the single awkward source: paste it, watch the brackets close as you fill the fields, and [copy the finished entry](/reference-generator/#tool)."
+    },
+    {
+      "id": "numbered-entries",
+      "title": "Question: should list entries be numbered?",
+      "body": "No — not in any of the four styles this site speaks. APA 7, MLA 9, Chicago and Harvard reference lists are alphabetical with a hanging indent and no numbers, because the reader finds a source by its author, not by its position. Numbered lists belong to the numeric styles — Vancouver, IEEE — where the list runs in citation order instead. If your draft shows numbers, they are Word's automatic list formatting rather than the style: remove them before you submit."
     },
     {
       "id": "next-entry",

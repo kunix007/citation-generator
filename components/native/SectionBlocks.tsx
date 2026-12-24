@@ -96,8 +96,8 @@ export function renderSection(section: PageSection) {
                 <strong>{item.title}</strong>
                 {(item.body ?? "")
                   .split("\n\n")
-                  .map((para) => (
-                    <p key={para.slice(0, 48)}>{renderCopy(para)}</p>
+                  .map((para, i) => (
+                    <p key={i}>{renderCopy(para)}</p>
                   ))}
               </li>
             ))}

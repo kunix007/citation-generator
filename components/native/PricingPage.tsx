@@ -118,8 +118,8 @@ export function PricingPage() {
                 {(info?.body ?? "")
                   .split("\n\n")
                   .filter(Boolean)
-                  .map((para) => (
-                    <p key={para.slice(0, 48)}>{renderCopy(para)}</p>
+                  .map((para, i) => (
+                    <p key={i}>{renderCopy(para)}</p>
                   ))}
               </div>
               {id === "free" ? (
@@ -201,7 +201,7 @@ export function PricingPage() {
                 {section.body ? <p>{renderCopy(section.body)}</p> : null}
                 <div className="faq">
                   {(copy.faq ?? []).map((item) => (
-                    <details key={item.question}>
+                    <details key={item.question} open>
                       <summary>{item.question}</summary>
                       <p>{renderCopy(item.answer)}</p>
                     </details>

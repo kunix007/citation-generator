@@ -24,7 +24,7 @@
         { "title": "One paste fills the entry", "body": "Paste a URL, DOI, ISBN or title and the entry fills in with the rules below." },
         { "title": "Where the style shows", "body": "The place of publication goes before the publisher, an edition is marked '2nd edn.', and, on web sources, 'Available at:' is followed by the access date." },
         { "title": "Nothing guessed, nothing uploaded", "body": "Fields the lookup can't verify stay visibly empty, and nothing leaves your browser." },
-        { "title": "Preset, not retyped", "body": "This Harvard referencing generator is the site's one citation engine preset to those rules, so every punctuation choice in the examples below is already applied for you." }
+        { "title": "Preset, not retyped", "body": "This Harvard referencing generator is the site's one citation engine preset to those rules, so every punctuation choice in the examples below is already applied for you. In other words, this page is the site's [citation maker](/) preset to Harvard." }
       ]
     },
     {

@@ -38,6 +38,10 @@ export function SiteHeader({
           );
         })}
       </nav>
+      {/* Free-first launch: no sign-in control of any kind while the site is
+      free to use without an account (the platform floor free_first_entry_points).
+      The auth surface stays wired in the Worker, so the header's account area
+      returns here the moment sign-in is connected. */}
       <button type="button" className="menu-btn" aria-expanded={open} aria-controls="phone-nav" onClick={() => setOpen((v) => !v)}>
         {open ? uiStringsFor(config.language).menuClose : uiStringsFor(config.language).menuOpen}
       </button>

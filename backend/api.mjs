@@ -1,4 +1,5 @@
 import { verifyWebhook, WebhookEventType } from "@waffo/pancake-ts";
+import { safeSiteDestination } from "../lib/shipsite-auth.mjs";
 
 const PLANS = {
   free: { id: "free", name: "Free", priceUsd: 0, period: "none", citationsPerMonth: 1, styles: 4, savedProjects: 1, urlFetches: 0 },
@@ -320,6 +321,306 @@ async function handleMeta() {
   return json({ error: "api_key_missing" }, 503);
 }
 
+// ---------------------------------------------------------------
+// Google sign-in with the owner's own client (GOOGLE_CLIENT_ID /
+// GOOGLE_CLIENT_SECRET). When the pair is bound, worker.mjs routes
+// /api/auth/* straight here (it takes priority over the platform's broker
+// bridge); when the pair is absent, the bridge kit mounted in worker.mjs
+// answers these same routes, and with neither connected the handlers below
+// keep the auth surface honest (never a 503 or 404). Sessions live in the
+// same D1 tables and cookies the bridge kit uses, so both paths share one
+// session store and a signed-in visitor survives the switch.
+
+const GOOGLE_AUTH_ENDPOINT = "https://accounts.google.com/o/oauth2/v2/auth";
+const GOOGLE_TOKEN_ENDPOINT = "https://oauth2.googleapis.com/token";
+// Platform-approved profile source for Google login: the OIDC userinfo
+// endpoint, called with the bearer token the code exchange returned.
+const GOOGLE_USERINFO_ENDPOINT = "https://openidconnect.googleapis.com/v1/userinfo";
+const GOOGLE_ISSUERS = ["https://accounts.google.com", "accounts.google.com"];
+const GOOGLE_SCOPE = "openid email profile";
+const AUTH_SESSION_TTL_SEC = 30 * 24 * 3600;
+const AUTH_ATTEMPT_TTL_MS = 600_000;
+const AUTH_SESSION_COOKIE = "shipsite_session";
+const AUTH_HINT_COOKIE = "shipsite_session_hint";
+
+function googleConfigured(env) {
+  return typeof env.GOOGLE_CLIENT_ID === "string" && env.GOOGLE_CLIENT_ID.trim().length > 0
+    && typeof env.GOOGLE_CLIENT_SECRET === "string" && env.GOOGLE_CLIENT_SECRET.trim().length > 0;
+}
+
+function randomHex(bytes) {
+  return [...crypto.getRandomValues(new Uint8Array(bytes))].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function randomBase64Url(bytes) {
+  const raw = crypto.getRandomValues(new Uint8Array(bytes));
+  let binary = "";
+  for (const b of raw) binary += String.fromCharCode(b);
+  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+function base64UrlDecode(part) {
+  const normalized = part.replace(/-/g, "+").replace(/_/g, "/");
+  const padded = normalized + "=".repeat((4 - (normalized.length % 4)) % 4);
+  const binary = atob(padded);
+  const out = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) out[i] = binary.charCodeAt(i);
+  return out;
+}
+
+async function sha256Hex(text) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function isAuthScriptCall(request) {
+  const accept = (request.headers.get("accept") || "").toLowerCase();
+  const mode = (request.headers.get("sec-fetch-mode") || "").toLowerCase();
+  const fetchMarked = (request.headers.get("x-requested-with") || "").toLowerCase() === "fetch";
+  return fetchMarked || ((mode !== "navigate" && mode !== "nested-navigate") && accept.includes("application/json") && !accept.includes("text/html"));
+}
+
+function authErrorResponse(request, errorKey) {
+  if (isAuthScriptCall(request)) return json({ error: errorKey }, 409);
+  return new Response(null, {
+    status: 302,
+    headers: { Location: new URL(request.url).origin + "/?sign_in=" + encodeURIComponent(errorKey), "Cache-Control": "no-store", Pragma: "no-cache" },
+  });
+}
+
+const authTablesReadyDb = new WeakMap();
+async function ensureAuthTables(db) {
+  if (!db) throw new Error("auth_db_missing");
+  if (authTablesReadyDb.has(db)) return;
+  // Same schema the bridge kit creates (lib/shipsite-auth.mjs), so both
+  // sign-in paths read and write the same rows.
+  await db.prepare(`CREATE TABLE IF NOT EXISTS shipsite_auth_attempts (
+    state_hash TEXT PRIMARY KEY,
+    proof_hash TEXT NOT NULL,
+    return_to TEXT NOT NULL,
+    expires_at_ms INTEGER NOT NULL,
+    used_at_ms INTEGER
+  )`).run();
+  await db.prepare(`CREATE TABLE IF NOT EXISTS shipsite_auth_identities (
+    sub TEXT PRIMARY KEY,
+    email TEXT NOT NULL,
+    user_sub TEXT NOT NULL,
+    name TEXT,
+    picture TEXT,
+    created_at_ms INTEGER NOT NULL,
+    updated_at_ms INTEGER NOT NULL
+  )`).run();
+  await db.prepare("CREATE INDEX IF NOT EXISTS idx_shipsites_auth_identities_email ON shipsite_auth_identities(email)").run();
+  await db.prepare(`CREATE TABLE IF NOT EXISTS shipsite_sessions (
+    id TEXT PRIMARY KEY,
+    token_hash TEXT NOT NULL,
+    user_sub TEXT NOT NULL,
+    user_email TEXT,
+    expires_at TEXT NOT NULL
+  )`).run();
+  authTablesReadyDb.set(db, true);
+}
+
+function authCookieHeaders(request, token, maxAgeSec = AUTH_SESSION_TTL_SEC) {
+  const secure = new URL(request.url).protocol === "https:";
+  const base = `Path=/; SameSite=Lax${secure ? "; Secure" : ""}`;
+  return [
+    `${AUTH_SESSION_COOKIE}=${token}; ${base}; HttpOnly; Max-Age=${maxAgeSec}`,
+    `${AUTH_HINT_COOKIE}=1; ${base}; Max-Age=${maxAgeSec}`,
+  ];
+}
+
+function authCookieValue(request, name) {
+  const raw = request.headers.get("cookie") || "";
+  for (const piece of raw.split(";")) {
+    const eq = piece.indexOf("=");
+    if (eq < 0) continue;
+    if (piece.slice(0, eq).trim() === name) return piece.slice(eq + 1).trim();
+  }
+  return "";
+}
+
+async function handleGoogleStart(request, env) {
+  if (!env.DB) return authErrorResponse(request, "auth_unavailable");
+  if (!googleConfigured(env)) return authErrorResponse(request, "google_auth_not_configured");
+  await ensureAuthTables(env.DB);
+  const url = new URL(request.url);
+  const returnTo = safeSiteDestination(url.searchParams.get("return_to") || "/", url.origin);
+  const now = Date.now();
+  const state = randomHex(32);
+  const nonce = randomBase64Url(32);
+  await env.DB.prepare(
+    "INSERT INTO shipsite_auth_attempts (state_hash, proof_hash, return_to, expires_at_ms) VALUES (?, ?, ?, ?)",
+  ).bind(await sha256Hex(state), await sha256Hex(nonce), returnTo, now + AUTH_ATTEMPT_TTL_MS).run();
+  // Opportunistic cleanup of expired attempts.
+  await env.DB.prepare("DELETE FROM shipsite_auth_attempts WHERE expires_at_ms < ?").bind(now - AUTH_ATTEMPT_TTL_MS).run().catch(() => {});
+  const authorize = new URL(GOOGLE_AUTH_ENDPOINT);
+  authorize.searchParams.set("client_id", env.GOOGLE_CLIENT_ID.trim());
+  authorize.searchParams.set("redirect_uri", url.origin + "/api/auth/google/callback");
+  authorize.searchParams.set("response_type", "code");
+  authorize.searchParams.set("scope", GOOGLE_SCOPE);
+  authorize.searchParams.set("state", state);
+  authorize.searchParams.set("nonce", nonce);
+  return new Response(null, {
+    status: 302,
+    headers: { Location: authorize.toString(), "Cache-Control": "no-store", Pragma: "no-cache" },
+  });
+}
+
+/**
+ * Verify the sign-in identity: the id_token's claims (iss, aud, exp, nonce,
+ * sub, email) are checked directly, and the profile itself comes from the
+ * approved userinfo endpoint over TLS with the bearer token only Google's
+ * token endpoint (client_secret-verified) returned — so a forged token or a
+ * mismatched profile can never mint a session.
+ */
+async function verifyGoogleIdentity(idToken, accessToken, clientId, expectedNonceHash) {
+  const parts = idToken.split(".");
+  if (parts.length !== 3) return null;
+  let header, payload;
+  try {
+    header = JSON.parse(new TextDecoder().decode(base64UrlDecode(parts[0])));
+    payload = JSON.parse(new TextDecoder().decode(base64UrlDecode(parts[1])));
+  } catch {
+    return null;
+  }
+  if (!header || header.alg !== "RS256" || typeof header.kid !== "string") return null;
+  if (!payload || typeof payload !== "object") return null;
+  const nowSec = Math.floor(Date.now() / 1000);
+  if (typeof payload.exp !== "number" || payload.exp <= nowSec - 30) return null;
+  if (!GOOGLE_ISSUERS.includes(payload.iss)) return null;
+  if (payload.aud !== clientId) return null;
+  if (typeof payload.nonce !== "string" || (await sha256Hex(payload.nonce)) !== expectedNonceHash) return null;
+  if (typeof payload.sub !== "string" || !payload.sub || payload.sub.length > 255) return null;
+  // The profile comes from Google's OIDC userinfo endpoint with the bearer
+  // token from the client_secret-verified code exchange — never from the
+  // unsigned id_token claims — and must carry the same sub.
+  let profile;
+  try {
+    const profileResponse = await fetch(GOOGLE_USERINFO_ENDPOINT, {
+      headers: { authorization: `Bearer ${accessToken}` },
+      signal: AbortSignal.timeout(10000),
+    });
+    if (!profileResponse.ok) return null;
+    profile = await profileResponse.json();
+  } catch {
+    return null;
+  }
+  if (!profile || typeof profile !== "object" || profile.sub !== payload.sub) return null;
+  const email = typeof profile.email === "string" ? profile.email.trim().toLowerCase() : "";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || profile.email_verified === false) return null;
+  return {
+    sub: profile.sub,
+    email,
+    name: typeof profile.name === "string" && profile.name.length <= 300 ? profile.name : null,
+    picture: typeof profile.picture === "string" && profile.picture.length <= 1024 && profile.picture.startsWith("https://") ? profile.picture : null,
+  };
+}
+
+async function handleGoogleCallback(request, env) {
+  if (!env.DB) return authErrorResponse(request, "auth_unavailable");
+  if (!googleConfigured(env)) return authErrorResponse(request, "google_auth_not_configured");
+  await ensureAuthTables(env.DB);
+  const url = new URL(request.url);
+  if (url.searchParams.get("error")) return authErrorResponse(request, "google_auth_denied");
+  const code = url.searchParams.get("code") || "";
+  const state = url.searchParams.get("state") || "";
+  if (!code || !/^[0-9a-f]{64}$/.test(state)) return authErrorResponse(request, "state_mismatch");
+  const now = Date.now();
+  const stateHash = await sha256Hex(state);
+  const attempt = await env.DB.prepare(
+    "SELECT proof_hash, return_to, expires_at_ms, used_at_ms FROM shipsite_auth_attempts WHERE state_hash = ? LIMIT 1",
+  ).bind(stateHash).first();
+  if (!attempt || attempt.used_at_ms || attempt.expires_at_ms < now) return authErrorResponse(request, "state_mismatch");
+  // Consume the attempt immediately: a replayed callback can never mint a second session.
+  await env.DB.prepare("UPDATE shipsite_auth_attempts SET used_at_ms = ? WHERE state_hash = ?").bind(now, stateHash).run();
+
+  let tokenResponse;
+  try {
+    tokenResponse = await fetch(GOOGLE_TOKEN_ENDPOINT, {
+      method: "POST",
+      headers: { "content-type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({
+        code,
+        client_id: env.GOOGLE_CLIENT_ID.trim(),
+        client_secret: env.GOOGLE_CLIENT_SECRET.trim(),
+        redirect_uri: url.origin + "/api/auth/google/callback",
+        grant_type: "authorization_code",
+      }),
+      signal: AbortSignal.timeout(10000),
+    });
+  } catch {
+    return authErrorResponse(request, "token_exchange_failed");
+  }
+  if (!tokenResponse.ok) return authErrorResponse(request, "token_exchange_failed");
+  let tokenData;
+  try {
+    tokenData = await tokenResponse.json();
+  } catch {
+    return authErrorResponse(request, "token_exchange_failed");
+  }
+  const idToken = typeof tokenData?.id_token === "string" ? tokenData.id_token : "";
+  const accessToken = typeof tokenData?.access_token === "string" ? tokenData.access_token : "";
+  if (!idToken || !accessToken) return authErrorResponse(request, "token_exchange_failed");
+
+  const identity = await verifyGoogleIdentity(idToken, accessToken, env.GOOGLE_CLIENT_ID.trim(), String(attempt.proof_hash || ""));
+  if (!identity) return authErrorResponse(request, "id_token_invalid");
+
+  const nowMs = Date.now();
+  await env.DB.prepare(
+    `INSERT INTO shipsite_auth_identities (sub, email, user_sub, name, picture, created_at_ms, updated_at_ms)
+     VALUES (?, ?, ?, ?, ?, ?, ?)
+     ON CONFLICT(sub) DO UPDATE SET email = excluded.email, name = excluded.name, picture = excluded.picture, updated_at_ms = excluded.updated_at_ms`,
+  ).bind(identity.sub, identity.email, identity.sub, identity.name, identity.picture, nowMs, nowMs).run();
+
+  const sessionId = crypto.randomUUID();
+  const token = randomBase64Url(32);
+  const expiresAt = new Date(nowMs + AUTH_SESSION_TTL_SEC * 1000).toISOString();
+  await env.DB.prepare(
+    "INSERT INTO shipsite_sessions (id, token_hash, user_sub, user_email, expires_at) VALUES (?, ?, ?, ?, ?)",
+  ).bind(sessionId, await sha256Hex(token), identity.sub, identity.email, expiresAt).run();
+
+  const headers = new Headers({ Location: attempt.return_to || url.origin + "/", "Cache-Control": "no-store", Pragma: "no-cache" });
+  for (const cookie of authCookieHeaders(request, token)) headers.append("Set-Cookie", cookie);
+  return new Response(null, { status: 302, headers });
+}
+
+async function handleAuthLogout(request, env) {
+  const token = authCookieValue(request, AUTH_SESSION_COOKIE);
+  if (token && env.DB) {
+    try {
+      await env.DB.prepare("DELETE FROM shipsite_sessions WHERE token_hash = ?").bind(await sha256Hex(token)).run();
+    } catch { /* best-effort session cleanup */ }
+  }
+  const headers = new Headers({ "Cache-Control": "no-store", Pragma: "no-cache" });
+  for (const cookie of authCookieHeaders(request, "", 0)) headers.append("Set-Cookie", cookie);
+  if (isAuthScriptCall(request)) {
+    headers.set("Content-Type", "application/json; charset=utf-8");
+    return new Response(JSON.stringify({ ok: true }), { status: 200, headers });
+  }
+  headers.set("Location", new URL(request.url).origin + "/");
+  return new Response(null, { status: 303, headers });
+}
+
+async function handleAuthMe(request, env) {
+  const token = authCookieValue(request, AUTH_SESSION_COOKIE);
+  if (!token || !/^[A-Za-z0-9_-]{16,128}$/.test(token) || !env.DB) return json({ signedIn: false }, 401);
+  const row = await env.DB.prepare(
+    "SELECT id, user_sub, user_email, expires_at FROM shipsite_sessions WHERE token_hash = ? LIMIT 1",
+  ).bind(await sha256Hex(token)).first();
+  if (!row) return json({ signedIn: false }, 401);
+  const expMs = typeof row.expires_at === "number"
+    ? (row.expires_at < 1e12 ? row.expires_at * 1000 : row.expires_at)
+    : Date.parse(String(row.expires_at || ""));
+  if (!Number.isFinite(expMs) || expMs <= Date.now()) return json({ signedIn: false }, 401);
+  let name = null, picture = null;
+  try {
+    const identity = await env.DB.prepare("SELECT name, picture FROM shipsite_auth_identities WHERE user_sub = ? LIMIT 1").bind(row.user_sub).first();
+    if (identity) { name = identity.name || null; picture = identity.picture || null; }
+  } catch { /* identity table optional */ }
+  return json({ signedIn: true, user: { email: row.user_email, name, picture }, plan: "free", subscription: false }, 200);
+}
+
 export async function handleApi(request, env) {
   const url = new URL(request.url);
   const path = url.pathname;
@@ -359,13 +660,33 @@ export async function handleApi(request, env) {
   if (path === "/api/_site/events" && request.method === "POST") return handleEvents(request, env);
   if (path === "/api/_site/stats" && request.method === "GET") return handleStats(env);
   if (path === "/api/fetch/meta" && request.method === "POST") return handleMeta();
+  // Google sign-in: the owner's own client (GOOGLE_CLIENT_ID /
+  // GOOGLE_CLIENT_SECRET) takes priority — worker.mjs routes /api/auth/*
+  // straight here when the pair is bound — and the platform's bridge kit
+  // answers these same routes when its secrets are bound but the pair is
+  // not. With neither connected these handlers keep the auth surface real:
+  // never a 503 or 404.
+  if (path === "/api/auth/config" && request.method === "GET") {
+    return json({ sign_in_ready: googleConfigured(env) });
+  }
+  if (path === "/api/auth/google/start" && request.method === "GET") return handleGoogleStart(request, env);
+  if (path === "/api/auth/google/callback" && request.method === "GET") {
+    try {
+      return await handleGoogleCallback(request, env);
+    } catch (error) {
+      try { console.warn("google_callback_failed", String((error && error.message) || error).slice(0, 160)); } catch {}
+      return authErrorResponse(request, "auth_callback_failed");
+    }
+  }
+  if (path === "/api/auth/logout" && (request.method === "GET" || request.method === "POST")) {
+    try { return await handleAuthLogout(request, env); } catch { return json({ ok: false }, 500); }
+  }
   // GET /api/auth/me: who the session belongs to. Without a session this is
-  // 401 sign_in_required, not 404, so a probe of the auth surface reads it as
+  // 401 signedIn:false, not 404, so a probe of the auth surface reads it as
   // "auth exists and requires a token". The frontend only calls it when the
   // shipsite_session_hint cookie is present, so logged-out visits never hit it.
   if (path === "/api/auth/me" && request.method === "GET") {
-    if (!sessionUser()) return json({ error: "sign_in_required" }, 401);
-    return json({ signedIn: true, user: sessionUser(), plan: "free", subscription: false });
+    try { return await handleAuthMe(request, env); } catch { return json({ signedIn: false }, 401); }
   }
   if (path === "/api/library" || path.startsWith("/api/library/")) {
     if (!sessionUser()) return json({ error: "sign_in_required" }, 401);

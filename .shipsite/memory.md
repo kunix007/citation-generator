@@ -18,7 +18,7 @@ _(none yet)_
 - 2026-12-11 · The refunds trust page lives at /refund/ (the plan's compliance contract path); /refunds and /refunds/ are served by worker.mjs as a 308 alias to /refund/, not as a separate route — do not "add the missing /refunds page" — why: Run 2026-12-11 repair: platform re-check flagged "/refunds/ not in route set"; the page exists at /refund/, all content links point there, and the Worker alias covers the plural visitors reach for (verified 308→200). (from run_85d7d69b-3bd)
 
 ## Open issues
-_(none yet)_
+- 2026-12-25 · Homepage header carries the owner-authorized AccountArea sign-in control (data-shipsite-google-login, disabled "Sign-in coming soon") while the site is free-first; the platform floor free_first_entry_points therefore fai — why: Owner asked (2026-12-25) for Google sign-in on the homepage before the Client Secret could be added; GOOGLE_CLIENT_ID/GOOGLE_CLIENT_SECRET are now bound on both preview and production Workers per check_site_setup, but the floor's condition ("Google sign-in or  (from run_3ba1b17d-949)
 
 ## Lessons
 - 2026-12-18 · Conversion experiments live only in lib/site-config.json "conversion".experiments (read at build by lib/experiments.ts); there is no runtime/KV experiment carrier. Experiment conv-export-offercard-20261217 (entry offer c — why: Run 2026-12 repair was asked to revert that experiment; three turns of evidence (tree grep, git log -S, 53 remote branches, served HTML/JS bundle grep, live browser flow) showed it never landed anywhere — the platform rolled it back before merge. (from run_ec306730-c87)

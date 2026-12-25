@@ -178,6 +178,12 @@ async function retainedStyle(request, response, env, ctx) {
 }
 
 import { handleApi } from "./backend/api.mjs";
+// The platform's Google sign-in bridge (lib/shipsite-auth.mjs, read-only kit):
+// mounted before handleApi so sign-in turns itself on the moment the bridge
+// secrets are bound. Unbound it answers only the platform's inert status
+// probe and returns null, so the site's own /api/auth fallbacks in
+// backend/api.mjs serve config / start / logout / me until then.
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
 
 export default {
   async fetch(request, env, ctx) {
@@ -187,6 +193,22 @@ export default {
     // with the same path and query (301 for GET/HEAD, 308 otherwise).
     const domainRedirect = workersDevRedirect(request, env);
     if (domainRedirect) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: domainRedirect, "Cache-Control": "public, max-age=3600" } });
+    // The owner's own Google client wins over the platform bridge: when
+    // GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET are bound, /api/auth/* goes
+    // straight to backend/api.mjs (direct Google OAuth, same D1 session
+    // store the bridge uses). Otherwise the bridge answers when its secrets
+    // are bound, and with neither connected the site's fallbacks below keep
+    // the auth surface honest.
+    let ownGoogle = false;
+    try {
+      ownGoogle = new URL(request.url).pathname.startsWith("/api/auth/")
+        && typeof env.GOOGLE_CLIENT_ID === "string" && env.GOOGLE_CLIENT_ID.trim().length > 0
+        && typeof env.GOOGLE_CLIENT_SECRET === "string" && env.GOOGLE_CLIENT_SECRET.trim().length > 0;
+    } catch { /* unparsable URL: let the bridge decide as before */ }
+    if (!ownGoogle) {
+      const auth = await handleShipsiteAuth(request, env);
+      if (auth) return auth;
+    }
     const api = await handleApi(request, env);
     if (api) return api;
     // "Refunds" alias: the refunds trust page lives at /refund/ (the path the

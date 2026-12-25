@@ -19,7 +19,7 @@
     {
       "id": "tool",
       "title": "The generator, set to MLA 9",
-      "body": "Paste a DOI, ISBN or URL and the entry fills in MLA 9 form, in this browser tab. The same input box, style switcher and live result that the homepage generator runs, preset here to MLA 9: no sign-up, no ads, no daily limit — and nothing you type leaves the page."
+      "body": "Paste a DOI, ISBN or URL and the entry fills in MLA 9 form, in this browser tab. The same input box, style switcher and live result that the homepage generator runs. This is the site's [citation maker](/) in its MLA 9 setting — the same engine, this style pre-selected. Preset here to MLA 9: no sign-up, no ads, no daily limit — and nothing you type leaves the page."
     },
     {
       "id": "anatomy",

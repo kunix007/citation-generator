@@ -91,7 +91,7 @@
   "faq": [
     {
       "question": "What does a new customer pay for Pro?",
-      "answer": "The first month is $1.99, then $4.99 a month. That first-month price is for a new customer. Yearly Pro is a separate choice on the toggle, not a fifth plan."
+      "answer": "The first-month price for new customers is the one on the Pro card in the comparison above: it covers the first billing period only, then the regular monthly price takes over. Yearly Pro is a separate choice on the toggle, not a fifth plan."
     },
     {
       "question": "How do I cancel?",
@@ -107,7 +107,7 @@
     },
     {
       "question": "What does yearly billing charge?",
-      "answer": "The toggle opens on monthly. On yearly, Pro shows $4.08 a month, billed $49 yearly, and Studio shows $8.25 a month, billed $99 yearly."
+      "answer": "The toggle opens on monthly. Switch it to yearly and the plan cards in the comparison above show each plan's yearly price and the per-month figure it works out to."
     }
   ],
   "schema": {
@@ -169,7 +169,7 @@
             "name": "What does a new customer pay for Pro?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The first month is $1.99, then $4.99 a month. That first-month price is for a new customer. Yearly Pro is a separate choice on the toggle, not a fifth plan."
+              "text": "The first-month price for new customers is the one on the Pro card in the comparison above: it covers the first billing period only, then the regular monthly price takes over. Yearly Pro is a separate choice on the toggle, not a fifth plan."
             }
           },
           {
@@ -201,7 +201,7 @@
             "name": "What does yearly billing charge?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The toggle opens on monthly. On yearly, Pro shows $4.08 a month, billed $49 yearly, and Studio shows $8.25 a month, billed $99 yearly."
+              "text": "The toggle opens on monthly. Switch it to yearly and the plan cards in the comparison above show each plan's yearly price and the per-month figure it works out to."
             }
           }
         ]

@@ -156,6 +156,12 @@ button.quiet {
 }
 .tool-error { color: var(--accent); margin: 0 0 8px; }
 .page-section, .closing, .legal, .price-wrap {
+  /* width, not just max-width: as a grid item with margin: 0 auto the auto
+     margins defeat the grid's stretch, so sections whose content is narrow
+     (a short export note, the FAQ) shrank to fit-content (640px, 369px) and
+     the .cards grid inside them collapsed to two columns. width: 100% of the
+     grid area with the same max-width and margin keeps one centered container. */
+  width: min(100%, var(--container));
   max-width: min(var(--container), 100%);
   margin: 0 auto;
   padding: 28px 20px;
@@ -268,6 +274,13 @@ ul.faq { padding-left: 0; }
   /* Points lists scan in two columns like the steps above them: one bold
      phrase per item, each item half the width, no 37-word wall of text. */
   .points { grid-template-columns: 1fr 1fr; column-gap: 40px; }
+  /* A three- or five-item list leaves its last item alone under two columns;
+     the odd final item spans the row instead of sitting by itself. Its shared
+     75ch reading measure (and the auto margins that centre it) would shrink
+     that spanning item back to 600px and leave it mid-row, so the spanning
+     item alone takes the full row like the .points items beside it do. */
+  .steps li:last-child:nth-child(odd),
+  .points li:last-child:nth-child(odd) { grid-column: 1 / -1; max-width: none; margin-inline: 0; }
 }
 .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 0; }
 /* The primary button hangs into the gutter so its label starts on the shared

@@ -11,6 +11,7 @@ export function HarvardReferencingGeneratorPage() {
   const t = uiStringsFor(siteConfig.language);
   const copy = page as {
     h1: string;
+    heroHint?: string;
     heroText?: string;
     lastUpdated?: string;
     sections: PageSection[];
@@ -28,6 +29,7 @@ export function HarvardReferencingGeneratorPage() {
         <div className="first">
           <div className="lede-col">
             <h1>{copy.h1}</h1>
+            {copy.heroHint ? <p className="tool-note">{renderCopy(copy.heroHint)}</p> : null}
           </div>
           <section id="tool" className="tool-section">
             <CitationTool t={t} defaultStyle="harvard" />

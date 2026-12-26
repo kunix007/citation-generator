@@ -71,7 +71,7 @@ a { color: inherit; }
 .first {
   max-width: min(var(--container), 100%);
   margin: 0 auto;
-  padding: 16px 20px 36px;
+  padding: 16px 20px calc(var(--space-section) * 2);
   display: grid;
   /* minmax(0, 1fr): a wide .copy-table inside .ss-scroll must scroll in its own
      track, not push the shared track (and the whole page) past the viewport. */

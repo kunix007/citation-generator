@@ -2,6 +2,7 @@
   "title": "Harvard Referencing Generator — Free Harvard Tool",
   "description": "Generate Harvard references for books, journal articles and websites free in your browser. In-text citation examples, reference list rules and what differs from APA.",
   "h1": "Harvard Referencing Generator",
+  "heroHint": "Preset to Harvard: paste a DOI, ISBN or title, in your browser.",
   "lastUpdated": "2026-12-14",
   "heroText": "Paste a URL, DOI, ISBN or title and get a finished Harvard reference — no sign-up, no ads, no limit. The generator below is already set to Harvard.",
   "ctas": [
@@ -43,6 +44,33 @@
       }
     },
     {
+      "id": "quick-answer",
+      "title": "Quick answer: a complete Harvard reference for a Nature 2020 paper",
+      "body": "This is the entry this harvard reference generator produces from its own sample — Harris and colleagues' *Nature* 2020 article on NumPy. Press [Try a sample reference](#tool) to fill the same DOI into the tool, edit any field and format again; where a field is variant-dependent, the tool flags it so you can verify it against your own guide.",
+      "table": {
+        "head": ["Source", "Reference list entry", "In-text"],
+        "rows": [
+          ["Journal article (Nature, 2020)", "Harris, C. R. et al. (2020) 'Array programming with NumPy', *Nature*, 585(7825), pp. 357–362. https://doi.org/10.1038/s41586-020-2649-2", "(Harris et al., 2020)"]
+        ]
+      }
+    },
+    {
+      "id": "check-parts",
+      "title": "Part by part: what each piece of that reference does",
+      "table": {
+        "head": ["Part", "In the entry", "Why it is there"],
+        "rows": [
+          ["Harris, C. R. et al.", "Authors come first: surname, then initials. With four or more authors, guides in the Cite Them Right tradition accept the first author plus et al.; some institutions want every name (see the questions below)."],
+          ["(2020)", "The year of publication sits in round brackets straight after the authors — Harvard's author–date signature."],
+          ["'Array programming with NumPy'", "The article title, in single quotation marks, given exactly as the journal published it."],
+          ["*Nature*", "The journal title, in italics and never abbreviated."],
+          ["585(7825)", "The volume, then the issue in round brackets — no 'Vol.' prefix."],
+          ["pp. 357–362", "The full page range of the article, not just the first page."],
+          ["https://doi.org/10.1038/s41586-020-2649-2", "The DOI, closing the entry. Some guides shorten it to 'doi: 10.1038/s41586-020-2649-2' — whichever form you use, use it on every entry."]
+        ]
+      }
+    },
+    {
       "id": "examples",
       "title": "A book, a journal article and a webpage, in Harvard form",
       "body": "Three real entries in Harvard form — a book, a journal article, a webpage — so the style's habits are visible: single quotation marks around an article title, the place of publication before the publisher, and a webpage ending 'Available at:' with the date you read it. Direct quotations add a page number to the in-text citation; copy the shape, not the content. The journal entry is the [reproducibility project's report](https://doi.org/10.1126/science.aac4716), cited exactly as its publisher's record gives it.",
@@ -58,13 +86,25 @@
     {
       "id": "which-harvard",
       "title": "Which Harvard? What to check in your brief",
-      "body": "\"Harvard\" names a family of variants rather than one fixed style — [Cite Them Right](https://www.citethemright.co.uk/), university library guides and department handbooks each adjust punctuation, italics and the order of elements slightly. This tool outputs a standard author–date Harvard form that sits within that family; where a field is variant-dependent, it is flagged so you know what to verify against your own guide before submitting. Before you start, check your assignment brief or institution's guide for the three things its variant decides:",
+      "body": "\"Harvard\" names a family of variants rather than one fixed style — [Cite Them Right](https://www.citethemright.co.uk/), university library guides and department handbooks each adjust punctuation, italics and the order of elements slightly. Before you start, check your assignment brief or institution's guide for the three things its variant decides:",
       "table": {
         "head": ["Check your guide for", "What it decides"],
         "rows": [
           ["Access dates on web sources", "Whether web entries end with '(Accessed: date)'"],
           ["How a DOI is formatted", "The DOI form your entries close with"],
           ["The list heading", "Whether the list is headed 'Reference list' or 'References'"]
+        ]
+      }
+    },
+    {
+      "id": "ai-follow-ups",
+      "title": "Questions AI assistants ask next: a book and a web source in Harvard",
+      "body": "Paste a book's ISBN or a page's address into [the tool](#tool) and the same engine fills the entry. These two sources move the fields a journal article doesn't have: a book gains the place of publication before the publisher, and a web page ends with the 'Available at:' line and the date you read it.",
+      "table": {
+        "head": ["Source", "Reference list entry", "In-text"],
+        "rows": [
+          ["Book", "Harari, Y. N. (2011) *Sapiens: A brief history of humankind.* London: Vintage.", "(Harari, 2011); quoting a page: (Harari, 2011, p. 96)"],
+          ["Webpage with no named author", "'Pollination' (2026) *Wikipedia*. Available at: https://en.wikipedia.org/wiki/Pollination (Accessed: 12 December 2026).", "('Pollination', 2026)"]
         ]
       }
     },
@@ -107,9 +147,42 @@
       ]
     },
     {
+      "id": "self-check",
+      "title": "Common mistakes, self-checked before you submit",
+      "table": {
+        "head": ["Check", "A pass looks like"],
+        "rows": [
+          ["Punctuation between elements", "Commas separate the elements, and an article title sits in single quotation marks — one variant's habits throughout, not a mix of two guides."],
+          ["Web entries", "'Available at:' followed by the full address, then the '(Accessed: date)' your guide asks for; books and DOI-bearing articles carry no access date."],
+          ["Style mixing", "No 'Retrieved from', no APA-style list heading — the list is headed 'Reference list' and every entry follows one guide."],
+          ["Order and shape", "Alphabetical by first author's surname, no duplicate entries for one source, a hanging indent on every entry."]
+        ]
+      }
+    },
+    {
+      "id": "generate-your-own",
+      "title": "Generate your own Harvard reference",
+      "body": "Whether you searched for a harvard style referencing generator, a harvard referencer or simply this harvard reference generator, the job is the same one paste: [open the tool](#tool), drop in a URL, DOI, ISBN or title, and copy the finished author–date entry — free, with no sign-up, entirely in your browser."
+    },
+    {
       "id": "get-started",
       "title": "Build your Harvard reference list from here",
-      "body": "Scroll back to the tool and generate your Harvard reference — paste a URL, DOI, ISBN or title and copy the finished entry. Because this Harvard referencing generator runs entirely in your browser, the list you assemble never leaves this device. When the whole list needs building rather than one entry, the [bibliography generator](/bibliography-generator/) formats, sorts and de-duplicates every Harvard entry at once. Saved libraries that follow you between devices and file exports are part of the paid plans, described on the [pricing](/pricing/) page — everything on this page works free, in your browser, right now. One source at a time, in any of the four styles? The [reference generator](/reference-generator/) formats a single DOI, ISBN, URL or title with its gaps shown in brackets."
+      "body": "Scroll back to the tool and generate your Harvard reference — paste a URL, DOI, ISBN or title and copy the finished entry. Because this Harvard referencing generator runs entirely in your browser, the list you assemble never leaves this device.",
+      "layout": "points",
+      "items": [
+        {
+          "title": "The whole list at once",
+          "body": "When the list needs building rather than one entry, the [bibliography generator](/bibliography-generator/) formats, sorts and de-duplicates every Harvard entry in one pass."
+        },
+        {
+          "title": "Saved libraries and file exports",
+          "body": "A saved library that follows you between devices and file exports are part of the paid plans, described on the [pricing](/pricing/) page — everything on this page works free, in your browser, right now."
+        },
+        {
+          "title": "One source, any style",
+          "body": "One source at a time, in any of the four styles? The [reference generator](/reference-generator/) formats a single DOI, ISBN, URL or title with its gaps shown in brackets."
+        }
+      ]
     }
   ],
   "faq": [

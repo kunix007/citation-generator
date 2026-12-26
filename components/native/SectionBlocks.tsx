@@ -91,16 +91,22 @@ export function renderSection(section: PageSection) {
           </ul>
         ) : (
           <ul className="cards">
-            {section.items.map((item) => (
-              <li key={item.title}>
-                <strong>{item.title}</strong>
-                {(item.body ?? "")
-                  .split("\n\n")
-                  .map((para, i) => (
-                    <p key={i}>{renderCopy(para)}</p>
+            {section.items.map((item) => {
+              const paras = (item.body ?? "").split("\n\n");
+              return (
+                <li key={item.title}>
+                  <strong>{item.title}</strong>
+                  {paras.map((para, i) => (
+                    // First paragraph of a multi-paragraph card is the scan
+                    // lead; the rest sit smaller as supporting detail so a
+                    // stack of cards reads as headline → lead → detail.
+                    <p key={i} className={i === 0 && paras.length > 1 ? "card-lead" : "card-detail"}>
+                      {renderCopy(para)}
+                    </p>
                   ))}
-              </li>
-            ))}
+                </li>
+              );
+            })}
           </ul>
         )
       ) : null}

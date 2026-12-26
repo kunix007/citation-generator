@@ -123,45 +123,6 @@
         }
       },
       {
-        "@type": "Product",
-        "name": "Citation Generator Pro",
-        "description": "Paid plan for URL fetches, saved projects, and file downloads.",
-        "brand": {
-          "@type": "Brand",
-          "name": "Citation Generator"
-        },
-        "offers": [
-          {
-            "@type": "Offer",
-            "name": "Pro monthly",
-            "price": "4.99",
-            "priceCurrency": "USD",
-            "url": "https://site.example/pricing/"
-          },
-          {
-            "@type": "Offer",
-            "name": "Pro yearly",
-            "price": "49",
-            "priceCurrency": "USD",
-            "url": "https://site.example/pricing/"
-          },
-          {
-            "@type": "Offer",
-            "name": "Studio monthly",
-            "price": "9.99",
-            "priceCurrency": "USD",
-            "url": "https://site.example/pricing/"
-          },
-          {
-            "@type": "Offer",
-            "name": "Studio yearly",
-            "price": "99",
-            "priceCurrency": "USD",
-            "url": "https://site.example/pricing/"
-          }
-        ]
-      },
-      {
         "@type": "FAQPage",
         "mainEntity": [
           {

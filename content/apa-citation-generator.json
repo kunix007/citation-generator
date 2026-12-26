@@ -207,15 +207,15 @@
       "items": [
         {
           "title": "What AI drafts well",
-          "body": "The shape of the entry: element order, italics on book titles, sentence case on article titles, the (Author, year) pattern in-text."
+          "body": "The shape of the entry.\n\nElement order, italics on book titles, sentence case on article titles, the (Author, year) pattern in-text."
         },
         {
           "title": "What an AI guess cannot be trusted for",
-          "body": "The facts. A model asked about a real paper can print a plausible author-year pair for a source that says something else — the exact fields APA marks you on."
+          "body": "The facts.\n\nA model asked about a real paper can print a plausible author-year pair for a source that says something else — the exact fields APA marks you on."
         },
         {
           "title": "What the record-based engine does instead",
-          "body": "It matches your paste against library and publisher records, then formats only the fields the record confirms. The APA 7 entry comes from evidence, not prediction."
+          "body": "Evidence, not prediction.\n\nIt matches your paste against library and publisher records, then formats only the fields the record confirms."
         }
       ]
     },

@@ -60,13 +60,13 @@
       "table": {
         "head": ["Part", "In the entry", "Why it is there"],
         "rows": [
-          ["Harris, C. R. et al.", "Authors come first: surname, then initials. With four or more authors, guides in the Cite Them Right tradition accept the first author plus et al.; some institutions want every name (see the questions below)."],
-          ["(2020)", "The year of publication sits in round brackets straight after the authors — Harvard's author–date signature."],
-          ["'Array programming with NumPy'", "The article title, in single quotation marks, given exactly as the journal published it."],
-          ["*Nature*", "The journal title, in italics and never abbreviated."],
-          ["585(7825)", "The volume, then the issue in round brackets — no 'Vol.' prefix."],
-          ["pp. 357–362", "The full page range of the article, not just the first page."],
-          ["https://doi.org/10.1038/s41586-020-2649-2", "The DOI, closing the entry. Some guides shorten it to 'doi: 10.1038/s41586-020-2649-2' — whichever form you use, use it on every entry."]
+          ["Harris, C. R. et al.", "Authors come first: surname, then initials.", "With four or more authors, guides in the Cite Them Right tradition accept the first author plus et al.; some institutions want every name (see the questions below)."],
+          ["(2020)", "The year of publication, in round brackets straight after the authors.", "It is Harvard's author–date signature: the citation in the text points back to this year."],
+          ["'Array programming with NumPy'", "The article title, in single quotation marks, given exactly as the journal published it.", "The quotation marks mark it as the article, not the journal that follows."],
+          ["*Nature*", "The journal title, in italics and never abbreviated.", "It names where the article was published; italics keep it distinct from the article title."],
+          ["585(7825)", "The volume, then the issue in round brackets — no 'Vol.' prefix.", "Volume and issue locate the article within the journal's run."],
+          ["pp. 357–362", "The full page range of the article, not just the first page.", "The range lets a reader find the article in the bound volume."],
+          ["https://doi.org/10.1038/s41586-020-2649-2", "The DOI, closing the entry.", "Some guides shorten it to 'doi: 10.1038/s41586-020-2649-2' — whichever form you use, use it on every entry."]
         ]
       }
     },

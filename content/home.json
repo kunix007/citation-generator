@@ -554,11 +554,6 @@
           "body": "Let your word processor number them: the tool returns the note text, and inserting it as a footnote numbers it automatically."
         }
       ]
-    },
-    {
-      "id": "chicago-back-to-tool",
-      "title": "Back to the tool and format your Chicago 17 entry",
-      "body": "[Choose Chicago at the top of this page](/#tool), paste a DOI, ISBN, or URL, and press Format reference — the Chicago 17 citation and bibliography entry are back on screen in one click, ready to copy."
     }
   ],
   "faq": [

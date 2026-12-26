@@ -5,6 +5,7 @@
   --accent: #b42318;
   --accent-dim: #8a3a34;
   --gold: #c8a15a;
+  --gold-bright: #d4b078;
   --line: #d9d0c0;
   --container: 1120px;
   --space: 1.25rem;
@@ -239,6 +240,10 @@ ul.faq { padding-left: 0; }
 }
 .page-section, .closing, .legal, .price-wrap { padding: var(--space-section) 20px 40px; }
 .cards li strong, .steps li strong, .points li strong { display: block; margin-bottom: 4px; }
+/* Cards scan as headline → lead → detail: the lead line carries the gold
+   accent, the supporting detail sits one step smaller beneath it. */
+.cards li .card-lead { color: var(--gold-bright); font-weight: 600; margin: 0 0 4px; }
+.cards li .card-detail { font-size: 0.9rem; line-height: 1.45; margin: 0; opacity: 0.92; }
 .points { list-style: none; margin: 0; padding: 0; }
 .points li { padding: 10px 0; border-bottom: 1px solid var(--line); }
 .points li:last-child { border-bottom: 0; }

@@ -3,6 +3,7 @@
   "description": "Paste a DOI, ISBN or URL and get an MLA 9 works-cited entry in one click — free, no ads, no sign-up, formatted in your browser.",
   "lastUpdated": "2026-12-23",
   "h1": "MLA Citation Generator — Free MLA 9 Works Cited Tool",
+  "toolHint": "This site's citation engine: paste a DOI, ISBN, URL or title and it fetches the metadata, builds the entry in MLA 9, and marks any field the record could not verify with a square bracket — free to copy, no sign-in, no ads.",
   "heroText": "Paste a DOI, ISBN or URL and get a finished MLA 9 works-cited entry — no sign-up, no ads. The generator below is already set to MLA 9.",
   "ctas": [
     {
@@ -19,12 +20,31 @@
     {
       "id": "tool",
       "title": "The generator, set to MLA 9",
-      "body": "Paste a DOI, ISBN or URL and the entry fills in MLA 9 form, in this browser tab. The same input box, style switcher and live result that the homepage generator runs. This is the site's [citation maker](/) in its MLA 9 setting — the same engine, this style pre-selected. Preset here to MLA 9: no sign-up, no ads, no daily limit — and nothing you type leaves the page."
+      "body": "This MLA 9 citation generator works in one tab: give it a DOI, ISBN or URL and the entry fills in MLA 9 form on the spot — the same input box, style switcher and live result that the homepage generator runs. It is the site's [citation maker](/) with this style pre-selected — an MLA citation maker and an MLA format citation generator are the same engine here: no sign-up, no ads, no daily limit, and nothing you type leaves the page."
+    },
+    {
+      "id": "how-to",
+      "title": "Three steps: paste a DOI, ISBN or URL, fill the gaps, copy",
+      "body": "This MLA format citation generator finishes one entry in a single pass, so the whole job is three steps:",
+      "steps": [
+        {
+          "title": "Paste the DOI, ISBN or URL",
+          "body": "Or type a title. The engine fetches the public record for what you gave it, right in this tab — no upload, no account."
+        },
+        {
+          "title": "Fill the fields the record left out",
+          "body": "A gap stands in the entry as a square bracket — [publisher], [missing title] — so you can see it; type the value into the field and the entry re-formats instantly."
+        },
+        {
+          "title": "Copy the entry",
+          "body": "Copy reference puts the finished works-cited line on your clipboard; the hanging indent is applied in your word processor, since the tool returns plain text."
+        }
+      ]
     },
     {
       "id": "anatomy",
-      "title": "One entry, walked element by element",
-      "body": "MLA 9 builds every works-cited entry from the same nine core elements, in the same order, skipping any that don't apply. Here is a real journal article — the same record the homepage uses — with each element labelled where it lands:",
+      "title": "A real journal entry: the record the engine fetched, checked item by item",
+      "body": "Paste the DOI 10.1126/science.aac4716 and the engine fetches this record on the spot, in this tab. MLA 9 builds the entry from the same nine core elements, in the same order, skipping any that don't apply — here is the fetched record with each element labelled where it lands, so you can check it against the article page:",
       "items": [
         {
           "title": "1. Author",
@@ -59,6 +79,73 @@
           "body": "pp. aac4716, then the DOI — page or article number first, the stable link last."
         }
       ]
+    },
+    {
+      "id": "book",
+      "title": "A real book entry: from ISBN to entry, the edition checked on the copyright page",
+      "body": "Paste ISBN 9780374533557 and this MLA book citation generator fetches Kahneman's *Thinking, Fast and Slow*, then slots each field of the record where MLA 9 wants it:",
+      "table": {
+        "head": [
+          "The record says",
+          "Where it lands in the entry"
+        ],
+        "rows": [
+          [
+            "Kahneman, Daniel",
+            "Kahneman, Daniel. — inverted, surname first, a period, then a comma."
+          ],
+          [
+            "Thinking, Fast and Slow",
+            "*Thinking, Fast and Slow.* — a whole book is its own container, so the title itself carries the italics."
+          ],
+          [
+            "Farrar, Straus and Giroux; 2011",
+            "The publisher last, the year beside it: New York: Farrar, Straus and Giroux, 2011."
+          ],
+          [
+            "Edition",
+            "The copyright page of this printing says *First edition*, so the entry carries no edition element. A copy stamped *2nd ed.* adds it after the title: *Thinking, Fast and Slow*, 2nd ed., — check your own copy's copyright page, not just the record."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "webpage",
+      "title": "A real web page entry: where the author and the date are found",
+      "body": "The MLA website citation generator reads the page's own metadata, but the two fields it most often needs a hand with — the author and the date — are found by looking at the page, not guessing. On a real article, the seed-catalogue piece on *The Back Plot*:",
+      "table": {
+        "head": [
+          "What the entry needs",
+          "Where it is found"
+        ],
+        "rows": [
+          [
+            "Author",
+            "The byline above the article text — Baker, R. — not the site's company name printed in the footer."
+          ],
+          [
+            "Date",
+            "The dateline under the byline: 4 Mar. 2025. Skip the copyright year the site footer prints."
+          ],
+          [
+            "Title of source",
+            "The headline: \"Reading a Seed Catalogue Before Spring.\" — in quotation marks; the site name gets the italics instead."
+          ],
+          [
+            "Container and location",
+            "The site, *The Back Plot*, then the page's own address copied whole from the address bar, minus the https://."
+          ],
+          [
+            "If the page shows no date",
+            "n.d. stands where the date would sit — in the entry, never a guessed year in its place."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "container",
+      "title": "The container in one sentence: why an MLA entry has two parts",
+      "body": "MLA 9 wants first the thing you read — the article, the chapter, the page — and then, in italics, the larger whole that holds it, the journal, the book or the site: that second part is the container, which is why the journal entry above names both the article and *Science*, and why the container carries details of its own — volume, issue, date, address — because it is the part a reader looks up to find the whole, not just your one page."
     },
     {
       "id": "rules",
@@ -99,14 +186,62 @@
     },
     {
       "id": "in-text",
-      "title": "The short form: in-text citations",
-      "body": "The works-cited entry is the long line that ends your paper; the in-text citation is the short (Author page) form that sits inside the sentence — for the entry walked above, (Open Science Collaboration aac4716), or for a printed source, (Kahneman 233). Once your entry is built here, the matching in-text form follows from it directly. Head back up to the [entry builder](/mla-citation-generator/#tool), paste your source, and both forms come out together. Assembling the whole works-cited list rather than one entry at a time? The [cite generator](/bibliography-generator/) gathers, sorts and de-duplicates the full page in the same free, browser-only flow."
+      "title": "In-text citations for the entries above, with page numbers",
+      "body": "The works-cited entry is the long line that ends your paper; the in-text citation is the short (Author page) form that sits inside the sentence — for the entry walked above, (Open Science Collaboration aac4716), or for a printed source, (Kahneman 233). Once your entry is built here, the matching in-text form follows from it directly. Head back up to the [entry builder](/mla-citation-generator/#tool), paste your source, and both forms come out together. Assembling the whole works-cited list rather than one entry at a time? The [cite generator](/bibliography-generator/) gathers, sorts and de-duplicates the full page in the same free, browser-only flow.",
+      "table": {
+        "head": [
+          "The entry above",
+          "The in-text form",
+          "Why"
+        ],
+        "rows": [
+          [
+            "The journal — Open Science Collaboration",
+            "(Open Science Collaboration aac4716)",
+            "The article has no printed pages, so its article number stands where the page would go."
+          ],
+          [
+            "The book — Kahneman",
+            "(Kahneman 233)",
+            "Surname plus the page you are actually quoting — no comma, and no year anywhere in an MLA in-text citation."
+          ],
+          [
+            "The web page — Baker",
+            "(Baker)",
+            "A web page gives no page to cite, so the surname stands alone; the work cited has no page, so none is given."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "checklist",
+      "title": "Check before you copy — and the whole list in one pass",
+      "body": "A free MLA citation generator still hands you the line to eyeball; before an entry goes into your draft, run it against this short list. And when the whole works-cited page is the job rather than one entry at a time, the [bibliography generator](/bibliography-generator/) assembles, sorts and alphabetises the full list in the same free, browser-only flow:",
+      "layout": "points",
+      "items": [
+        {
+          "title": "Names inverted",
+          "body": "Surname first — Kahneman, Daniel — with a comma between the surname and the given name."
+        },
+        {
+          "title": "Container present",
+          "body": "The article carries *Science*, the web page carries *The Back Plot*; a whole book needs no second title."
+        },
+        {
+          "title": "No square brackets left",
+          "body": "Every bracket is a field the record could not verify — fill it, or it prints into your paper exactly as written."
+        },
+        {
+          "title": "Dates in MLA order",
+          "body": "4 Mar. 2025 — day, abbreviated month, year — and no https:// left in a web address."
+        }
+      ]
     }
   ],
   "faq": [
     {
-      "question": "Is it really free?",
-      "answer": "Yes. Entries, the works-cited ordering and the copy-out are free, with no ads and no per-day cap — the page makes money on saved libraries and file exports, not on the formatting itself."
+      "question": "Is this free MLA citation generator really free?",
+      "answer": "Yes. You can use this MLA citation generator free, with no account: entries, the works-cited ordering and the copy-out are all free, with no ads and no per-day cap — the page makes money on saved libraries and file exports, not on the formatting itself."
     },
     {
       "question": "Do I need an account?",

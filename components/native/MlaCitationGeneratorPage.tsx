@@ -11,6 +11,7 @@ export function MlaCitationGeneratorPage() {
   const t = uiStringsFor(siteConfig.language);
   const copy = page as {
     h1: string;
+    toolHint?: string;
     heroText?: string;
     lastUpdated?: string;
     sections: PageSection[];
@@ -28,6 +29,7 @@ export function MlaCitationGeneratorPage() {
         <div className="first">
           <div className="lede-col">
             <h1>{copy.h1}</h1>
+            {copy.toolHint ? <p className="tool-note">{renderCopy(copy.toolHint)}</p> : null}
           </div>
           <section id="tool" className="tool-section">
             <CitationTool t={t} defaultStyle="mla9" />

@@ -50,6 +50,10 @@
           [
             "One entry, four styles",
             "One [reference generator](/reference-generator/) turns one DOI, ISBN, URL or title into a paste-ready reference in the style your list uses."
+          ],
+          [
+            "MLA 9 entries",
+            "[MLA citation generator](/mla-citation-generator/) walks a journal, a book and a web page into MLA 9 form, one paste each."
           ]
         ]
       },
@@ -191,7 +195,7 @@
       "title": "What this page will not do"
     },
     {
-      "body": "The works-cited entry is the long line; the short form sits inside your sentence. The MLA citation generator at the top of this page builds the entry from one paste — it presets APA 7, MLA 9, Chicago and Harvard, and reads the DOI or ISBN record — but the in-text form is yours to write. An MLA in-text citation generator can supply that entry; it cannot write your sentence. In MLA 9 the short form is the surname and the page, no comma and no year: (Sandoval 46).",
+      "body": "The works-cited entry is the long line; the short form sits inside your sentence. The [MLA citation generator](/mla-citation-generator/) at the top of this page builds the entry from one paste — it presets APA 7, MLA 9, Chicago and Harvard, and reads the DOI or ISBN record — but the in-text form is yours to write. An MLA in-text citation generator can supply that entry; it cannot write your sentence. In MLA 9 the short form is the surname and the page, no comma and no year: (Sandoval 46).",
       "id": "mla-in-text",
       "table": {
         "head": [

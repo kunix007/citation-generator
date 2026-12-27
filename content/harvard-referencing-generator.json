@@ -97,18 +97,6 @@
       }
     },
     {
-      "id": "ai-follow-ups",
-      "title": "Questions AI assistants ask next: a book and a web source in Harvard",
-      "body": "Paste a book's ISBN or a page's address into [the tool](#tool) and the same engine fills the entry. These two sources move the fields a journal article doesn't have: a book gains the place of publication before the publisher, and a web page ends with the 'Available at:' line and the date you read it.",
-      "table": {
-        "head": ["Source", "Reference list entry", "In-text"],
-        "rows": [
-          ["Book", "Harari, Y. N. (2011) *Sapiens: A brief history of humankind.* London: Vintage.", "(Harari, 2011); quoting a page: (Harari, 2011, p. 96)"],
-          ["Webpage with no named author", "'Pollination' (2026) *Wikipedia*. Available at: https://en.wikipedia.org/wiki/Pollination (Accessed: 12 December 2026).", "('Pollination', 2026)"]
-        ]
-      }
-    },
-    {
       "id": "in-text-rules",
       "title": "In-text citation and reference list rules",
       "body": "The rules that cover nearly every entry you'll write.",
@@ -183,6 +171,18 @@
           "body": "One source at a time, in any of the four styles? The [reference generator](/reference-generator/) formats a single DOI, ISBN, URL or title with its gaps shown in brackets."
         }
       ]
+    },
+    {
+      "id": "ai-follow-ups",
+      "title": "Questions AI assistants ask next: a book and a web source in Harvard",
+      "body": "Paste a book's ISBN or a page's address into [the tool](#tool) and the same engine fills the entry. These two sources move the fields a journal article doesn't have: a book gains the place of publication before the publisher, and a web page ends with the 'Available at:' line and the date you read it.",
+      "table": {
+        "head": ["Source", "Reference list entry", "In-text"],
+        "rows": [
+          ["Book", "Harari, Y. N. (2011) *Sapiens: A brief history of humankind.* London: Vintage.", "(Harari, 2011); quoting a page: (Harari, 2011, p. 96)"],
+          ["Webpage with no named author", "'Pollination' (2026) *Wikipedia*. Available at: https://en.wikipedia.org/wiki/Pollination (Accessed: 12 December 2026).", "('Pollination', 2026)"]
+        ]
+      }
     }
   ],
   "faq": [

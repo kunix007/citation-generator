@@ -535,29 +535,16 @@
     {
       "id": "chicago-mistakes",
       "title": "Common Chicago mistakes, answered",
-      "layout": "points",
-      "items": [
-        {
-          "title": "The name order mixed up",
-          "body": "The note runs first names first — Daniel Kahneman — while the bibliography inverts it: Kahneman, Daniel. The one slip markers catch first."
-        },
-        {
-          "title": "The page range dragged into the note",
-          "body": "A note cites the page you are on: 244. The bibliography carries the full range: 59–68."
-        },
-        {
-          "title": "An access date added to a DOI",
-          "body": "A DOI is a permanent address; Chicago 17 wants an access date only when a source has no DOI and no fixed publication date."
-        },
-        {
-          "title": "The journal’s italics lost",
-          "body": "The journal title takes the italics and carries the volume; the article title takes quotation marks and sits before it."
-        },
-        {
-          "title": "Footnote numbers typed by hand",
-          "body": "Let your word processor number them: the tool returns the note text, and inserting it as a footnote numbers it automatically."
-        }
-      ]
+      "table": {
+        "head": ["The slip", "The fix"],
+        "rows": [
+          ["The name order mixed up", "The note runs first names first — Daniel Kahneman — while the bibliography inverts it: Kahneman, Daniel. The one slip markers catch first."],
+          ["The page range dragged into the note", "A note cites the page you are on: 244. The bibliography carries the full range: 59–68."],
+          ["An access date added to a DOI", "A DOI is a permanent address; Chicago 17 wants an access date only when a source has no DOI and no fixed publication date."],
+          ["The journal’s italics lost", "The journal title takes the italics and carries the volume; the article title takes quotation marks and sits before it."],
+          ["Footnote numbers typed by hand", "Let your word processor number them: the tool returns the note text, and inserting it as a footnote numbers it automatically."]
+        ]
+      }
     }
   ],
   "faq": [

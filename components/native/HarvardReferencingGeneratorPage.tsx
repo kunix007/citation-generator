@@ -9,6 +9,35 @@ import page from "@/content/harvard-referencing-generator.json";
 
 export function HarvardReferencingGeneratorPage() {
   const t = uiStringsFor(siteConfig.language);
+  // Scan structure for the tool's point list: each item reads as
+  // title → gold lead → supporting detail. The split is presentational only
+  // (first sentence, skipping periods inside quotes and [link](target)
+  // targets) — the frozen copy itself is never reworded.
+  const splitLead = (body: string): { lead: string; rest?: string } => {
+    let link = false;
+    let paren = false;
+    for (let i = 0; i < body.length - 1; i += 1) {
+      const ch = body[i];
+      if (ch === "[" && body.slice(i).match(/^\[[^\]]*\]\(/)) link = true;
+      if (ch === "(") paren = true;
+      if (ch === ")") paren = false;
+      if (ch === "]" && link) {
+        link = false;
+        // skip the markdown target "(...)" right after the link text
+        const target = body.slice(i + 1).match(/^\([^)]*\)/);
+        if (target) i += target[0].length;
+        continue;
+      }
+      if (link || paren) continue;
+      if (ch === "." && body[i + 1] === " ") {
+        // not a sentence end when it closes a quoted abbreviation ('2nd edn.',)
+        if (body.slice(i + 2).match(/^'[),.:;]/)) continue;
+        return { lead: body.slice(0, i + 1), rest: body.slice(i + 2) };
+      }
+    }
+    return { lead: body };
+  };
+
   const copy = page as {
     h1: string;
     heroHint?: string;
@@ -37,13 +66,17 @@ export function HarvardReferencingGeneratorPage() {
             {toolSection?.title ? <h2 className="tool-after-title">{toolSection.title}</h2> : null}
             {toolSection?.body ? <p className="tool-note">{renderCopy(toolSection.body)}</p> : null}
             {toolSection?.items?.length ? (
-              <ul className="points">
-                {toolSection.items.map((item) => (
-                  <li key={item.title}>
-                    <strong>{item.title}</strong>
-                    <span>{renderCopy(item.body || "")}</span>
-                  </li>
-                ))}
+              <ul className="cards">
+                {toolSection.items.map((item) => {
+                  const { lead, rest } = splitLead(item.body || "");
+                  return (
+                    <li key={item.title}>
+                      <strong>{item.title}</strong>
+                      {lead ? <p className="card-lead">{renderCopy(lead)}</p> : null}
+                      {rest ? <p className="card-detail">{renderCopy(rest)}</p> : null}
+                    </li>
+                  );
+                })}
               </ul>
             ) : null}
           </section>

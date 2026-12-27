@@ -166,7 +166,7 @@
         },
         {
           "title": "What counts as a container",
-          "body": "For a journal article it's the journal; for a web page it's the site; for a book chapter it's the book, with the chapter title as the source. A whole book is its own container — no second title needed."
+          "body": "For a journal article it's the journal; for a web page it's the site; for a book chapter it's the book, with the chapter title as the source. An article reached through a database gains a second container — JSTOR, for example — recorded after the first."
         },
         {
           "title": "Missing fields stay visible",

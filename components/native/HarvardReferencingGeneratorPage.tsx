@@ -49,6 +49,13 @@ export function HarvardReferencingGeneratorPage() {
   };
   const toolSection = copy.sections.find((section) => section.id === "tool");
   const sections = copy.sections.filter((section) => section.id !== "tool");
+  const questionStart = sections.findIndex((section) =>
+    /question/i.test(section.title ?? ""),
+  );
+  const contentSections =
+    questionStart < 0 ? sections : sections.slice(0, questionStart);
+  const questionSections =
+    questionStart < 0 ? [] : sections.slice(questionStart);
   const cta = copy.ctas?.[0];
   const cta2 = copy.ctas?.[1];
   return (
@@ -109,7 +116,14 @@ export function HarvardReferencingGeneratorPage() {
             </p>
           ) : null}
         </div>
-        {sections.map(renderSection)}
+        {contentSections.map(renderSection)}
+        <div className="closing">
+          <p>{t.closingLine}</p>
+          <p>
+            <a href="#tool">{t.closingAction}</a>
+          </p>
+        </div>
+        {questionSections.map(renderSection)}
         {copy.faq && copy.faq.length ? (
           <section className="page-section faq" id="faq">
             <h2>Questions</h2>
@@ -121,12 +135,6 @@ export function HarvardReferencingGeneratorPage() {
             ))}
           </section>
         ) : null}
-        <div className="closing">
-          <p>{t.closingLine}</p>
-          <p>
-            <a href="#tool">{t.closingAction}</a>
-          </p>
-        </div>
       </main>
       <SiteFooter config={siteConfig as SiteConfig} />
     </>

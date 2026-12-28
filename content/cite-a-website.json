@@ -27,6 +27,29 @@
       "body": "A real webpage, in full APA 7 form — the reference entry with the hanging indent your list needs, and the in-text citation that goes beside the sentence you're supporting. Check the shape against your own result. Need the same page in another style? The [citation maker](/) reformats this entry to MLA 9, Chicago or Harvard without a second paste."
     },
     {
+      "id": "apa-steps",
+      "title": "How to cite a website in APA 7, step by step",
+      "body": "The whole job is four steps, and three of them happen in the tool above.",
+      "steps": [
+        {
+          "title": "Copy the URL",
+          "body": "Copy the address of the page you actually read from your browser's bar — the article page, not the site's homepage or a link from a search results page."
+        },
+        {
+          "title": "Paste it into the tool",
+          "body": "Paste the URL into the entry field above. The tool is already set to APA 7 with the source type on webpage, and it fetches the page's title, author and date data in your browser."
+        },
+        {
+          "title": "Check the flagged missing fields",
+          "body": "Whatever the fetch could not find is flagged rather than guessed. Fill each gap yourself from the page — an organisation name in the footer becomes the author, a \"last updated\" line becomes the date."
+        },
+        {
+          "title": "Copy the entry with its hanging indent",
+          "body": "Copy the finished reference entry, already set with the hanging indent APA 7 reference lists need, plus the matching in-text citation, straight into your list."
+        }
+      ]
+    },
+    {
       "id": "no-author",
       "title": "When the author is missing",
       "body": "APA 7's fix is to move the title into the author position, followed by the site name. The in-text citation then uses a shortened version of the title in quotation marks. Before accepting that the page really has no author, scroll to the bottom for a copyright line or an \"about us\" link — many pages name an organisation as author, and that organisation is the author."
@@ -61,6 +84,10 @@
     {
       "question": "What if the page has no author and no date?",
       "answer": "Both fixes stack: the title moves into the author position, (n.d.) takes the date slot, and the in-text citation combines them — for the example above, (\"Why Pollinators Matter,\" n.d.). It reads oddly but it's the correct form, and the tool produces it with both gaps flagged."
+    },
+    {
+      "question": "How do I cite a website in MLA?",
+      "answer": "MLA 9 builds the entry from its core elements in order: the author's name, the title of the page in quotation marks, the site name in italics, the publication date, and the URL. The [citation maker](/) reformats the same entry to MLA 9 without a second paste — switch the style menu to MLA and the APA entry you already have is rebuilt in that order."
     },
     {
       "question": "When is a retrieval date actually required?",

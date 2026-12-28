@@ -21,6 +21,15 @@ export function CiteAJournalArticlePage() {
     sections: PageSection[];
     faq?: { question: string; answer: string }[];
   };
+  const questionStart = copy.sections.findIndex((section) =>
+    /question/i.test(section.title ?? ""),
+  );
+  const contentSections =
+    questionStart < 0
+      ? copy.sections
+      : copy.sections.slice(0, questionStart);
+  const questionSections =
+    questionStart < 0 ? [] : copy.sections.slice(questionStart);
   const cta = copy.ctas?.[0];
   return (
     <>
@@ -64,7 +73,14 @@ export function CiteAJournalArticlePage() {
             </p>
           ) : null}
         </div>
-        {copy.sections.map(renderSection)}
+        {contentSections.map(renderSection)}
+        <div className="closing">
+          <p>{t.closingLine}</p>
+          <p>
+            <a href="#tool">{t.closingAction}</a>
+          </p>
+        </div>
+        {questionSections.map(renderSection)}
         {copy.faq && copy.faq.length ? (
           <section className="page-section faq" id="faq">
             <h2>Questions</h2>
@@ -77,12 +93,6 @@ export function CiteAJournalArticlePage() {
             ))}
           </section>
         ) : null}
-        <div className="closing">
-          <p>{t.closingLine}</p>
-          <p>
-            <a href="#tool">{t.closingAction}</a>
-          </p>
-        </div>
       </main>
       <SiteFooter config={siteConfig as SiteConfig} />
     </>

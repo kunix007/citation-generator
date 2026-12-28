@@ -142,14 +142,14 @@
       "body": "This page makes one reference at a time — the right job when a list is mostly done and one source is holding it up. When the list starts empty, the site's [reference list generator](/bibliography-generator/) takes every DOI, ISBN, URL and title at once and hands back one sorted, deduplicated page. Until then, this generator covers the single awkward source: paste it, watch the brackets close as you fill the fields, and [copy the finished entry](/reference-generator/#tool)."
     },
     {
-      "id": "numbered-entries",
-      "title": "Question: should list entries be numbered?",
-      "body": "No — not in any of the four styles this site speaks. APA 7, MLA 9, Chicago and Harvard reference lists are alphabetical with a hanging indent and no numbers, because the reader finds a source by its author, not by its position. Numbered lists belong to the numeric styles — Vancouver, IEEE — where the list runs in citation order instead. If your draft shows numbers, they are Word's automatic list formatting rather than the style: remove them before you submit."
-    },
-    {
       "id": "next-entry",
       "title": "Generate the next one",
       "body": "The generator at the top of this page is still set for your next source: [generate your next reference](/reference-generator/#tool) there and it formats the entry in seconds. When the work is style-specific — a whole paper in APA 7 — the [APA citation generator](/apa-citation-generator/) is this tool locked to that style with APA's own examples and field rules; when the source is a webpage, the [cite a website page](/cite-a-website/) works through the site-name and access-date habits that web sources add. Feeding the entries into an annotated bibliography? The [annotated bibliography guide](/annotated-bibliography/) covers the annotation that turns a reference list into one."
+    },
+    {
+      "id": "numbered-entries",
+      "title": "Question: should list entries be numbered?",
+      "body": "No — not in any of the four styles this site speaks. APA 7, MLA 9, Chicago and Harvard reference lists are alphabetical with a hanging indent and no numbers, because the reader finds a source by its author, not by its position. Numbered lists belong to the numeric styles — Vancouver, IEEE — where the list runs in citation order instead. If your draft shows numbers, they are Word's automatic list formatting rather than the style: remove them before you submit."
     }
   ],
   "faq": [

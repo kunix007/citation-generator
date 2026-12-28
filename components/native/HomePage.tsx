@@ -19,6 +19,13 @@ export function HomePage() {
   };
   const toolSection = copy.sections.find((section) => section.id === "tool");
   const sections = copy.sections.filter((section) => section.id !== "tool");
+  const questionStart = sections.findIndex((section) =>
+    /question/i.test(section.title ?? ""),
+  );
+  const contentSections =
+    questionStart < 0 ? sections : sections.slice(0, questionStart);
+  const questionSections =
+    questionStart < 0 ? [] : sections.slice(questionStart);
   return (
     <>
       <SiteHeader config={siteConfig as SiteConfig} />
@@ -51,7 +58,14 @@ export function HomePage() {
             ) : null}
           </div>
         </div>
-        {sections.map(renderSection)}
+        {contentSections.map(renderSection)}
+        <div className="closing">
+          <p>{t.closingLine}</p>
+          <p>
+            <a href="#tool">{t.closingAction}</a>
+          </p>
+        </div>
+        {questionSections.map(renderSection)}
         {copy.faq && copy.faq.length ? (
           <section className="page-section faq" id="faq">
             <h2>Questions</h2>
@@ -63,12 +77,6 @@ export function HomePage() {
             ))}
           </section>
         ) : null}
-        <div className="closing">
-          <p>{t.closingLine}</p>
-          <p>
-            <a href="#tool">{t.closingAction}</a>
-          </p>
-        </div>
       </main>
       <SiteFooter config={siteConfig as SiteConfig} />
     </>

@@ -17,14 +17,12 @@ const primary = {
   sourcePlaceholder: "Journal, publisher, or site",
   startNeedEntry: "Paste a DOI, ISBN, or title",
   startFormat: "Format reference",
-  // The page's closing line names what the tool does, in the tool's own words,
-  // so the closing action reads as the same action as the tool's own button.
   closingLine: "One tool for every style: come back here for the next reference.",
-  // The closing link carries the tool's own verb ("format the reference") and
-  // the paste-what claim from the hero, so it reads as the same action as the
-  // tool's button, not a new offer (QA section-arc: the wording names what the
-  // tool does with the tool's own verb).
-  closingAction: "Back to the tool, paste a DOI, ISBN or title, and format the reference",
+  // The closing action says the tool's own verb ("Paste a DOI, ISBN, or title"),
+  // the same action as the tool's entry button, so it reads as doing the job
+  // again here, not as navigation (QA closing-entry: never leads with
+  // "Back to the tool"; it links this page's tool, href="#tool", in place).
+  closingAction: "Paste a DOI, ISBN, or title",
   formatting: "Formatting the reference",
   progressLabel: "Formatting progress",
   referenceLabel: "Reference",

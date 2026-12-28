@@ -85,12 +85,6 @@ export function CiteAWebsitePage() {
           ) : null}
         </div>
         {contentSections.map(renderSection)}
-        <div className="closing">
-          <p>{t.closingLine}</p>
-          <p>
-            <a href="#tool">{t.closingAction}</a>
-          </p>
-        </div>
         {questionSections.map(renderSection)}
         {copy.faq && copy.faq.length ? (
           <section className="page-section faq" id="faq">
@@ -104,6 +98,12 @@ export function CiteAWebsitePage() {
             ))}
           </section>
         ) : null}
+        <div className="closing">
+          <p>{t.closingLine}</p>
+          <p>
+            <a href="#tool">{t.closingAction}</a>
+          </p>
+        </div>
       </main>
       <SiteFooter config={siteConfig as SiteConfig} />
     </>

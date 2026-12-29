@@ -245,11 +245,11 @@
       "path": "/apa-citation-generator/",
       "contentKey": "apa-citation-generator",
       "role": "tool_variant",
-      "title": "APA Citation Generator — Free APA 7th Edition Tool",
-      "description": "Generate APA 7th edition citations for books, journal articles and websites. Auto-fill by DOI, ISBN or URL, copy formatted references — free, no sign-in.",
+      "title": "APA Citation Machine — Free APA 7th Edition Generator",
+      "description": "Free APA citation machine: paste a DOI, ISBN or URL and get an APA 7th edition citation to copy — no sign-up, no ads.",
       "index": true,
       "navLabel": "APA generator",
-      "lastModified": "2026-12-11",
+      "lastModified": "2026-12-29",
       "canonical": "/apa-citation-generator/"
     },
     {

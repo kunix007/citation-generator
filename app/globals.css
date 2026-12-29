@@ -242,7 +242,9 @@ ul.faq { padding-left: 0; }
 .cards li strong, .steps li strong, .points li strong { display: block; margin-bottom: 4px; }
 /* Cards scan as headline → lead → detail: the lead line carries the gold
    accent, the supporting detail sits one step smaller beneath it. */
-.cards li .card-lead { color: var(--gold-bright); font-weight: 600; margin: 0 0 4px; }
+/* Lead and detail are two paragraphs: keep a full spacing-scale gap between
+   them (4px read as one block at 18px; --space-xs clears the 0.5em floor). */
+.cards li .card-lead { color: var(--gold-bright); font-weight: 600; margin: 0 0 var(--space-xs); }
 .cards li .card-detail { font-size: 0.9rem; line-height: 1.45; margin: 0; opacity: 0.92; }
 .points { list-style: none; margin: 0; padding: 0; }
 .points li { padding: 10px 0; border-bottom: 1px solid var(--line); }

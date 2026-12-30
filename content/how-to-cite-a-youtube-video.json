@@ -2,6 +2,7 @@
   "title": "How to Cite a YouTube Video (APA, MLA, Chicago)",
   "description": "Cite a YouTube video in APA 7, MLA 9 or Chicago: who counts as the author, which date to use, what to do when a field is missing, plus in-text citations.",
   "h1": "How to Cite a YouTube Video (APA, MLA, Chicago)",
+  "lastUpdated": "2026-12-24",
   "heroText": "A YouTube video is cited with the uploader as the author, the upload date as the date, the video's own title, and YouTube as the site or container. The styles differ only in how they order and punctuate those fields. Below, the same real video — the first clip ever uploaded to YouTube — is written out as a complete APA 7, MLA 9 and Chicago citation side by side, then each style's rules are worked out field by field, including what to do when a field is missing. When your own video is ready to cite, the [citation generator](/) turns its URL into a formatted entry in all three styles on one screen — free, no sign-up, no ads.",
   "ctas": [
     {
@@ -77,7 +78,7 @@
         },
         {
           "title": "The bibliography form",
-          "body": "The bibliography line swaps commas for periods and drops the note number, keeping the same fields in the same order: jawed. \"Me at the Zoo.\" YouTube video, 0:19. April 23, 2005. https://www.youtube.com/watch?v=jNQXAC9IVRw."
+          "body": "The bibliography line is the note's fields once more, at the end of your paper: the same order, commas traded for periods and the note number dropped. The Chicago row of the table above shows the finished line, so take its shape from there rather than retyping the note."
         },
         {
           "title": "Notes-bibliography or author-date?",
@@ -119,7 +120,7 @@
         },
         {
           "title": "Chicago: timestamp inside the note",
-          "body": "In the footnote, the timestamp sits with the other video details, before the date: jawed, \"Me at the Zoo,\" YouTube video, 0:15, April 23, 2005, https://www.youtube.com/watch?v=jNQXAC9IVRw. The bibliography line never carries a timestamp."
+          "body": "The timestamp joins the note's other video details, sitting before the upload date — take the first note above and swap its 0:19 for the moment you quote, so the reader can jump straight there. The bibliography line never carries a timestamp."
         }
       ]
     },

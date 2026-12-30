@@ -350,6 +350,17 @@
       "navLabel": "MLA generator",
       "lastModified": "2026-12-22",
       "canonical": "/mla-citation-generator/"
+    },
+    {
+      "path": "/how-to-cite-a-youtube-video/",
+      "contentKey": "how-to-cite-a-youtube-video",
+      "role": "guide",
+      "title": "How to Cite a YouTube Video (APA, MLA, Chicago)",
+      "description": "Cite a YouTube video in APA 7, MLA 9 or Chicago: who counts as the author, which date to use, what to do when a field is missing, plus in-text citations.",
+      "index": true,
+      "navLabel": "Cite a YouTube video",
+      "lastModified": "2026-12-30",
+      "canonical": "/how-to-cite-a-youtube-video/"
     }
   ],
   "nav": [
@@ -388,6 +399,10 @@
     {
       "label": "Cite a website",
       "href": "/cite-a-website/"
+    },
+    {
+      "label": "Cite a YouTube video",
+      "href": "/how-to-cite-a-youtube-video/"
     },
     {
       "label": "Reference Generator",
@@ -1226,6 +1241,10 @@
         {
           "label": "Annotated bibliography",
           "href": "/annotated-bibliography/"
+        },
+        {
+          "label": "Cite a YouTube video",
+          "href": "/how-to-cite-a-youtube-video/"
         },
         {
           "label": "Pricing",

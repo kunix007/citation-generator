@@ -1,0 +1,160 @@
+{
+  "title": "How to Cite a YouTube Video (APA, MLA, Chicago)",
+  "description": "Cite a YouTube video in APA 7, MLA 9 or Chicago: who counts as the author, which date to use, what to do when a field is missing, plus in-text citations.",
+  "h1": "How to Cite a YouTube Video (APA, MLA, Chicago)",
+  "heroText": "A YouTube video is cited with the uploader as the author, the upload date as the date, the video's own title, and YouTube as the site or container. The styles differ only in how they order and punctuate those fields. Below, the same real video — the first clip ever uploaded to YouTube — is written out as a complete APA 7, MLA 9 and Chicago citation side by side, then each style's rules are worked out field by field, including what to do when a field is missing. When your own video is ready to cite, the [citation generator](/) turns its URL into a formatted entry in all three styles on one screen — free, no sign-up, no ads.",
+  "ctas": [
+    {
+      "label": "Cite your YouTube video",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Open the APA generator",
+      "href": "/apa-citation-generator/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "three-styles",
+      "title": "The same video, cited three ways",
+      "body": "Every citation of a YouTube video draws on the same four fields: who uploaded it, when it was uploaded, what the video is called, and the URL. The example used throughout this page is the video \"me at the zoo\", posted by the account jawed on April 23, 2005 — a real video you can open and check field by field. Here it is as a complete citation in each style, so you can match the one your assignment names before reading the rules behind it:"
+    },
+    {
+      "id": "apa-7",
+      "title": "APA 7: uploader, date, title, site",
+      "body": "APA 7 builds the entry in this order: author, date in parentheses, title with a bracketed description, site name, URL. The rules to apply field by field:",
+      "items": [
+        {
+          "title": "The uploader is the author",
+          "body": "Use the name of the account that posted the video. If you know the uploader's real name, use it; if the account posts only under a screen name, the screen name stands in the author slot — APA accepts jawed exactly as it accepts TED. The same name appears in every in-text citation."
+        },
+        {
+          "title": "The upload date is the date",
+          "body": "Use the date the video was uploaded, not the date you watched it: (2005, April 23) — year, then month and day, inside parentheses and followed by a period."
+        },
+        {
+          "title": "Title in sentence case, then [Video]",
+          "body": "The video's title goes in sentence case, followed by the bracketed description [Video] so the source type is visible, then the site name YouTube in italics."
+        },
+        {
+          "title": "The URL ends the entry",
+          "body": "Paste the full watch URL and add no period after it. The whole entry hangs from the first line like every APA reference."
+        }
+      ]
+    },
+    {
+      "id": "mla-9",
+      "title": "MLA 9: contributor, title, container, date, URL",
+      "body": "MLA 9 treats the video as a work inside a container: the uploader is the contributor, the video title sits in quotation marks, and YouTube is the italicized container that holds it. Then the date and URL close the entry. In order:",
+      "items": [
+        {
+          "title": "The contributor comes first",
+          "body": "Open with the account name as YouTube shows it — jawed in our example. MLA takes the screen name as the contributor's name when that is what the account publishes."
+        },
+        {
+          "title": "Title in quotation marks",
+          "body": "The video's title follows in quotation marks, ending with a period inside the closing mark. Give it as the video's own page shows it."
+        },
+        {
+          "title": "YouTube as the container",
+          "body": "After a comma, YouTube appears in italics as the container, followed by another comma."
+        },
+        {
+          "title": "Date and URL close the entry",
+          "body": "MLA writes the upload date day-month-year with the month abbreviated — 23 Apr. 2005 — then a comma and the URL without the https:// prefix."
+        }
+      ]
+    },
+    {
+      "id": "chicago",
+      "title": "Chicago: the footnote and the bibliography line",
+      "body": "Chicago has two footnote systems; the notes-bibliography form is the one humanities assignments usually mean, and it cites a YouTube video in two places: a numbered note in the text and a full line in the bibliography at the end.",
+      "items": [
+        {
+          "title": "The footnote form",
+          "body": "A superscript number in your text points to a note that reads like a sentence: author, \"title,\" YouTube video, video length, upload date, URL. First note: 1. jawed, \"Me at the Zoo,\" YouTube video, 0:19, April 23, 2005, https://www.youtube.com/watch?v=jNQXAC9IVRw. Later notes about the same video use a short form: 2. jawed, \"Me at the Zoo.\""
+        },
+        {
+          "title": "The bibliography form",
+          "body": "The bibliography line swaps commas for periods and drops the note number, keeping the same fields in the same order: jawed. \"Me at the Zoo.\" YouTube video, 0:19. April 23, 2005. https://www.youtube.com/watch?v=jNQXAC9IVRw."
+        },
+        {
+          "title": "Notes-bibliography or author-date?",
+          "body": "If your assignment just says Chicago, confirm which system it wants. The author-date system cites a video in text like APA — (jawed 2005) — and needs no footnotes at all. The generator produces both forms, or go straight to the [Chicago citation generator](/chicago-citation-generator/)."
+        }
+      ]
+    },
+    {
+      "id": "missing-fields",
+      "title": "When a field is missing",
+      "body": "Video pages do not always show everything a citation needs. Each style has its own rule for the gap — use the style's rule, never an invention of your own:",
+      "items": [
+        {
+          "title": "No visible upload date",
+          "body": "APA replaces the whole date with n.d. — jawed. (n.d.). Me at the zoo [Video]. YouTube. — and in-text citations read (jawed, n.d.). MLA writes n.d. where the date would sit. Chicago substitutes an access date — Accessed December 14, 2026 — so the reader knows when you viewed the page."
+        },
+        {
+          "title": "No identifiable uploader",
+          "body": "When the channel is anonymous or deleted, begin the entry with the video's title. APA keeps the [Video] description after the title so the source type stays visible, and the entry alphabetizes under the title's first word."
+        },
+        {
+          "title": "Only a screen name",
+          "body": "A screen name alone is enough for all three styles — jawed cites exactly like a personal name, and APA and MLA alphabetize it under the screen name itself. You never need to hunt for the person behind the account to complete the citation."
+        }
+      ]
+    },
+    {
+      "id": "timestamps",
+      "title": "Timestamps and in-text citations",
+      "body": "A video plays; a page does not. When you quote or point at a specific moment, each style adds a timestamp so the reader can jump there — the timestamp goes in the citation itself, not the reference list:",
+      "items": [
+        {
+          "title": "APA: timestamp after the year",
+          "body": "The in-text citation carries author, year, then the timestamp: (jawed, 2005, 0:15). Without a direct quote or a specific moment, the timestamp is unnecessary — (jawed, 2005) is enough."
+        },
+        {
+          "title": "MLA: timestamp instead of a page",
+          "body": "In place of a page number, MLA puts the timestamp after the name: (jawed 00:15). This is the only place MLA's citation changes for a video — the Works Cited entry stays as above."
+        },
+        {
+          "title": "Chicago: timestamp inside the note",
+          "body": "In the footnote, the timestamp sits with the other video details, before the date: jawed, \"Me at the Zoo,\" YouTube video, 0:15, April 23, 2005, https://www.youtube.com/watch?v=jNQXAC9IVRw. The bibliography line never carries a timestamp."
+        }
+      ]
+    },
+    {
+      "id": "generate-yours",
+      "title": "Reproduce every example in the generator",
+      "body": "Nothing on this page is hand-typed for show: paste https://www.youtube.com/watch?v=jNQXAC9IVRw into the [citation generator](/) and each of the three citations above comes out of the tool, in its style, on one screen. That is also the fastest way to cite your own video — the tool pulls the uploader, upload date and title from the video's page so you do not transcribe them by hand. Three habits make the output trustworthy:",
+      "items": [
+        {
+          "title": "Pick the style your assignment names",
+          "body": "Set APA 7, MLA 9 or Chicago and the entry reformats instantly. If your bibliography mixes sources, the same tool handles them all — the guides to [citing a website](/cite-a-website/) and [citing a book](/cite-a-book/) show the other source types worked out field by field, and the [MLA citation generator](/mla-citation-generator/) takes you straight to MLA output."
+        },
+        {
+          "title": "Read the brackets",
+          "body": "Where a video's record lacks a field, the tool shows the gap in square brackets rather than filling it silently — the same bracket convention the styles themselves use. A bracket is a prompt to check the video's page, not an error to erase."
+        },
+        {
+          "title": "Re-run before you submit",
+          "body": "Channels get renamed and titles get edited, so an entry generated last week can drift from the video's page today. Re-run each of your citations on the live tool just before submitting, and paste the fresh output into your bibliography."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Whose name goes in the author slot — the speaker on screen or the uploader?",
+      "answer": "The uploader, in all three styles. You are citing the video as published by the channel that posted it; if someone else appears on camera, their name belongs in the video's title or your own prose, not the author slot. The rule from the APA section applies broadly: the account that posted is the author, whatever the video contains."
+    },
+    {
+      "question": "Should I paste the full watch URL or the short youtu.be share link?",
+      "answer": "Use the full URL as the browser's address bar shows it — youtube.com/watch?v=… — not the youtu.be link from the Share button. APA asks for no period after the URL, and MLA omits the https:// prefix; the generator applies both automatically."
+    },
+    {
+      "question": "How exactly do I write the timestamp digits?",
+      "answer": "The sections above cover where the timestamp goes; for the digits, APA writes it as compactly as the length needs — 0:15, or 1:02:30 for a video over an hour. MLA prefers two digits per unit, 00:15 or 01:02:30. Chicago keeps whatever the footnote form shows."
+    }
+  ]
+}

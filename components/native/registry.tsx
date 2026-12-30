@@ -22,6 +22,7 @@ import { CiteAJournalArticlePage } from "./CiteAJournalArticlePage";
 import { CiteAWebsitePage } from "./CiteAWebsitePage";
 import { ReferenceGeneratorPage } from "./ReferenceGeneratorPage";
 import { AnnotatedBibliographyPage } from "./AnnotatedBibliographyPage";
+import { HowToCiteAYoutubeVideoPage } from "./HowToCiteAYoutubeVideoPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -45,6 +46,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/cite-a-website/": CiteAWebsitePage,
   "/reference-generator/": ReferenceGeneratorPage,
   "/annotated-bibliography/": AnnotatedBibliographyPage,
+  "/how-to-cite-a-youtube-video/": HowToCiteAYoutubeVideoPage,
   "/checkout/": CheckoutPage,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,

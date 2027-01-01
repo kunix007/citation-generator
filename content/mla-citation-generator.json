@@ -1,10 +1,10 @@
 {
-  "title": "MLA Citation Generator — Free MLA 9 Works Cited Tool",
-  "description": "Paste a DOI, ISBN or URL and get an MLA 9 works-cited entry in one click — free, no ads, no sign-up, formatted in your browser.",
+  "title": "Works Cited Generator — Free MLA 9, Paste a DOI or ISBN",
+  "description": "Works Cited generator for MLA 9: paste a DOI, ISBN, URL or title, check author, title, container and year, and see how a Works Cited page differs from a bibliography.",
   "lastUpdated": "2026-12-23",
-  "h1": "MLA Citation Generator — Free MLA 9 Works Cited Tool",
+  "h1": "Works Cited Generator — Free MLA 9",
   "toolHint": "This site's citation engine: paste a DOI, ISBN, URL or title and it fetches the metadata, builds the entry in MLA 9, and marks any field the record could not verify with a square bracket — free to copy, no sign-in, no ads.",
-  "heroText": "Paste a DOI, ISBN or URL and get a finished MLA 9 works-cited entry — no sign-up, no ads. The generator below is already set to MLA 9.",
+  "heroText": "Paste a DOI, ISBN, URL or title and get an MLA 9 Works Cited entry you can check — no sign-up, no ads. The generator below is already set to MLA 9.",
   "ctas": [
     {
       "label": "Generate your MLA citation",
@@ -18,26 +18,31 @@
   ],
   "sections": [
     {
+      "id": "works-cited-vs-bibliography",
+      "title": "Works Cited or bibliography: the difference in one line",
+      "body": "A Works Cited list is the MLA name for the source list at the end of a paper: only the sources your citations actually point to. A bibliography can also include sources you read but did not cite. Paste a DOI, ISBN, URL or title in the generator on this page, leave the style on MLA 9, and check author, title, container and year against the source before you copy. The walk-through further down uses the real DOI 10.1126/science.aac4716 so you can compare the generated entry with the article page. This is the same citation tool as the rest of the site; copying one entry does not ask you to sign in."
+    },
+    {
       "id": "tool",
       "title": "The generator, set to MLA 9",
-      "body": "This MLA 9 citation generator works in one tab: give it a DOI, ISBN or URL and the entry fills in MLA 9 form on the spot — the same input box, style switcher and live result that the homepage generator runs. It is the site's [citation maker](/) with this style pre-selected — an MLA citation maker and an MLA format citation generator are the same engine here: no sign-up, no ads, no daily limit, and nothing you type leaves the page."
+      "body": "This Works Cited generator works in one tab: give it a DOI, ISBN, URL or title and the entry fills in MLA 9 form on the spot — the same input box, style switcher and live result that the homepage generator runs. It is the site's [citation maker](/) with MLA 9 pre-selected: no sign-up, no ads, no daily limit, and nothing you type leaves the page."
     },
     {
       "id": "how-to",
       "title": "Three steps: paste a DOI, ISBN or URL, fill the gaps, copy",
-      "body": "This MLA format citation generator finishes one entry in a single pass, so the whole job is three steps:",
+      "body": "This Works Cited generator finishes one entry in a single pass, so the whole job is three steps:",
       "steps": [
         {
-          "title": "Paste the DOI, ISBN or URL",
-          "body": "Or type a title. The engine fetches the public record for what you gave it, right in this tab — no upload, no account."
+          "title": "Paste the DOI, ISBN, URL or title",
+          "body": "The engine fetches the public record for what you gave it, right in this tab — no upload, no account."
         },
         {
-          "title": "Fill the fields the record left out",
+          "title": "Check author, title, container and year",
           "body": "A gap stands in the entry as a square bracket — [publisher], [missing title] — so you can see it; type the value into the field and the entry re-formats instantly."
         },
         {
           "title": "Copy the entry",
-          "body": "Copy reference puts the finished works-cited line on your clipboard; the hanging indent is applied in your word processor, since the tool returns plain text."
+          "body": "Copy reference puts the finished Works Cited line on your clipboard; the hanging indent is applied in your word processor, since the tool returns plain text."
         }
       ]
     },
@@ -238,6 +243,42 @@
       ]
     }
   ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Works Cited Generator — Free MLA 9",
+        "description": "Works Cited generator for MLA 9: paste a DOI, ISBN, URL or title, check author, title, container and year, and see how a Works Cited page differs from a bibliography.",
+        "url": "https://getcite.org/mla-citation-generator/",
+        "dateModified": "2026-12-23",
+        "isPartOf": { "@id": "https://getcite.org/#website" },
+        "about": { "@id": "https://getcite.org/mla-citation-generator/#app" },
+        "mainEntity": { "@id": "https://getcite.org/mla-citation-generator/#app" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://getcite.org/mla-citation-generator/#app",
+        "name": "Works Cited Generator — Free MLA 9, Paste a DOI or ISBN",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web",
+        "url": "https://getcite.org/mla-citation-generator/",
+        "description": "Works Cited generator for MLA 9: paste a DOI, ISBN, URL or title, check author, title, container and year, and see how a Works Cited page differs from a bibliography.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Citation Generator", "item": "https://getcite.org/" },
+          { "@type": "ListItem", "position": 2, "name": "Works Cited Generator — Free MLA 9", "item": "https://getcite.org/mla-citation-generator/" }
+        ]
+      }
+    ]
+  },
   "faq": [
     {
       "question": "Is this free MLA citation generator really free?",

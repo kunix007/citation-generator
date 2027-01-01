@@ -80,6 +80,10 @@ export function ChicagoCitationGeneratorPage() {
               </time>
             </p>
           ) : null}
+          <p className="tool-note">
+            Need numbered IEEE style instead? The <a href="/ieee-citation-generator/">IEEE citation
+            generator</a> presets this same paste-and-format tool to IEEE.
+          </p>
         </div>
         {contentSections.map(renderSection)}
         {questionSections.map(renderSection)}

@@ -266,7 +266,7 @@ function webpageMeta(html, targetUrl) {
   const title =
     byName("og:title") ||
     byName("twitter:title") ||
-    decodeEntities((titleTag ? titleTag[1] : "").trim());
+    decodeEntities((titleTag ? titleTag[1] : "").trim()).replace(/\s+/g, " ");
   const authors = [byName("citation_author"), byName("author"), byName("article:author")]
     .map((a) => a.replace(/https?:\/\/\S+/, "").replace(/\s+/g, " ").trim())
     .filter((a) => a && a.length <= 80);

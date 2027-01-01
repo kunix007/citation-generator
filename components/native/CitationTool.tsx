@@ -24,6 +24,7 @@ const STYLES: { value: StyleId; label: string }[] = [
   { value: "mla9", label: "MLA 9" },
   { value: "chicago", label: "Chicago" },
   { value: "harvard", label: "Harvard" },
+  { value: "ieee", label: "IEEE" },
 ];
 
 type Props = {

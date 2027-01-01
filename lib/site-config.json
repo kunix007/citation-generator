@@ -361,6 +361,17 @@
       "navLabel": "Cite a YouTube video",
       "lastModified": "2026-12-30",
       "canonical": "/how-to-cite-a-youtube-video/"
+    },
+    {
+      "path": "/ieee-citation-generator/",
+      "contentKey": "ieee-citation-generator",
+      "role": "tool_variant",
+      "title": "IEEE Citation Generator — Free IEEE Reference Tool",
+      "description": "Paste a DOI, ISBN or URL and get a numbered IEEE reference, free, with no ads and no sign-up. IEEE in-text rules and worked examples, checked against the style manual.",
+      "index": true,
+      "navLabel": "IEEE",
+      "lastModified": "2027-01-01",
+      "canonical": "/ieee-citation-generator/"
     }
   ],
   "nav": [
@@ -383,6 +394,10 @@
     {
       "label": "Chicago",
       "href": "/chicago-citation-generator/"
+    },
+    {
+      "label": "IEEE",
+      "href": "/ieee-citation-generator/"
     },
     {
       "label": "MLA generator",

@@ -1,6 +1,6 @@
 /** APA 7, MLA 9, Chicago notes-bibliography, Harvard author-date. Client-safe. */
 
-export type StyleId = "apa7" | "mla9" | "chicago" | "harvard";
+export type StyleId = "apa7" | "mla9" | "chicago" | "harvard" | "ieee";
 
 export type Work = {
   authors: string[];
@@ -128,6 +128,20 @@ function harvardAuthors(authors: string[]): string {
   return `${bits.slice(0, -1).join(", ")} and ${bits[bits.length - 1]}`;
 }
 
+function ieeeAuthors(authors: string[]): string {
+  // IEEE Editorial Style Manual: initials before the surname (T. H. Cormen,
+  // not Cormen, T. H.), "and" before the last author, and more than six
+  // authors takes the first author plus et al.
+  if (!authors.length) return GAP.author;
+  const bits = authors.map((n) => {
+    const { family, given } = familyGiven(n);
+    return given ? `${initials(given)} ${family}` : family;
+  });
+  if (bits.length === 1) return bits[0];
+  if (bits.length > 6) return `${bits[0]} et al.`;
+  return `${bits.slice(0, -1).join(", ")}, and ${bits[bits.length - 1]}`;
+}
+
 function sentenceCase(title: string): string {
   if (!title) return GAP.title;
   const lower = title.toLowerCase();
@@ -162,6 +176,36 @@ export function formatReference(style: StyleId, work: Work): string {
     const vol = work.volume ? (work.issue ? `${work.volume}, no. ${work.issue}` : work.volume) : "";
     const pages = work.pages ? `: ${work.pages}` : "";
     return `${chicagoAuthors(work.authors)}. ${year}. ${quoted} ${source}${vol ? " " + vol : ""}${pages}. ${doiBit}`.replace(/\s+/g, " ").trim();
+  }
+  if (style === "ieee") {
+    // IEEE: numbered entries — quoted article/chapter titles, journal and book
+    // titles in the source slot, and a lowercase `doi:` closing the entry.
+    const quoted = work.type === "book" ? `${title}.` : `“${title},”`;
+    const doiBit = work.doi
+      ? `doi: ${work.doi.toLowerCase()}`
+      : work.url
+        ? `[Online]. Available: ${work.url}`
+        : "";
+    if (work.type === "book") {
+      const pub = [work.place, work.publisher].filter(Boolean).join(": ");
+      const tail = [pub, year].filter(Boolean).join(", ");
+      return `${ieeeAuthors(work.authors)}, ${quoted} ${tail}.`.replace(/\s+/g, " ").trim();
+    }
+    const container = work.source && work.source !== GAP.source ? `${source},` : "";
+    const yearBit = work.type === "web" ? (work.year ? `${year}.` : "") : `${year},`;
+    const bits = [
+      `${ieeeAuthors(work.authors)},`,
+      quoted,
+      container,
+      work.volume ? `vol. ${work.volume},` : "",
+      work.issue ? `no. ${work.issue},` : "",
+      work.pages ? `pp. ${work.pages},` : "",
+      yearBit,
+      doiBit,
+    ].filter(Boolean);
+    let out = bits.join(" ").replace(/\s+/g, " ").trim().replace(/,$/, "");
+    if (out && !/[.]$/.test(out)) out += ".";
+    return out;
   }
   const harvardTitle = work.type === "article" ? `'${title}'` : title;
   const vol = work.volume ? work.volume + (work.issue ? `(${work.issue})` : "") : "";
@@ -276,6 +320,8 @@ export function formatInText(style: StyleId, work: Work): string {
   const year = work.year || "n.d.";
   const title = work.title || GAP.title;
   const family = (name: string) => familyGiven(name).family;
+  // IEEE in-text citations are bare bracketed numbers fixed by first mention.
+  if (style === "ieee") return "[1]";
   if (!work.authors.length) {
     // APA 7 and MLA 9 move the title into the author slot when the page names no author.
     if (style === "mla9") return `("${shortTitle(title)}")`;

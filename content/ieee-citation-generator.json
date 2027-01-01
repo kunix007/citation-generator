@@ -1,0 +1,163 @@
+{
+  "title": "IEEE Citation Generator — Free IEEE Reference Tool",
+  "description": "Paste a DOI, ISBN or URL and get a numbered IEEE reference, free, with no ads and no sign-up. IEEE in-text rules and worked examples, checked against the style manual.",
+  "h1": "IEEE Citation Generator",
+  "heroText": "Paste a DOI, ISBN or URL and get a numbered IEEE reference — no sign-up, no ads. The tool below is already set to IEEE style.",
+  "ctas": [
+    {
+      "label": "Format your IEEE reference",
+      "href": "/ieee-citation-generator/#tool",
+      "primary": true
+    },
+    {
+      "label": "See all styles on the homepage",
+      "href": "/"
+    },
+    {
+      "label": "Compare the APA generator",
+      "href": "/apa-citation-generator/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "The generator, set to IEEE",
+      "body": "The style menu at the top is preset to IEEE — no dropdown hunting. Paste a DOI, ISBN or URL, press **Format reference**, and the numbered entry appears in the same panel. A worked example sits inside the tool: Shannon's 1948 paper, editable field by field, so you can watch a real entry reform before pasting your own source. Anything the lookup can't verify stays bracketed — [missing title] — instead of being guessed quietly. This page is an IEEE citation generator in the plain sense: the working tool, not a description of one, running on the same free tier as every other style page on the site."
+    },
+    {
+      "id": "how-it-works",
+      "title": "How it works, from paste to copy",
+      "body": "The paste box at the top is the whole job: an IEEE citation generator reduces your source to one numbered line. Paste a DOI, ISBN or URL and press Format reference. A progress state runs while the metadata lookup completes — the page stays usable, and nothing pretends the wait is instant. When it finishes, the entry appears in the same panel with **Copy reference** and **Download .bib** beneath it.\n\nThe formatting runs in your browser tab. The identifier you paste is fetched for its bibliographic data and the entry is assembled locally, on your device. Where a lookup comes back incomplete, the gap stays visible: a title the metadata never carried shows as [missing title], an unknown year as [missing year], each waiting for you to type the value into its field. Nothing is inferred silently.",
+      "items": [
+        {
+          "title": "One paste, one style",
+          "body": "This IEEE citation generator formats every source in IEEE only. To see the same source in the other styles at once, the [homepage tool](/) takes one paste and shows all four side by side."
+        },
+        {
+          "title": "Editable before copying",
+          "body": "Every field is editable after the lookup, so a missing edition or a corporate author is a click, not a rebuild."
+        },
+        {
+          "title": "One button produces the entry",
+          "body": "Format reference is the only control that creates it — no hidden preview, no export step standing between you and the result."
+        }
+      ]
+    },
+    {
+      "id": "ieee-rules",
+      "title": "IEEE rules: numbers, not names",
+      "body": "IEEE cites with numbers. An IEEE citation generator exists mostly to keep three systems straight: the brackets in your text, the order of the list, and the abbreviation forms inside each entry.\n\nIn the text, a source is a bracketed number — [1], [2] — placed before the closing punctuation, and the number is fixed by where the source first appears: the first source you mention becomes [1] for the whole paper, the next [2]. No author names and no years travel in the citation; to point at a specific page, the page goes inside the bracket, as in [4, p. 52].\n\nThe numbering drives the reference list too. An IEEE list is numbered in citation order, not alphabetically — [1] at the top is the source you cited first, not the author whose surname sorts first. Add a source early in the paper and every number after it shifts; that is exactly the order an IEEE citation generator assembles as you go.\n\nThe entry conventions markers notice at a glance:",
+      "items": [
+        {
+          "title": "Author names",
+          "body": "Initials come before the surname — T. H. Cormen, not Cormen, T. H. — with \"and\" before the last author of a work. More than six authors takes the first author plus et al."
+        },
+        {
+          "title": "Titles",
+          "body": "Article and chapter titles sit in quotation marks in sentence case; journal and book titles are italicised."
+        },
+        {
+          "title": "Abbreviations",
+          "body": "Journal titles use their IEEE abbreviations (Bell Syst. Tech. J., not Bell System Technical Journal), and months abbreviate with a period — Aug., Sept. — except May, June and July."
+        },
+        {
+          "title": "Identifiers",
+          "body": "A DOI closes the entry in lowercase — doi: 10.1002/j.1538-7305.1948.tb01338.x — rather than appearing as a labelled link."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "title": "IEEE citation examples you can reproduce",
+      "body": "Every row below is a real source with its real identifier, so you can reproduce each entry yourself. Paste the DOI into the IEEE citation generator at the top of the page and the entry comes back in the shape shown. The ISBN lookup returns the book's title, publisher and year and leaves the author as the [Author] gap — type the four authors and the place, press Format reference again, and the entry rebuilds into the shape shown. The in-text column is the only form an IEEE citation takes in prose — the number, in brackets; these two numbers assume the book was cited after the paper."
+    },
+    {
+      "id": "examples-table",
+      "table": {
+        "head": [
+          "Paste this",
+          "IEEE entry",
+          "In-text"
+        ],
+        "rows": [
+          [
+            "DOI 10.1002/j.1538-7305.1948.tb01338.x",
+            "C. E. Shannon, “A Mathematical Theory of Communication,” Bell System Technical Journal, vol. 27, no. 3, pp. 379–423, 1948, doi: 10.1002/j.1538-7305.1948.tb01338.x.",
+            "[1]"
+          ],
+          [
+            "ISBN 978-0-262-03384-8",
+            "[Author], Introduction to Algorithms. The MIT Press, 2009.",
+            "[2]"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "when-ieee",
+      "title": "When IEEE is the style you need",
+      "body": "IEEE is the house style of engineering. The Institute of Electrical and Electronics Engineers publishes it, and it is the required format for most engineering departments, computer science coursework, technical reports and the conferences the field runs on. If your assignment brief says IEEE, the numbered system is not a preference — use this IEEE citation generator and keep every citation as a bracket.\n\nThe shape suits technical writing: numbers keep sentences short where author-date systems interrupt them, and a source's number never drifts, so a paper cited in chapter two and again in chapter five keeps the same bracket both times. What you trade away is scanning by author — a reader hunting for a source goes by number, not by name.\n\nIf your brief names a different system, the site runs the same tool in each style: the [APA citation generator](/apa-citation-generator/) formats author-date citations with an alphabetical list for psychology, education and the social sciences, and the [Chicago citation generator](/chicago-citation-generator/) handles notes-and-bibliography work for history and the humanities. When a brief lets you choose, compare this IEEE citation generator's output with those pages on one shared source before committing."
+    },
+    {
+      "id": "check-it",
+      "title": "Checks you can run yourself",
+      "body": "Formatting claims are cheap to make and cheap to check. This IEEE citation generator page is held to the checks below — run each on the live version, and the output either matches the manual or it doesn't.",
+      "items": [
+        {
+          "title": "Paste a real DOI",
+          "body": "Paste 10.1002/j.1538-7305.1948.tb01338.x and press Format reference. The output should match the Shannon row in the examples table: initials-first authors, the journal abbreviated, the DOI lowercase at the end — the same shape as the [IEEE Editorial Style Manual's](https://ieeeauthorcenter.ieee.org/wp-content/uploads/IEEE-Editorial-Style-Manual-for-Authors.pdf) own sample journal entries."
+        },
+        {
+          "title": "Paste a real ISBN",
+          "body": "Paste 978-0-262-03384-8. The ISBN path of the IEEE citation generator should return the title, publisher and year — Introduction to Algorithms. The MIT Press, 2009. — with the author left as the [Author] gap, because the ISBN record carries no authors. Type the four authors and the place, press Format reference again, and the entry rebuilds into the full Cormen row in the examples table."
+        },
+        {
+          "title": "Use both actions on this page",
+          "body": "Copy reference should put the entry on your clipboard ready to paste, and Download .bib should hand back a BibTeX line for the same source. Neither should leave this page."
+        },
+        {
+          "title": "Watch for a sign-up gate",
+          "body": "Nothing between paste and result should ask for an account, an email address or payment. That gate check runs on this page and on the sibling style pages, and it is what a free tier means here."
+        }
+      ]
+    },
+    {
+      "id": "format-your-reference",
+      "title": "Format your reference",
+      "body": "Everything above ends at the same place: the paste box at the top of this IEEE citation generator page. Paste your DOI, ISBN or URL, press **Format reference**, and take the entry from Copy reference — then check it against the examples table before it joins your list. [Format a reference now](/ieee-citation-generator/#tool)."
+    },
+    {
+      "id": "worked-case-web-page",
+      "title": "Worked case: a web page, from paste to copy",
+      "body": "A journal article and a book are the comfortable cases — the DOI or ISBN carries most of the record, and the worked entries above show it. The plain web page is the case that trips people up, because a URL alone rarely states everything the style wants. Here is the full run, start to finish, so you know what an IEEE citation generator can honestly do with one before you try it yourself.\n\nPaste the page's URL into the box at the top of this page and press **Format reference**. The tool reads the page and fills what the page itself declares: its title, an author where one is named, the site or organisation behind it, and any publication or last-updated date. Everything the page never states stays visible as one of the bracketed gaps described above — the missing author is the usual one on corporate pages published under a department rather than a person.\n\nOne field deserves a note of its own: dates. IEEE wants the date you consulted a web page, because pages change. If the page declares a publication or updated date in its metadata, the lookup fills the year field with it; otherwise the field stays a gap for the date you consulted the page — type it in, press Format reference again, and it takes its own slot in the entry.\n\nClose the remaining gaps by typing over them — a named author from the site's about page, a cleaner title from the browser tab. Press Format reference again and the numbered line rebuilds with your corrections. Copy reference, then drop the entry into your list where you first cited the page in your text.\n\nFew sources test an IEEE citation generator like a bare URL does: it lifts what the page declares, marks what it does not, and leaves the judgment calls — which name counts as the author, which date counts — where they belong, with you."
+    },
+    {
+      "id": "tool-limits",
+      "title": "Limits worth knowing before you paste",
+      "body": "The boundaries are worth stating plainly, because a tool that hides them costs you time at the worst moment.\n\nIt does not read sources behind a login or a paywall. Library databases, subscription journals and anything that wants an account will not return a usable record. For those, the fastest path is your own keyboard: the front matter of the PDF you already have states the authors, the journal or conference name, the volume, the issue and the pages, and typing them into the fields takes less time than hunting for an identifier that was never public. The IEEE citation generator formats a hand-filled entry exactly like an auto-filled one — nothing in the output reveals how the fields arrived.\n\nIt does not invent what a source does not declare. Where a record is thin, gaps stay marked rather than filled with guesses, so nothing silently wrong reaches your list.\n\nIt does not police your prose. Bracket placement and citation order are decisions made in your document; the tool formats entries, not sentences.\n\nIt does not confirm that an identifier points at the paper you think it does. A DOI can resolve to a preprint, a translation, or a differently titled version of the same work. After formatting, glance at the returned title and authors against your actual source. The style manual defines the format; the match between entry and source is yours to confirm.\n\nNone of these are hidden limits sprung on you at the end. They are the shape of the job for an IEEE citation generator: a formatting tool that stays honest about what it found and what it did not."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Troubleshooting: when an entry comes back short",
+      "body": "Most short entries from an IEEE citation generator trace to one of a handful of causes, and each has a quick fix.\n\nYou pasted more than the identifier. A DOI copied together with its https://doi.org/ wrapper usually still resolves, but a URL wrapped around an ISBN will not. Paste the bare number — hyphens and all.\n\nThe identifier has a typo. One wrong digit and the lookup returns nothing, or worse, a different source. If the entry that comes back names authors or a title you do not recognise, trust your suspicion and check the identifier against the source's own page before accepting it.\n\nThe DOI points at a preprint. Early versions of papers often carry their own identifier. If your list should cite the published version, find it on the publisher's site and format that instead.\n\nThe source genuinely declares less than the style wants. A web page with no named author and no date can still produce a valid entry — the title does the identifying work. Leave a gap open only when it is truly a gap; an obvious field left as a placeholder will read as unfinished to whoever marks your work.\n\nIf none of these is your situation and the result still looks wrong, run it once more. The tool sits in your own tab, so a fresh attempt costs nothing but the paste.\n\nOne last cross-check worth a minute: the style itself. If the assignment sheet actually names APA or Chicago rather than IEEE, the fix is not on this page — the same paste-and-format job runs on the site's [APA generator](/apa-citation-generator/) and [Chicago generator](/chicago-citation-generator/), each preset the way this one is.\n\nWhichever fix applies, it ends the same way: back at the paste box at the top of this page, one more Format reference, one more copy."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How is IEEE numbering different from APA and MLA in-text citations?",
+      "answer": "APA pairs an author with a year — (Kahneman, 2011) — and MLA pairs an author with a page — (Kahneman 23). IEEE uses neither: the citation is a bare bracketed number, [4], and the same source keeps the same number from its first mention to its last. You never type a name in the citation itself; names live only in the reference list."
+    },
+    {
+      "question": "Is the IEEE reference list alphabetical?",
+      "answer": "No. The list runs in citation order: [1] is the source that appeared first in your text, [2] the next, and so on. The practical consequence is that a source added late — during revisions, say — takes its number at first mention and every later reference renumbers. An alphabetical IEEE list is the fastest way to signal the numbering was never applied."
+    },
+    {
+      "question": "What do the square-bracket placeholders like [missing title] mean — can I submit with them in?",
+      "answer": "A bracketed placeholder is a field the DOI, ISBN or page lookup could not verify, left visible so you can fill it rather than submit a guessed value. They are not part of IEEE style and must not reach your submission: type the missing value into the tool's field, press Format reference again, and the entry reforms without the bracket."
+    },
+    {
+      "question": "Can several references share one citation?",
+      "answer": "Yes. List them lowest to highest inside one set of brackets, separated by commas — [1], [3] — and compress consecutive runs with a dash: [2]–[5]."
+    }
+  ]
+}

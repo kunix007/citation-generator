@@ -65,6 +65,10 @@ export function ApaCitationGeneratorPage() {
             Citing one webpage in particular? Use the <a href="/cite-a-website/">Cite a website in
             APA 7</a> preset: paste the URL and get the reference plus its in-text citation.
           </p>
+          <p className="tool-note">
+            Need numbered IEEE style instead? The <a href="/ieee-citation-generator/">IEEE citation
+            generator</a> runs the same paste-and-format tool, preset to IEEE.
+          </p>
         </div>
         {contentSections.map(renderSection)}
         {questionSections.map(renderSection)}
